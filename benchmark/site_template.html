@@ -5,31 +5,22 @@
 <style>
 /* Layout: RTL dashboard — summary tiles, then one ranking explorer, then scorecard, content mix, per-center notes, posts, plan. */
 :root{
-  --bg:#f6f8fb; --surface:#ffffff; --ink:#0f1b2a; --ink2:#48566a; --muted:#7c8798; --line:#dfe5ee; --base:#b9c3d1;
-  --accent:#1f7fd1; --accent-soft:#e3f0fb; --other:#aab6c6; --other-hover:#8d9bae;
-  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#eda100; --s5:#e87ba4; --s6:#aab6c6;
-  --good:#0a7d0a; --good-bg:#e7f5e7; --bad:#b93030; --bad-bg:#fbeaea; --opp:#1c5cab; --opp-bg:#e6effa; --warn-bg:#fff4d6; --warn-ink:#6b4a00;
+  color-scheme:light;
+  --bg:#ffffff; --surface:#f7f9fc; --ink:#14213d; --ink2:#3d4a5c; --muted:#5b6678; --line:#d5dde8; --base:#c3ccd9;
+  --accent:#0b5cad; --accent-soft:#e2eefb; --other:#9aa8bb; --other-hover:#7d8ca2;
+  --s1:#2a78d6; --s2:#eb6834; --s3:#1baf7a; --s4:#c98500; --s5:#d0477c; --s6:#9aa8bb;
+  --good:#0b6b0b; --good-bg:#e6f4e6; --bad:#a32020; --bad-bg:#fbe9e9; --opp:#0b4f99; --opp-bg:#e4eefb; --warn-bg:#fff3cc; --warn-ink:#5c4300;
   --display:"Noto Kufi Arabic","IBM Plex Sans Arabic",Tahoma,sans-serif; --body:"IBM Plex Sans Arabic",Tahoma,"Segoe UI",sans-serif;
 }
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#0d1218; --surface:#161d26; --ink:#eef2f7; --ink2:#bcc6d3; --muted:#8793a3; --line:#28323f; --base:#3a4655;
-  --accent:#4a9be8; --accent-soft:#17304a; --other:#5a6676; --other-hover:#748296;
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#5a6676;
-  --good:#3fc03f; --good-bg:#12301a; --bad:#f08080; --bad-bg:#3a1a1a; --opp:#86b6ef; --opp-bg:#17304a; --warn-bg:#3a2f10; --warn-ink:#f3d58a; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#0d1218; --surface:#161d26; --ink:#eef2f7; --ink2:#bcc6d3; --muted:#8793a3; --line:#28323f; --base:#3a4655;
-  --accent:#4a9be8; --accent-soft:#17304a; --other:#5a6676; --other-hover:#748296;
-  --s1:#3987e5; --s2:#d95926; --s3:#199e70; --s4:#c98500; --s5:#d55181; --s6:#5a6676;
-  --good:#3fc03f; --good-bg:#12301a; --bad:#f08080; --bad-bg:#3a1a1a; --opp:#86b6ef; --opp-bg:#17304a; --warn-bg:#3a2f10; --warn-ink:#f3d58a; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.7;direction:rtl}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.8;direction:rtl;margin:0}
 .wrap{max-width:1120px;margin:0 auto;padding-block:28px 60px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:28px}
 h1{font-family:var(--display);font-weight:800;font-size:clamp(24px,4vw,36px);line-height:1.35;margin:0;text-wrap:balance}
 h2{font-family:var(--display);font-weight:600;font-size:21px;margin:0;text-wrap:balance}
 h3{font-size:15px;font-weight:700;margin:0}
 p{margin:0}
 a{color:var(--accent)}
-.sub{color:var(--ink2);max-width:70ch}
+.sub{color:var(--ink2);max-width:70ch;font-size:16px}
 .meta{display:flex;flex-wrap:wrap;gap:8px 18px;color:var(--ink2);font-size:13px}
 .meta b{color:var(--ink)}
 nav{display:flex;flex-wrap:wrap;gap:8px}
@@ -37,10 +28,10 @@ nav a{font-size:13px;text-decoration:none;color:var(--ink2);border:1px solid var
 nav a:hover,nav a:focus-visible{color:var(--accent);border-color:var(--accent)}
 section{display:flex;flex-direction:column;gap:14px;min-width:0}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;gap:14px;min-width:0}
-.note{font-size:13px;color:var(--ink2)}
+.note{font-size:14px;color:var(--ink2)}
 .warn{background:var(--warn-bg);color:var(--warn-ink);border-radius:10px;padding:10px 14px;font-size:13.5px}
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:12px}
-.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:2px;min-width:0}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:2px;min-width:0}
 .tile .k{font-size:12.5px;color:var(--ink2)}
 .tile .v{font-family:var(--display);font-weight:800;font-size:27px;line-height:1.3;font-variant-numeric:tabular-nums}
 .tile .d{font-size:12.5px;color:var(--muted)}
@@ -54,11 +45,11 @@ section{display:flex;flex-direction:column;gap:14px;min-width:0}
 .rank-head{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:baseline;justify-content:space-between}
 .rank-head .big{font-family:var(--display);font-weight:800;font-size:20px}
 .bars{display:flex;flex-direction:column;gap:6px}
-.row{display:grid;grid-template-columns:minmax(92px,170px) 1fr minmax(64px,auto);gap:10px;align-items:center;font-size:13.5px;border-radius:6px;padding:2px 4px}
+.row{display:grid;grid-template-columns:minmax(110px,190px) 1fr minmax(70px,auto);gap:12px;align-items:center;font-size:15px;border-radius:6px;padding:2px 4px}
 .row:hover,.row:focus-visible{background:var(--accent-soft);outline:none}
 .row .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .row.me .n{font-weight:700;color:var(--accent)}
-.track{height:18px;border-right:1px solid var(--base);display:flex}
+.track{height:20px;border-right:2px solid var(--base);display:flex;background:#eef2f7;border-radius:0 4px 4px 0}
 .bar{height:100%;background:var(--other);border-radius:4px 0 0 4px;min-width:2px}
 .row.me .bar{background:var(--accent)}
 .row .val{font-variant-numeric:tabular-nums;text-align:left;color:var(--ink2)}
@@ -87,6 +78,8 @@ tr.me td:first-child{font-weight:700;color:var(--accent)}
 .col.o{background:var(--opp-bg)}.col.o h3{color:var(--opp)}
 .facts{display:flex;flex-wrap:wrap;gap:6px 10px;font-size:12.5px}
 .facts span{border:1px solid var(--line);border-radius:999px;padding:2px 10px;color:var(--ink2)}
+.planlink{display:inline-block;font-weight:700;font-size:17px;background:var(--accent);color:#fff;text-decoration:none;border-radius:10px;padding:12px 18px;width:fit-content}
+.planlink:hover{background:#094d91}
 .week{border:1px solid var(--line);border-radius:10px;background:var(--surface)}
 .week summary{cursor:pointer;padding:10px 14px;font-weight:700}
 .week ol{margin:0;padding:0 34px 12px 14px;display:flex;flex-direction:column;gap:10px;font-size:13.5px}
@@ -104,7 +97,7 @@ footer{font-size:12.5px;color:var(--muted)}
     <h1>مركز المخا للدراسات الاستراتيجية بين 14 مركز فكر</h1>
     <p class="sub">مقارنة معيارية للحضور الرقمي والإنتاج البحثي. كل رقم هنا مرصود من مصدر علني، وما لم يُعرض للعامة مكتوب «غير متاح».</p>
     <div class="meta"><span>آخر 30 يومًا: <b>15 أكتوبر – 13 نوفمبر 2026</b></span><span>آخر 90 يومًا: <b>16 أغسطس – 13 نوفمبر 2026</b></span><span>تاريخ الرصد: <b>13–16 نوفمبر 2026</b></span></div>
-    <nav aria-label="أقسام الصفحة"><a href="#mokha">أرقام المخا</a><a href="#rank">الترتيب</a><a href="#score">التقييم</a><a href="#mix">أنواع المحتوى</a><a href="#swot">قوة وضعف وفرص</a><a href="#posts">أبرز المنشورات</a><a href="#plan">خطة 30 يومًا</a><a href="#method">المنهجية</a></nav>
+    <nav aria-label="أقسام الصفحة"><a href="#mokha">أرقام المخا</a><a href="#rank">الترتيب</a><a href="#score">التقييم</a><a href="#mix">أنواع المحتوى</a><a href="#swot">قوة وضعف وفرص</a><a href="#posts">أبرز المنشورات</a><a href="mokha-plan.html">خطة 30 يومًا (صفحة مستقلة)</a><a href="#method">المنهجية</a></nav>
   </header>
 
   <section id="mokha">
@@ -164,8 +157,8 @@ footer{font-size:12.5px;color:var(--muted)}
   </section>
 
   <section id="plan">
-    <h2>خطة 30 يومًا لحسابات المخا</h2>
-    <div id="plan-list" style="display:flex;flex-direction:column;gap:10px"></div>
+    <h2>خطة 30 يومًا</h2>
+    <a class="planlink" href="mokha-plan.html">افتح خطة الثلاثين يومًا في صفحة مستقلة ←</a>
   </section>
 
   <section id="method">
@@ -301,6 +294,7 @@ drawRank();
 
 // plan
 (function () {
+  if (!$("plan-list")) return;
   const by = {}; DATA.plan.forEach(p => (by[p.week] ??= []).push(p));
   Object.entries(by).forEach(([w, items], i) => { const d = el("details", "week"); if (i === 0) d.open = true; d.append(el("summary", null, `${w} — ${items.length} مهام`)); const ol = el("ol");
     items.forEach(p => { const li = el("li"); li.append(el("b", null, `${p.platform}: ${p.task}`), el("small", null, "الدليل: " + p.basis), el("small", null, "مؤشر النجاح: " + p.kpi)); ol.append(li); }); d.append(ol); $("plan-list").append(d); });

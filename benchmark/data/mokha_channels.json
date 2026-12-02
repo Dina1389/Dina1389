@@ -1,0 +1,225 @@
+{
+ "as_of": "2026-12-02",
+ "channels": [
+  {
+   "group": "الموقع والنشر",
+   "platform": "الموقع العربي",
+   "handle": "mokhacenter.org",
+   "url": "https://mokhacenter.org/",
+   "followers": null,
+   "followers_note": "لا متابعون للموقع",
+   "activity": "183 مادة في 2026 (107 عربي، 76 إنجليزي)",
+   "status": "مرصود (WordPress)",
+   "source": "https://mokhacenter.org/wp-json/wp/v2/posts?after=2026-01-01T00:00:00"
+  },
+  {
+   "group": "الموقع والنشر",
+   "platform": "المدونة",
+   "handle": "mokhacenter.org/blog",
+   "url": "https://mokhacenter.org/blog/",
+   "followers": null,
+   "followers_note": "—",
+   "activity": "65 مادة في 2026 (أبريل – نوفمبر)",
+   "status": "مرصود (WordPress)",
+   "source": "https://mokhacenter.org/blog/wp-json/wp/v2/posts?after=2026-01-01T00:00:00"
+  },
+  {
+   "group": "الموقع والنشر",
+   "platform": "المنتدى",
+   "handle": "forum.mokhacenter.org",
+   "url": "https://forum.mokhacenter.org/",
+   "followers": null,
+   "followers_note": "غير متاح (لا يعرض عدد الأعضاء للزائر)",
+   "activity": "مادتان في 2026 (منشورات ودورات تدريبية)",
+   "status": "مرصود (WordPress)",
+   "source": "https://forum.mokhacenter.org/wp-json/wp/v2/posts?after=2026-01-01T00:00:00"
+  },
+  {
+   "group": "الموقع والنشر",
+   "platform": "الموقع التركي",
+   "handle": "mokha.org.tr",
+   "url": "https://mokha.org.tr/",
+   "followers": null,
+   "followers_note": "—",
+   "activity": "حدّ أدنى: 3 مواد ظاهرة (مايو 2026)، وأغلب الأقسام تعرض «لا يوجد محتوى بعد»",
+   "status": "جزئي",
+   "source": "https://mokha.org.tr/"
+  },
+  {
+   "group": "X",
+   "platform": "X: المركز العربي",
+   "handle": "@mokhacenter",
+   "url": "https://x.com/mokhacenter",
+   "followers": 7847,
+   "followers_note": "فعلي، 16 نوفمبر 2026",
+   "activity": "1,881 منشورًا منذ مايو 2021؛ آخر 5 بمشاهداتها",
+   "status": "مرصود (صفحة عامة)",
+   "source": "https://x.com/mokhacenter"
+  },
+  {
+   "group": "X",
+   "platform": "X: الوحدة التركية",
+   "handle": "@mokhamerkezi",
+   "url": "https://x.com/mokhamerkezi",
+   "followers": 5,
+   "followers_note": "فعلي، 16 نوفمبر 2026",
+   "activity": "35 منشورًا منذ أكتوبر 2026",
+   "status": "مرصود (صفحة عامة)",
+   "source": "https://x.com/mokhamerkezi"
+  },
+  {
+   "group": "X",
+   "platform": "X: المنتدى",
+   "handle": "@mokhaforum",
+   "url": "https://x.com/mokhaforum",
+   "followers": 19,
+   "followers_note": "فعلي، 16 نوفمبر 2026",
+   "activity": "59 منشورًا منذ يوليو 2025",
+   "status": "مرصود (صفحة عامة)",
+   "source": "https://x.com/mokhaforum"
+  },
+  {
+   "group": "X",
+   "platform": "X: حساب شخصي لمؤسس",
+   "handle": "@AteqGa",
+   "url": "https://x.com/AteqGa",
+   "followers": null,
+   "followers_note": "حساب شخصي؛ لم يُحسب ضمن حسابات المركز",
+   "activity": "—",
+   "status": "شخصي، مستبعد",
+   "source": "https://mokhacenter.org/قنوات-التواصل/"
+  },
+  {
+   "group": "فيسبوك",
+   "platform": "فيسبوك",
+   "handle": "facebook.com/mokhacenter",
+   "url": "https://www.facebook.com/mokhacenter",
+   "followers": null,
+   "followers_note": "غير متاح: الصفحة تحوّل الزائر إلى تسجيل الدخول. ذكرتم نحو 21 ألفًا، ولم أتحقق منه",
+   "activity": "غير متاح",
+   "status": "محجوب بتسجيل الدخول",
+   "source": "—"
+  },
+  {
+   "group": "إنستغرام",
+   "platform": "إنستغرام",
+   "handle": "@mokhacenter",
+   "url": "https://www.instagram.com/mokhacenter",
+   "followers": null,
+   "followers_note": "غير متاح: لا يظهر العدد للزائر دون تسجيل دخول",
+   "activity": "غير متاح",
+   "status": "محجوب بتسجيل الدخول",
+   "source": "—"
+  },
+  {
+   "group": "لينكد إن",
+   "platform": "لينكد إن (صفحة المؤسسة)",
+   "handle": "mokha-center",
+   "url": "https://www.linkedin.com/company/mokha-center",
+   "followers": 201,
+   "followers_note": "فعلي، 2 ديسمبر 2026 (صفحة المؤسسة العامة)",
+   "activity": "غير متاح للمنشورات (تحتاج تسجيل دخول)",
+   "status": "مرصود (المتابعون)",
+   "source": "https://www.linkedin.com/company/mokha-center"
+  },
+  {
+   "group": "لينكد إن",
+   "platform": "لينكد إن (ملف شخصي مرتبط من الموقع)",
+   "handle": "mokha-center-ab4970232",
+   "url": "https://www.linkedin.com/in/mokha-center-ab4970232",
+   "followers": null,
+   "followers_note": "ملف شخصي، لا صفحة مؤسسة؛ الموقع يربطه بدل صفحة المؤسسة",
+   "activity": "—",
+   "status": "يُنصح بتغيير الرابط",
+   "source": "https://mokhacenter.org/قنوات-التواصل/"
+  },
+  {
+   "group": "يوتيوب",
+   "platform": "يوتيوب",
+   "handle": "@mokha_center",
+   "url": "https://www.youtube.com/@mokha_center",
+   "followers": 596,
+   "followers_note": "فعلي، 2 ديسمبر 2026",
+   "activity": "9 فيديوهات في 2026 (لا فيديو في آخر 30 يومًا)",
+   "status": "مرصود (كامل للسنة)",
+   "source": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQu3gS6Oza8DXJF1VbkoiNQ"
+  },
+  {
+   "group": "تيليغرام",
+   "platform": "تيليغرام",
+   "handle": "@mokhacenter",
+   "url": "https://t.me/mokhacenter",
+   "followers": 646,
+   "followers_note": "فعلي، 2 ديسمبر 2026 (650 في 13 نوفمبر)",
+   "activity": "122 منشورًا منذ 1 يناير 2026",
+   "status": "مرصود (كامل للسنة)",
+   "source": "https://t.me/s/mokhacenter"
+  },
+  {
+   "group": "تيك توك",
+   "platform": "تيك توك",
+   "handle": "@mokhacenter",
+   "url": "https://www.tiktok.com/@mokhacenter",
+   "followers": 26,
+   "followers_note": "فعلي، 2 ديسمبر 2026 (كان 6 في 16 نوفمبر)",
+   "activity": "7 فيديوهات، 80 إعجابًا",
+   "status": "مرصود",
+   "source": "https://www.tiktok.com/@mokhacenter"
+  },
+  {
+   "group": "تيك توك",
+   "platform": "تيك توك (المنتدى)",
+   "handle": "@.mokha.forum",
+   "url": "https://www.tiktok.com/@.mokha.forum",
+   "followers": 4,
+   "followers_note": "فعلي، 2 ديسمبر 2026",
+   "activity": "7 فيديوهات، 9 إعجابات",
+   "status": "مرصود",
+   "source": "https://www.tiktok.com/@.mokha.forum"
+  },
+  {
+   "group": "واتساب",
+   "platform": "قناة واتساب عربية",
+   "handle": "—",
+   "url": "https://whatsapp.com/channel/0029VaBFtXk4inouu0KgwQ45",
+   "followers": 118,
+   "followers_note": "فعلي، 16 نوفمبر 2026",
+   "activity": "—",
+   "status": "مرصود",
+   "source": "https://whatsapp.com/channel/0029VaBFtXk4inouu0KgwQ45"
+  },
+  {
+   "group": "واتساب",
+   "platform": "قناة واتساب إنجليزية",
+   "handle": "—",
+   "url": "https://whatsapp.com/channel/0029Vb6GtOT7dmeeY6bV2902",
+   "followers": 15,
+   "followers_note": "فعلي، 2 ديسمبر 2026",
+   "activity": "—",
+   "status": "مرصود",
+   "source": "https://whatsapp.com/channel/0029Vb6GtOT7dmeeY6bV2902"
+  },
+  {
+   "group": "واتساب",
+   "platform": "مجموعة واتساب",
+   "handle": "—",
+   "url": "https://chat.whatsapp.com/ISF96RfvdCkI8oExQWhrBr",
+   "followers": null,
+   "followers_note": "مجموعة خاصة بدعوة؛ العدد غير متاح",
+   "activity": "—",
+   "status": "غير متاح",
+   "source": "—"
+  },
+  {
+   "group": "أكاديميا",
+   "platform": "Academia.edu",
+   "handle": "MOKHACENTER",
+   "url": "https://independent.academia.edu/MOKHACENTER",
+   "followers": null,
+   "followers_note": "غير متاح: الموقع يرفض القراءة (403)",
+   "activity": "غير متاح",
+   "status": "محجوب",
+   "source": "—"
+  }
+ ]
+}

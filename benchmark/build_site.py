@@ -50,7 +50,7 @@ me["opps"] = ["إنشاء صفحة مؤسسة على لينكد إن بدل ال
               "عناوين رقمية قصيرة: منشور «3 ساعات صارت 26 ساعة» المثبّت نال 1,485 مشاهدة على X"]
 posts.sort(key=lambda p: -p["v"])
 data = {"centers": centers, "posts": posts, "plan": json.load(open(os.path.join(HERE, "plan_30d.json"), encoding="utf8")),
-        "mokha_other": XP["_mokha_other"], "mokha_tr": {k: XP["mokha_tr"][k] for k in ("followers", "total_posts", "url")}}
+        "mokha_other": XP["_mokha_other"], "mokha_channels": json.load(open(os.path.join(HERE, "data", "mokha_channels.json"), encoding="utf8"))["channels"], "mokha_tr": {k: XP["mokha_tr"][k] for k in ("followers", "total_posts", "url")}}
 tpl = open(os.path.join(HERE, "site_template.html"), encoding="utf8").read()
 out = tpl.replace("/*DATA*/", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
 open(os.path.join(HERE, "mokha-benchmark.html"), "w", encoding="utf8").write(out)

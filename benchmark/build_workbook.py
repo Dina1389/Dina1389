@@ -484,6 +484,17 @@ def build():
         ws.append(["الفترة: " + Y["period"] + ". «حدّ أدنى» يعني أن المصدر لم يغطِّ كل السنة. X لا يُعدّ للسنة لأن الصفحة العامة تعرض آخر 5 منشورات فقط."])
         finish(ws, link_cols=(7,))
 
+
+    # ---------- 14. All Mokha channels ----------
+    if os.path.exists(os.path.join(DATA, "mokha_channels.json")):
+        MC = json.load(open(os.path.join(DATA, "mokha_channels.json"), encoding="utf8"))
+        ws = sheet(wb, "قنوات المخا كلها", ["المجموعة", "القناة", "المعرّف", "الرابط", "المتابعون/المشتركون", "ملاحظة المتابعين", "النشاط", "الحالة", "المصدر"], [14, 30, 22, 46, 16, 48, 40, 22, 46])
+        for c in MC["channels"]:
+            ws.append([c["group"], c["platform"], c["handle"], c["url"], c["followers"] if c["followers"] is not None else NA, c["followers_note"], c["activity"], c["status"], c["source"]])
+        ws.append([])
+        ws.append(["تاريخ الرصد: " + MC["as_of"] + ". المتابعون لقطة حالية وليسوا دليل نمو. X وفيسبوك وإنستغرام ولينكد إن: تُقرأ فقط ما تعرضه الصفحات دون تسجيل دخول."])
+        finish(ws, link_cols=(4,))
+
     wb.save(OUT)
     print("saved", OUT, "centers with data:", len(D), "/", len(CENTERS))
 

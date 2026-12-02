@@ -1476,6 +1476,18 @@
    "likes": 11,
    "observed": "2026-11-16"
   },
-  "links_page": "https://form.mokha.cc/contact"
+  "links_page": "https://form.mokha.cc/contact",
+  "whatsapp_channel_en": {
+   "url": "https://whatsapp.com/channel/0029Vb6GtOT7dmeeY6bV2902",
+   "followers": 15,
+   "observed": "2026-12-02"
+  },
+  "youtube": {
+   "url": "https://www.youtube.com/@mokha_center",
+   "subscribers": 596,
+   "videos_90d": 2,
+   "videos_30d": 0,
+   "observed": "2026-12-02"
+  }
  }
 }

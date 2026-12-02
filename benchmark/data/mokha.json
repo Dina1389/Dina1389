@@ -2,19 +2,19 @@
  "center": "مركز المخا للدراسات الاستراتيجية",
  "slug": "mokha",
  "website": "https://mokhacenter.org",
- "accessed": "2026-11-13",
+ "accessed": "2026-12-02",
  "accounts": {
   "x": {
    "url": "https://x.com/mokhacenter",
-   "verified_via": "https://mokhacenter.org/ (الشريط العلوي)"
+   "verified_via": "https://mokhacenter.org/قنوات-التواصل/ (صفحة قنوات التواصل، 2 ديسمبر 2026)"
   },
   "facebook": {
    "url": "https://facebook.com/mokhacenter",
-   "verified_via": "https://mokhacenter.org/"
+   "verified_via": "https://mokhacenter.org/قنوات-التواصل/"
   },
   "linkedin": {
    "url": "https://www.linkedin.com/in/mokha-center-ab4970232",
-   "verified_via": "https://mokhacenter.org/ — ملاحظة: الرابط يقود إلى ملف شخصي (/in/) لا إلى صفحة مؤسسة (/company/)"
+   "verified_via": "الموقع يربط ملفًا شخصيًا (/in/)، لا صفحة مؤسسة. وصفحة الموقع الرئيسية تطابقه"
   },
   "other": [
    {
@@ -22,12 +22,40 @@
     "url": "https://instagram.com/mokhacenter"
    },
    {
-    "platform": "WhatsApp",
-    "url": "https://wa.me/905318883337"
+    "platform": "WhatsApp (قناة عربية)",
+    "url": "https://whatsapp.com/channel/0029VaBFtXk4inouu0KgwQ45"
+   },
+   {
+    "platform": "WhatsApp (قناة إنجليزية)",
+    "url": "https://whatsapp.com/channel/0029Vb6GtOT7dmeeY6bV2902"
+   },
+   {
+    "platform": "WhatsApp (مجموعة)",
+    "url": "https://chat.whatsapp.com/ISF96RfvdCkI8oExQWhrBr"
    },
    {
     "platform": "Telegram",
-    "url": "https://t.me/mokhacenter"
+    "url": "https://telegram.me/mokhacenter"
+   },
+   {
+    "platform": "YouTube",
+    "url": "https://www.youtube.com/@mokha_center"
+   },
+   {
+    "platform": "Academia.edu",
+    "url": "https://independent.academia.edu/MOKHACENTER"
+   },
+   {
+    "platform": "المنتدى",
+    "url": "https://forum.mokhacenter.org/"
+   },
+   {
+    "platform": "الموقع التركي (وحدة الدراسات التركية)",
+    "url": "https://mokha.org.tr/"
+   },
+   {
+    "platform": "X التركي",
+    "url": "https://x.com/mokhamerkezi"
    }
   ]
  },
@@ -37,6 +65,20 @@
    "value": 650,
    "figure_date": "2026-11-13",
    "source_url": "https://t.me/s/mokhacenter",
+   "type": "actual-on-platform"
+  },
+  {
+   "platform": "YouTube",
+   "value": 596,
+   "figure_date": "2026-12-02",
+   "source_url": "https://www.youtube.com/@mokha_center",
+   "type": "actual-on-platform"
+  },
+  {
+   "platform": "WhatsApp (قناة إنجليزية)",
+   "value": 15,
+   "figure_date": "2026-12-02",
+   "source_url": "https://whatsapp.com/channel/0029Vb6GtOT7dmeeY6bV2902",
    "type": "actual-on-platform"
   }
  ],
@@ -536,6 +578,14 @@
    "posts_90d": 42,
    "typical_views": "وسيط 95 مشاهدة (30 يومًا) / 134 (90 يومًا)؛ الأعلى 292",
    "note": "650 مشتركًا. قناة تيليغرام غير مربوطة في ترويسة الموقع لكنها مذكورة في قوالب التصميم."
+  },
+  {
+   "platform": "YouTube",
+   "url": "https://www.youtube.com/@mokha_center",
+   "posts_30d": 0,
+   "posts_90d": 2,
+   "typical_views": "98 و70 مشاهدة (فيديو 22 أغسطس و17 سبتمبر 2026)",
+   "note": "الخلاصة العامة تعرض آخر 15 فيديو وتمتد إلى أكتوبر 2025، فالعدّ داخل النافذتين كامل. أول فيديو بعد 17 سبتمبر كان 14 نوفمبر. 596 مشتركًا. الموقع يربطها في قائمة قنوات التواصل."
   }
  ],
  "social_posts": [
@@ -651,11 +701,13 @@
   "تيليغرام: 650 مشتركًا ووسيط المشاهدات انخفض من 134 (90 يومًا) إلى 95 (30 يومًا)",
   "لا فيديو ولا بودكاست في الفترة؛ 3 إنفوجرافيك فقط (كلها في يوم واحد 12 سبتمبر)",
   "9 إصدارات عربية فقط في آخر 30 يومًا مقابل 24 في الستين يومًا السابقة لها",
-  "عناوين طويلة أكاديمية أقل قابلية للمشاركة"
+  "عناوين طويلة أكاديمية أقل قابلية للمشاركة",
+  "قناة يوتيوب (596 مشتركًا) لم تنشر في آخر 30 يومًا، ونشرت فيديوين فقط في 90 يومًا"
  ],
  "opportunities_for_mokha": [],
  "limitations": [
-  "أرقام المتابعين والمنشورات والتفاعل على X وفيسبوك ولينكد إن غير متاحة للقراءة العامة بلا تسجيل دخول؛ تُؤخذ من لوحات التحليلات الداخلية للمركز."
+  "أرقام المتابعين والمنشورات والتفاعل على X وفيسبوك ولينكد إن غير متاحة للقراءة العامة بلا تسجيل دخول؛ تُؤخذ من لوحات التحليلات الداخلية للمركز.",
+  "حساب X الشخصي https://x.com/AteqGa مربوط في صفحة قنوات التواصل، وهو حساب شخصي لأحد مؤسسي المركز، فلم يُحسب ضمن حسابات المركز."
  ],
  "sources": [
   {
@@ -677,6 +729,14 @@
   {
    "url": "https://mokhacenter.org/13606/",
    "used_for": "بنية صفحة الإصدار والتصميم"
+  },
+  {
+   "url": "https://mokhacenter.org/قنوات-التواصل/",
+   "used_for": "قائمة قنوات التواصل الرسمية للمركز"
+  },
+  {
+   "url": "https://www.youtube.com/feeds/videos.xml?channel_id=UCQu3gS6Oza8DXJF1VbkoiNQ",
+   "used_for": "فيديوهات يوتيوب في النافذتين"
   }
  ]
 }

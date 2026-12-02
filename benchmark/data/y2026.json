@@ -1,0 +1,155 @@
+{
+ "period": "2026-01-01 → 2026-12-02",
+ "rows": [
+  {
+   "slug": "mokha",
+   "name": "مركز المخا للدراسات الاستراتيجية",
+   "site": 183,
+   "site_note": "107 عربي + 76 إنجليزي (واجهة WordPress، كامل)",
+   "status": "كامل",
+   "tg": "122 منشورًا منذ 1 يناير (كامل)",
+   "yt": "9 فيديوهات (الخلاصة تغطي السنة كاملة)",
+   "source": "https://mokhacenter.org/wp-json/wp/v2/posts?after=2026-01-01T00:00:00 · https://t.me/s/mokhacenter · https://www.youtube.com/feeds/videos.xml?channel_id=UCQu3gS6Oza8DXJF1VbkoiNQ"
+  },
+  {
+   "slug": "sanaa",
+   "name": "مركز صنعاء للدراسات الاستراتيجية",
+   "site": 43,
+   "site_note": "حدّ أدنى: واجهة WordPress لا تشمل كل أقسام Yemen Review",
+   "status": "حدّ أدنى",
+   "tg": "غير متاح",
+   "yt": "غير متاح كاملًا (الخلاصة 15 فيديو)",
+   "source": "https://sanaacenter.org/wp-json/wp/v2/posts?after=2026-01-01T00:00:00"
+  },
+  {
+   "slug": "abaad",
+   "name": "مركز أبعاد للدراسات والبحوث",
+   "site": 62,
+   "site_note": "حدّ أدنى: صفحات المواد المرصودة بتواريخ 2026 (نطاق المسح يبدأ أكتوبر 2025)",
+   "status": "حدّ أدنى",
+   "tg": "غير متاح كاملًا",
+   "yt": "لا فيديو منذ يناير 2024",
+   "source": "agents/abaad/topics.json"
+  },
+  {
+   "slug": "ypc",
+   "name": "مركز السياسات اليمنية (Yemen Policy Center)",
+   "site": 0,
+   "site_note": "لا مادة منشورة في 2026 (آخر مادة يوليو 2025)",
+   "status": "كامل",
+   "tg": "—",
+   "yt": "—",
+   "source": "https://www.yemenpolicy.org/wp-json/wp/v2/posts?after=2026-01-01T00:00:00"
+  },
+  {
+   "slug": "deeproot",
+   "name": "ديب روت (DeepRoot Consulting)",
+   "site": 6,
+   "site_note": "6 إصدارات في 2026 (كل إصدار بنسختين عربية وإنجليزية)",
+   "status": "كامل",
+   "tg": "—",
+   "yt": "—",
+   "source": "https://www.deeproot.consulting/en/publications"
+  },
+  {
+   "slug": "semc",
+   "name": "مركز الدراسات والإعلام الاقتصادي",
+   "site": 81,
+   "site_note": "48 عربي + 33 إنجليزي (واجهة WordPress)",
+   "status": "كامل",
+   "tg": "—",
+   "yt": "غير متاح كاملًا (الخلاصة 15 فيديو فقط)",
+   "source": "https://www.economicmedia.net/?rest_route=/wp/v2/posts&after=2026-01-01T00:00:00"
+  },
+  {
+   "slug": "ajcs",
+   "name": "مركز الجزيرة للدراسات",
+   "site": 118,
+   "site_note": "حدّ أدنى: 118 مادة مؤرخة من القائمة المرصودة (ids 6380–6731)",
+   "status": "حدّ أدنى",
+   "tg": "قناة متوقفة منذ نوفمبر 2025",
+   "yt": "لا فيديو في 2026 بعد مايو",
+   "source": "agents/ajcs/nodes2.json"
+  },
+  {
+   "slug": "acrps",
+   "name": "المركز العربي للأبحاث ودراسة السياسات",
+   "site": null,
+   "site_note": "غير متاح: القوائم السنوية لم تُعدّ",
+   "status": "غير متاح",
+   "tg": "—",
+   "yt": "94,100 مشترك (لقطة)",
+   "source": "—"
+  },
+  {
+   "slug": "ahram",
+   "name": "مركز الأهرام للدراسات السياسية والاستراتيجية",
+   "site": null,
+   "site_note": "غير متاح: الموقع يرفض كل قراءة (403)",
+   "status": "غير متاح",
+   "tg": "—",
+   "yt": "—",
+   "source": "—"
+  },
+  {
+   "slug": "epc",
+   "name": "مركز الإمارات للسياسات",
+   "site": null,
+   "site_note": "غير متاح للسنة: النشرات المرصودة تبدأ 4 أغسطس 2026 (124 مادة)",
+   "status": "جزئي",
+   "tg": "غير متاح كاملًا (بيانات 90 يومًا فقط)",
+   "yt": "—",
+   "source": "agents/epc/items_all.json"
+  },
+  {
+   "slug": "chatham",
+   "name": "Chatham House",
+   "site": null,
+   "site_note": "غير متاح: خلاصة RSS تعرض 50 عنصرًا فقط، والموقع يحجب القراءة الآلية",
+   "status": "غير متاح",
+   "tg": "—",
+   "yt": "109,000 مشترك (لقطة)",
+   "source": "—"
+  },
+  {
+   "slug": "carnegie",
+   "name": "Carnegie Endowment",
+   "site": 375,
+   "site_note": "تقريبي: 375 عنصرًا بتاريخ آخر تعديل في 2026 (لا تاريخ نشر لكل عنصر)",
+   "status": "تقريبي",
+   "tg": "—",
+   "yt": "87,700 مشترك (لقطة)",
+   "source": "https://carnegieendowment.org/sitemap (lastmod)"
+  },
+  {
+   "slug": "icg",
+   "name": "International Crisis Group",
+   "site": null,
+   "site_note": "غير متاح: خلاصتا RSS تعرضان 10 عناصر لكل واحدة، والموقع يحجب القراءة",
+   "status": "غير متاح",
+   "tg": "—",
+   "yt": "23,300 مشترك (لقطة)",
+   "source": "—"
+  },
+  {
+   "slug": "brookings",
+   "name": "Brookings Institution",
+   "site": 1319,
+   "site_note": "مقالات (article) 1,319 + فعاليات 143 + رسوم تفاعلية 1,102 + كتب 20 + مجموعات 21 (واجهة WordPress). البودكاست غير محسوب",
+   "status": "كامل للأنواع المذكورة",
+   "tg": "—",
+   "yt": "175,000 مشترك (لقطة)",
+   "source": "https://www.brookings.edu/wp-json/wp/v2/{article,event,interactive,book,collection}?after=2026-01-01"
+  },
+  {
+   "slug": "csis",
+   "name": "CSIS",
+   "site": null,
+   "site_note": "غير متاح: قوائم الموقع حُجبت (403)",
+   "status": "غير متاح",
+   "tg": "—",
+   "yt": "410,000 مشترك (لقطة)",
+   "source": "—"
+  }
+ ]
+}

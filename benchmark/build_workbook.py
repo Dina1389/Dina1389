@@ -473,6 +473,17 @@ def build():
     for c in ws[2]:
         c.fill = GREY
 
+
+    # ---------- 13. Full-year 2026 ----------
+    if os.path.exists(os.path.join(DATA, "y2026.json")):
+        Y = json.load(open(os.path.join(DATA, "y2026.json"), encoding="utf8"))
+        ws = sheet(wb, "سنة 2026 حتى اليوم", ["المركز", "إصدارات الموقع منذ 1 يناير 2026", "الحالة", "ملاحظة العدّ", "تيليغرام (2026)", "يوتيوب (2026)", "المصدر"], [38, 18, 16, 60, 34, 34, 60])
+        for r in Y["rows"]:
+            ws.append([r["name"], r["site"] if r["site"] is not None else NA, r["status"], r["site_note"], r["tg"], r["yt"], r["source"]])
+        ws.append([])
+        ws.append(["الفترة: " + Y["period"] + ". «حدّ أدنى» يعني أن المصدر لم يغطِّ كل السنة. X لا يُعدّ للسنة لأن الصفحة العامة تعرض آخر 5 منشورات فقط."])
+        finish(ws, link_cols=(7,))
+
     wb.save(OUT)
     print("saved", OUT, "centers with data:", len(D), "/", len(CENTERS))
 

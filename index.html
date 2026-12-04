@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>تقرير تعريفي: منتدى مُخا</title>
+<title>تقرير تعريفي: منتدى المخا لبناء القدرات</title>
 <style>
   :root {
     --ink: #1f2933;
@@ -26,7 +26,7 @@
     font-size: 17px;
   }
   .page {
-    max-width: 880px;
+    max-width: 920px;
     margin: 24px auto;
     background: var(--paper);
     padding: 48px 56px;
@@ -41,7 +41,7 @@
     padding-bottom: 6px;
     margin: 0 0 16px;
   }
-  h3 { font-size: 1.1em; margin: 20px 0 8px; color: var(--ink); }
+  h3 { font-size: 1.1em; margin: 24px 0 8px; color: var(--ink); }
   p { margin: 0 0 12px; }
   .cover {
     text-align: center;
@@ -51,55 +51,67 @@
   .cover .kicker { color: var(--muted); font-size: 0.95em; margin-bottom: 8px; }
   .cover h1 { font-size: 2.1em; margin: 0 0 12px; }
   .cover .tagline { color: var(--muted); margin: 0; }
-  .cover .logo-note {
-    display: inline-block;
-    margin-top: 18px;
-    font-size: 0.85em;
-    color: var(--muted);
-    border: 1px dashed var(--line);
-    padding: 6px 14px;
-    border-radius: 4px;
-  }
+  .cover .meta { margin-top: 18px; font-size: 0.88em; color: var(--muted); }
   .notice {
     background: var(--warn-soft);
     border-right: 4px solid var(--warn);
     padding: 14px 18px;
     border-radius: 4px;
     margin: 0 0 20px;
-    font-size: 0.95em;
+    font-size: 0.93em;
   }
   .notice strong { color: var(--warn); }
+  .notice.info { background: var(--accent-soft); border-color: var(--accent); }
+  .notice.info strong { color: var(--accent); }
   .tag {
     display: inline-block;
-    font-size: 0.78em;
-    padding: 2px 10px;
+    font-size: 0.76em;
+    padding: 1px 10px;
     border-radius: 999px;
     background: var(--accent-soft);
     color: var(--accent);
     white-space: nowrap;
+    vertical-align: middle;
   }
   .tag.pending { background: var(--warn-soft); color: var(--warn); }
-  .proposed { border: 1px dashed var(--accent); padding: 2px 10px; border-radius: 4px; font-size: 0.85em; color: var(--accent); }
+  .proposed {
+    display: inline-block;
+    border: 1px dashed var(--accent);
+    padding: 0 10px;
+    border-radius: 4px;
+    font-size: 0.82em;
+    color: var(--accent);
+    margin-left: 6px;
+  }
+  .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin: 18px 0 6px; }
+  .stat { border: 1px solid var(--line); border-radius: 6px; padding: 14px 16px; }
+  .stat b { display: block; font-size: 1.5em; color: var(--accent); line-height: 1.4; }
+  .stat span { font-size: 0.88em; color: var(--muted); }
+  .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .vm div { border: 1px solid var(--line); border-radius: 6px; padding: 16px 18px; }
+  .vm h3 { margin-top: 0; color: var(--accent); }
   .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-  table { width: 100%; border-collapse: collapse; font-size: 0.95em; }
+  table { width: 100%; border-collapse: collapse; font-size: 0.92em; }
   th, td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
   th { background: var(--accent-soft); color: var(--accent); font-weight: 700; }
-  td.pending-cell { color: var(--muted); font-style: italic; }
+  td small { color: var(--muted); display: block; line-height: 1.6; margin-top: 4px; }
   ul { padding-right: 20px; margin: 0 0 12px; }
-  li { margin-bottom: 6px; }
-  .source-list li { font-size: 0.93em; word-break: break-all; }
+  li { margin-bottom: 8px; }
+  .source-list li { font-size: 0.9em; }
+  .source-list a { word-break: break-word; }
   a { color: var(--accent); }
   .footer-note { color: var(--muted); font-size: 0.85em; margin-top: 40px; border-top: 1px solid var(--line); padding-top: 14px; }
 
-  @media (max-width: 600px) {
-    .page { padding: 28px 20px; margin: 0; border: none; border-radius: 0; }
+  @media (max-width: 640px) {
+    .page { padding: 28px 18px; margin: 0; border: none; border-radius: 0; }
     body { font-size: 16px; }
-    .cover h1 { font-size: 1.7em; }
-    table.roadmap thead { display: none; }
-    table.roadmap, table.roadmap tbody, table.roadmap tr, table.roadmap td { display: block; width: 100%; }
-    table.roadmap tr { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 14px; padding: 6px 0; }
-    table.roadmap td { border-bottom: none; padding: 6px 14px; }
-    table.roadmap td::before {
+    .cover h1 { font-size: 1.65em; }
+    .vm { grid-template-columns: 1fr; }
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { border: 1px solid var(--line); border-radius: 6px; margin-bottom: 14px; padding: 6px 0; }
+    table.stack td { border-bottom: none; padding: 5px 14px; }
+    table.stack td::before {
       content: attr(data-label);
       display: block;
       font-size: 0.8em;
@@ -107,15 +119,15 @@
       font-weight: 700;
     }
   }
-  table.roadmap { font-size: 0.9em; }
 
   @media print {
-    body { background: #fff; font-size: 11pt; }
-    .page { border: none; box-shadow: none; margin: 0; max-width: none; padding: 0; }
-    section { page-break-inside: avoid; }
-    h2 { page-break-after: avoid; }
+    body { background: #fff; font-size: 10.5pt; }
+    .page { border: none; margin: 0; max-width: none; padding: 0; }
+    section { page-break-inside: auto; }
+    h2, h3 { page-break-after: avoid; }
+    tr, .stat, .vm div { page-break-inside: avoid; }
     a { color: var(--ink); text-decoration: none; }
-    .footer-note { margin-top: 20px; }
+    .source-list a::after { content: " (" attr(href) ")"; font-size: 0.85em; color: var(--muted); word-break: break-all; }
   }
 </style>
 </head>
@@ -125,194 +137,276 @@
   <!-- 1. الغلاف -->
   <header class="cover">
     <div class="kicker">تقرير تعريفي</div>
-    <h1>منتدى مُخا</h1>
-    <p class="tagline">منتدى لبناء القدرات والبحث في التنمية وإعادة الإعمار والحوكمة في اليمن</p>
-    <span class="logo-note">الشعار: لم يُتح التحقق منه بعد</span>
+    <h1>منتدى المخا لبناء القدرات</h1>
+    <p class="tagline">منصة تدريبية وبحثية لتأهيل الباحثين اليمنيين والقيادات الشابة</p>
+    <p class="meta">مبادرة أطلقها مركز المخا للدراسات الاستراتيجية · إسطنبول · ديسمبر 2026</p>
   </header>
 
   <div class="notice" style="margin-top:24px">
-    <strong>ملاحظة حول حالة هذا التقرير:</strong>
-    تعذّر فتح الرابط المرجعي <span dir="ltr">form.mokha.cc/forum</span>، إذ رفضت شبكة الجلسة الاتصال به (خطأ 403 من البروكسي). كما تعذّر فتح النطاق الرسمي <span dir="ltr">forum.mokhacenter.org</span> من الجلسة نفسها. لذلك اعتمد التقرير على مقتطفات نتائج البحث فقط، وكل بند عليه وسم يوضح مستوى توثيقه. لم يُضَف أي اسم أو رقم أو شراكة من الذاكرة. يُرجى التحقق من البنود الموسومة «بانتظار التحقق» قبل الاستخدام الرسمي.
+    <strong>حول مصادر هذا التقرير:</strong>
+    استُخرجت المعلومات من صفحات موقع المنتدى الرسمي ومركز المخا كما تظهر في فهارس محركات البحث، لأن فتح الصفحات مباشرة تعذّر من بيئة الإعداد. ولم يكن الدخول إلى حساب المنتدى على إنستغرام متاحًا. كل معلومة مربوطة بمصدرها في القسم الأخير، والمواضع التي تتعارض فيها التواريخ بين صفحتين مذكورة صراحة. الأقسام الموسومة «صياغة مقترحة» أو «خطة مقترحة» من إعداد محرر التقرير، وليست صادرة عن المنتدى.
   </div>
 
   <!-- 2. الملخص التنفيذي -->
   <section>
     <h2>الملخص التنفيذي</h2>
     <p>
-      منتدى مُخا منبر يعمل على بناء القدرات المعرفية والعملية لدى الباحثين وقادة المجتمع المحلي في قضايا التنمية وإعادة الإعمار والعدالة الانتقالية والحوكمة الرشيدة في اليمن، وفق ما تصفه نتائج البحث المتاحة.
-      <span class="tag">مقتطف من نتائج البحث</span>
+      منتدى المخا لبناء القدرات مبادرة أطلقها مركز المخا للدراسات الاستراتيجية مطلع عام 2025، وأُعلن عنه رسميًا في 1 يوليو 2025. يعمل منصةً تدريبية وبحثية لتأهيل الباحثين اليمنيين والقيادات الشابة، ويركّز على قضايا التنمية وإعادة الإعمار والعدالة الانتقالية والحوكمة الرشيدة في اليمن. يقع مقرّه في إسطنبول.
     </p>
     <p>
-      أُطلق المنتدى ضمن مبادرة أولى أعلنها مركز مُخا للدراسات الاستراتيجية في مطلع عام 2025، وأُعلن رسميًا في 1 يوليو 2025.
-      <span class="tag">مقتطف من نتائج البحث</span>
+      نفّذ المنتدى خلال عامه الأول دبلومات ودورات متخصصة في العلاقات الدولية والبحث السياسي ومناهج البحث والكتابة الإبداعية. وعمل في ذلك بالشراكة مع <strong>أكاديميا الشرق</strong>، و<strong>اتحاد الطلاب اليمنيين في تركيا</strong>، و<strong>معهد الجزيرة للإعلام</strong> عبر مبادرة «سفراء الجزيرة». كما فتح قناة تعاون مع <strong>بلدية باغجيلار</strong> في إسطنبول.
     </p>
-    <p>
-      <span class="tag pending">بانتظار التحقق</span>
-      لم تُستخرج بعد الإنجازات الكمية (عدد الفعاليات والمتدربين والمخرجات)، ولا قائمة الشركاء المعتمدين. يحتاج هذا القسم إلى فتح صفحات المنتدى الرسمية.
-    </p>
+    <div class="stats">
+      <div class="stat"><b>+70</b><span>طالبًا يمنيًا من 23 مدينة تركية في الملتقى الأول لبرنامج القيادات الشبابية</span></div>
+      <div class="stat"><b>12 أسبوعًا</b><span>مدة دبلوم التأهيل القيادي في العلاقات الدولية، بالشراكة مع أكاديميا الشرق</span></div>
+      <div class="stat"><b>+90%</b><span>نسبة الرضا المعلنة في التقرير الختامي للدبلوم</span></div>
+      <div class="stat"><b>4 شركاء</b><span>جهات تعاون موثّقة في أنشطة المنتدى نفسه</span></div>
+    </div>
   </section>
 
   <!-- 3. الرؤية والرسالة والأهداف -->
   <section>
     <h2>الرؤية والرسالة والأهداف</h2>
-    <h3>الصياغة الرسمية</h3>
-    <p><span class="tag pending">بانتظار التحقق</span> لم تُفتح صفحة «عن المنتدى» بعد، ولذلك لا تُنقل هنا أي صياغة رسمية.</p>
-
-    <h3>مجالات العمل الموثّقة في نتائج البحث</h3>
-    <ul>
-      <li>تدريب الباحثين وقادة المجتمع المحلي.</li>
-      <li>قضايا التنمية وإعادة الإعمار في اليمن.</li>
-      <li>العدالة الانتقالية.</li>
-      <li>الحوكمة الرشيدة.</li>
-    </ul>
-    <h3>أهداف مقترحة لعرضها بعد التحقق</h3>
-    <p class="notice" style="background:var(--accent-soft);border-color:var(--accent);margin:0">
-      <span class="proposed">صياغة مقترحة</span>
-      تُستبدل هذه الأهداف بالصياغة الرسمية متى توفرت: (1) رفع القدرات البحثية لدى المهتمين بالشأن اليمني، (2) ربط الباحثين بقادة المجتمع المحلي، (3) تناول قضايا التنمية والعدالة والحوكمة بأسلوب تدريبي.
+    <h3 style="margin-top:0">ما يصف به المنتدى نفسه</h3>
+    <p>
+      يصف المنتدى نفسه في موقعه بأنه منصة مخصصة لتمكين الباحثين وقادة المجتمع عبر برامج تدريبية متقدمة، تعمل بالشراكة مع مؤسسات أكاديمية ومجتمعية محلية ودولية. ويعلن انفتاحه على التعاون مع مراكز الأبحاث والجامعات والجهات الرسمية والمنظمات غير الحكومية.
+      <span class="tag">من موقع المنتدى</span>
     </p>
+    <p>
+      يستهدف المنتدى صنّاع القرار، والقيادات الشابة، والطلاب اليمنيين، والعاملين في العدالة الانتقالية والتنمية، وأعضاء النقابات ومؤسسات المجتمع المدني. ويقدّم ذلك عبر أربعة مسارات: الباحث الاقتصادي، والباحث السياسي، والقيادة المجتمعية وقادة الرأي، والتعاون مع النقابات والاتحادات.
+      <span class="tag">من موقع المنتدى</span>
+    </p>
+    <p><span class="tag pending">غير متاح</span> لم تظهر في المصادر المتاحة صياغة رسمية بعنوان «الرؤية» أو «الرسالة»، لذلك نقترح الصياغة التالية:</p>
+
+    <div class="vm">
+      <div>
+        <h3><span class="proposed">صياغة مقترحة</span> الرؤية</h3>
+        <p>أن يكون منتدى المخا المنصة اليمنية الرائدة في إعداد جيل من الباحثين والقيادات القادرين على صناعة السياسات وقيادة التعافي وإعادة بناء المؤسسات في اليمن.</p>
+      </div>
+      <div>
+        <h3><span class="proposed">صياغة مقترحة</span> الرسالة</h3>
+        <p>نؤهّل الباحثين والقيادات اليمنية الشابة عبر برامج تدريبية وبحثية تطبيقية، نصممها بالشراكة مع مؤسسات أكاديمية وإعلامية ومجتمعية. نربط فيها المعرفة بالممارسة، ونحوّل الحوار إلى مخرجات تخدم التنمية والحوكمة والعدالة الانتقالية.</p>
+      </div>
+    </div>
+
+    <h3><span class="proposed">صياغة مقترحة</span> الأهداف</h3>
+    <ul>
+      <li><strong>تأهيل الباحثين:</strong> بناء مهارات المنهجية البحثية والتحليل السياسي والاقتصادي، وتوظيف أدوات الذكاء الاصطناعي في البحث.</li>
+      <li><strong>إعداد القيادات:</strong> تمكين الشباب اليمني، في تركيا وخارجها، من أدوار قيادية في مؤسسات المجتمع المدني والاتحادات الطلابية.</li>
+      <li><strong>ربط المعرفة بصنع القرار:</strong> تحويل مخرجات التدريب إلى أوراق وتوصيات في التنمية وإعادة الإعمار والحوكمة والعدالة الانتقالية.</li>
+      <li><strong>بناء شبكة شراكات:</strong> توسيع التعاون مع مؤسسات أكاديمية وإعلامية وبلدية لنقل الخبرة العملية إلى الكوادر اليمنية.</li>
+    </ul>
   </section>
 
   <!-- 4. أبرز الإنجازات -->
   <section>
-    <h2>أبرز الإنجازات</h2>
+    <h2>أبرز الإنجازات: أنشطة المنتدى وبرامجه</h2>
+    <p>يرصد الجدول جميع أنشطة المنتدى التي ظهرت في المصادر المتاحة، مرتبة زمنيًا. يُذكر الشريك ونوع العلاقة كما وردا في المصدر.</p>
     <div class="table-wrap">
-      <table>
+      <table class="stack">
         <thead>
           <tr>
-            <th>النشاط أو الحدث</th>
+            <th>النشاط</th>
             <th>التاريخ</th>
-            <th>المخرج والأثر</th>
-            <th>درجة التوثيق</th>
+            <th>الشريك وطبيعة العلاقة</th>
+            <th>المخرجات والنتائج المنشورة</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td>إعلان انطلاق المنتدى</td>
-            <td>1 يوليو 2025</td>
-            <td>إعلان رسمي عن انطلاق المبادرة. لم يُوثَّق أثرها بعد.</td>
-            <td><span class="tag">مقتطف من نتائج البحث</span></td>
+            <td data-label="النشاط"><strong>دورة متخصصة في مناهج البحث وأدوات الذكاء الاصطناعي</strong></td>
+            <td data-label="التاريخ">8–9 فبراير 2025</td>
+            <td data-label="الشريك وطبيعة العلاقة">لم يُذكر شريك</td>
+            <td data-label="المخرجات والنتائج المنشورة">برنامج حضوري لمدة يومين (8 ساعات تدريبية) في مناهج البحث الأكاديمي.</td>
           </tr>
           <tr>
-            <td>برامج التدريب والفعاليات والمشاريع</td>
-            <td class="pending-cell">لم تُحدَّد</td>
-            <td class="pending-cell">لم تُستخرج الأسماء والمخرجات من صفحة الأنشطة</td>
-            <td><span class="tag pending">بانتظار التحقق</span></td>
+            <td data-label="النشاط"><strong>برنامج التأهيل الاستراتيجي للقيادات الشبابية</strong></td>
+            <td data-label="التاريخ">مارس – سبتمبر 2025<small>يرد في رابط الصفحة «مارس – أغسطس»</small></td>
+            <td data-label="الشريك وطبيعة العلاقة"><strong>اتحاد الطلاب اليمنيين في إسطنبول</strong>: الجهة المنفذة، و«برعاية مشتركة» من المنتدى. نُظّم حفل الإطلاق بالاشتراك مع مركز المخا ومؤسسات أخرى.<small>ذكرت نتيجة بحث واحدة أن أكاديمية العلاقات الدولية شاركت في الرعاية، ولم تؤكد ذلك المصادر الأخرى.</small></td>
+            <td data-label="المخرجات والنتائج المنشورة">120 ساعة تدريبية على ستة أشهر، بين التدريب عن بُعد وملتقيين حضوريين في إسطنبول. يستهدف 70 قائدًا شابًا. شارك في الملتقى الأول أكثر من 70 طالبًا من 23 مدينة تركية.</td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>دورة الكتابة الإبداعية</strong></td>
+            <td data-label="التاريخ">يونيو 2025<small>تواريخ البدء والانتهاء في الصفحة متعارضة</small></td>
+            <td data-label="الشريك وطبيعة العلاقة">ضمن مبادرة «سفراء الجزيرة» التابعة لـ<strong>معهد الجزيرة للإعلام</strong>، و«بالشراكة مع» <strong>نادي بوصلة</strong>. استضافتها قاعة المنتدى.</td>
+            <td data-label="المخرجات والنتائج المنشورة">10 ساعات تدريبية على يومين، و12 متدربًا. اكتسب المشاركون مهارات التخطيط المسبق والخرائط الذهنية وأنواع القصة.</td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>لقاء مدير المنتدى مع مدير العلاقات الخارجية في بلدية باغجيلار</strong></td>
+            <td data-label="التاريخ">2025<small>التاريخ الدقيق غير ظاهر في المصدر</small></td>
+            <td data-label="الشريك وطبيعة العلاقة"><strong>بلدية باغجيلار</strong> (إسطنبول): لقاء لبحث التعاون، وليس شراكة موقّعة.</td>
+            <td data-label="المخرجات والنتائج المنشورة">أبدت البلدية استعدادها للتعاون في التدريب ونقل خبرتها في الإدارة العامة والتخطيط إلى الكوادر اليمنية، واهتمامها بمشاريع لتدريب كوادر السلطات المحلية في اليمن. واتُّفق على دعوتها إلى حفل ختام برنامج القيادات الشبابية.</td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>الدبلوم الصيفي المكثف</strong></td>
+            <td data-label="التاريخ">صيف 2025<small>التواريخ في الصفحة غير متسقة</small></td>
+            <td data-label="الشريك وطبيعة العلاقة">لم يُذكر شريك</td>
+            <td data-label="المخرجات والنتائج المنشورة">24 ساعة تدريبية لطلاب الجامعات اليمنيين في تركيا، عن تاريخ اليمن الحديث وسياسته وبنيته الاجتماعية.</td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>دبلوم التأهيل القيادي في العلاقات الدولية</strong></td>
+            <td data-label="التاريخ">19 يوليو – 12 أكتوبر 2025<small>تذكر صفحة البرنامج 5 أكتوبر موعدًا للختام</small></td>
+            <td data-label="الشريك وطبيعة العلاقة">«بالشراكة مع» <strong>أكاديميا الشرق</strong></td>
+            <td data-label="المخرجات والنتائج المنشورة">برنامج مدمج لمدة 12 أسبوعًا في إسطنبول، هدفه المعلن تمكين 50 باحثًا يمنيًا. أعلن التقرير الختامي نسبة رضا تجاوزت 90% و«مخرجات بحثية نوعية».</td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>دبلوم الباحث السياسي المتقدم (المستوى الأول)</strong></td>
+            <td data-label="التاريخ">غير محدد في المصادر</td>
+            <td data-label="الشريك وطبيعة العلاقة">من تنظيم المنتدى، ولم يُذكر شريك</td>
+            <td data-label="المخرجات والنتائج المنشورة">يبني المنهجية العلمية ومهارات الكتابة البحثية. تذكر صفحة لمركز المخا 13 خريجًا من الدفعة الأولى.<small>لم يُتحقق من أن الدفعة نفسها نُفّذت تحت مظلة المنتدى.</small></td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>دبلوم الباحث الاقتصادي المتقدم</strong></td>
+            <td data-label="التاريخ">مُدرج ضمن «البرامج المستقبلية»</td>
+            <td data-label="الشريك وطبيعة العلاقة">لم يُذكر شريك</td>
+            <td data-label="المخرجات والنتائج المنشورة">شهران بواقع جلستين أسبوعيًا في مقر المنتدى بإسطنبول، لطلاب الاقتصاد والمالية.</td>
+          </tr>
+          <tr>
+            <td data-label="النشاط"><strong>برنامج الاتصال والتسويق السياسي</strong></td>
+            <td data-label="التاريخ">19 سبتمبر – 19 ديسمبر 2026<small>جارٍ وقت إعداد التقرير</small></td>
+            <td data-label="الشريك وطبيعة العلاقة">بالشراكة مع <strong>أكاديميا الشرق</strong>، المنصة التعليمية لمنتدى الشرق</td>
+            <td data-label="المخرجات والنتائج المنشورة">44 ساعة تدريبية بنظام مدمج في إسطنبول، تشمل الاتصال السياسي واستراتيجية الحملات والإعلام الرقمي ومشروعًا تطبيقيًا.</td>
           </tr>
         </tbody>
       </table>
     </div>
-    <p style="margin-top:12px;font-size:0.92em;color:var(--muted)">
-      يُميَّز في النسخة النهائية بين الفعالية المُقامة والمخرجات الصادرة عنها والأثر المدعوم بأدلة، ولا يُعرض أي أثر دون مصدر مباشر.
+    <p style="margin-top:12px;font-size:0.9em;color:var(--muted)">
+      تمييز المخرجات عن الأثر: الأرقام أعلاه أرقام مشاركة ورضا منشورة. لم تُنشر بعد مؤشرات أثر طويل المدى، مثل مسار الخريجين المهني أو استخدام التوصيات.
     </p>
   </section>
 
   <!-- 5. الشراكات والتعاون -->
   <section>
     <h2>الشراكات والتعاون</h2>
+    <h3 style="margin-top:0">أ. شركاء المنتدى</h3>
     <div class="table-wrap">
-      <table>
+      <table class="stack">
         <thead>
-          <tr>
-            <th>الجهة</th>
-            <th>طبيعة العلاقة</th>
-            <th>النشاط المشترك</th>
-          </tr>
+          <tr><th>الجهة</th><th>طبيعة العلاقة كما وردت</th><th>النشاط المشترك</th></tr>
         </thead>
         <tbody>
           <tr>
-            <td>مركز مُخا للدراسات الاستراتيجية</td>
-            <td>الجهة المنظِّمة للمنتدى، وفق ما تذكره نتائج البحث</td>
-            <td>إطلاق المبادرة وإدارتها</td>
+            <td data-label="الجهة"><strong>أكاديميا الشرق</strong> (Sharq Academia)<small>المنصة التعليمية لمنتدى الشرق، إسطنبول</small></td>
+            <td data-label="طبيعة العلاقة كما وردت">شراكة في تنفيذ البرامج، ومدرجة ضمن شركاء الصفحة الرئيسية</td>
+            <td data-label="النشاط المشترك">دبلوم التأهيل القيادي في العلاقات الدولية (2025)، وبرنامج الاتصال والتسويق السياسي (2026)</td>
           </tr>
           <tr>
-            <td class="pending-cell">لم تُحدَّد</td>
-            <td class="pending-cell">بانتظار التحقق</td>
-            <td class="pending-cell">بانتظار التحقق</td>
+            <td data-label="الجهة"><strong>اتحاد الطلاب اليمنيين في تركيا / إسطنبول</strong></td>
+            <td data-label="طبيعة العلاقة كما وردت">الاتحاد جهة منفّذة، والمنتدى راعٍ مشارك. مدرج ضمن شركاء الصفحة الرئيسية</td>
+            <td data-label="النشاط المشترك">برنامج التأهيل الاستراتيجي للقيادات الشبابية (2025)</td>
+          </tr>
+          <tr>
+            <td data-label="الجهة"><strong>معهد الجزيرة للإعلام</strong> (الدوحة)<small>عبر مبادرة «سفراء الجزيرة»</small></td>
+            <td data-label="طبيعة العلاقة كما وردت">تنظيم الدورة ضمن مبادرة المعهد، واستضافها المنتدى في قاعته</td>
+            <td data-label="النشاط المشترك">دورة الكتابة الإبداعية (2025)</td>
+          </tr>
+          <tr>
+            <td data-label="الجهة"><strong>نادي بوصلة</strong></td>
+            <td data-label="طبيعة العلاقة كما وردت">«بالشراكة مع»</td>
+            <td data-label="النشاط المشترك">دورة الكتابة الإبداعية (2025)</td>
+          </tr>
+          <tr>
+            <td data-label="الجهة"><strong>أكاديمية العلاقات الدولية</strong></td>
+            <td data-label="طبيعة العلاقة كما وردت">مدرجة ضمن شركاء الصفحة الرئيسية للمنتدى</td>
+            <td data-label="النشاط المشترك">لم يُحدَّد نشاط مشترك مع المنتدى نفسه. أشرفت على «دبلوم التأهيل الدبلوماسي» (2022–2023) بالشراكة مع مركز المخا، أي قبل تأسيس المنتدى</td>
+          </tr>
+          <tr>
+            <td data-label="الجهة"><strong>بلدية باغجيلار</strong> (إسطنبول)</td>
+            <td data-label="طبيعة العلاقة كما وردت">لقاء تعاون واستعداد معلن، وليس شراكة موقّعة</td>
+            <td data-label="النشاط المشترك">دعوة إلى حفل ختام برنامج القيادات الشبابية، ومناقشة تدريب كوادر السلطات المحلية</td>
           </tr>
         </tbody>
       </table>
     </div>
+
+    <h3>ب. شراكات الجهة المنظِّمة (مركز المخا للدراسات الاستراتيجية)، للتمييز</h3>
+    <p style="font-size:0.93em">هذه شراكات المركز الأم، وليست شراكات المنتدى. نذكرها لأنها قد تفيد في بناء علاقات للمنتدى مستقبلًا. المركز مبادرة بحثية تابعة لجمعية «اليمن الدولية للأبحاث» (YEMEN ULUSLARARASI ARAŞTIRMA DERNEĞİ) المسجلة في تركيا.</p>
+    <ul>
+      <li><strong>مؤسسة Forward Thinking البريطانية:</strong> مذكرة تعاون (سبتمبر 2025) تشمل إعداد دراسات مشتركة، وندوة «اليمن في ظل التطورات الإقليمية والدولية» (2025)، وجلسة نقاشية عن الأزمة اليمنية مع برلمانيات وقيادات نسائية بالشراكة مع منتدى ريدان (2026).</li>
+      <li><strong>منظمة سائس للتنمية الدبلوماسية وحقوق الإنسان:</strong> شراكة تعاون (المكلا).</li>
+      <li><strong>المنتدى السياسي العربي:</strong> ندوة اقتصادية في مأرب عن «الوضع الاقتصادي في اليمن».</li>
+      <li><strong>مركز الحوار السوري:</strong> بحث أوجه التعاون الممكنة مع المركز.</li>
+    </ul>
   </section>
 
-  <!-- 6. خارطة طريق مقترحة للمنتدى خلال 12 شهرًا -->
+  <!-- 6. خارطة طريق مقترحة -->
   <section>
-    <h2>خارطة طريق مقترحة للمنتدى خلال 12 شهرًا</h2>
-    <p class="notice" style="background:var(--accent-soft);border-color:var(--accent);margin:0 0 16px">
-      <span class="proposed">خطة مقترحة</span>
-      هذا القسم مقترح من معدّ التقرير، وليس خطة معلنة من المنتدى. لم يُعثر على أهداف مستقبلية أعلنها المنتدى رسميًا في المصادر التي أمكن الوصول إليها، علمًا بأن صفحاته الرسمية تعذّر فتحها. بُنيت الأهداف على مجالات عمله الموثقة: تدريب الباحثين وقادة المجتمع المحلي، والتنمية وإعادة الإعمار، والعدالة الانتقالية، والحوكمة الرشيدة. الجهات المذكورة فئات مقترحة للتواصل، وليست شراكات قائمة. الأرقام والمواعيد مقترحات قابلة للمراجعة.
-    </p>
+    <h2>خارطة طريق مقترحة للمنتدى خلال 12 شهرًا (2027)</h2>
+    <div class="notice info">
+      <strong>خطة مقترحة:</strong>
+      أعدّها محرر التقرير بناءً على أنشطة المنتدى وشراكاته الموثقة أعلاه. الأهداف المستقبلية المعلنة رسميًا في المصادر تقتصر على إدراج «دبلوم الباحث الاقتصادي المتقدم» ضمن البرامج المستقبلية، واستمرار برنامج الاتصال والتسويق السياسي حتى 19 ديسمبر 2026. الجهات المذكورة جهات مقترحة للتواصل، والأرقام المستهدفة قابلة للمراجعة.
+    </div>
 
     <div class="table-wrap">
-      <table class="roadmap">
+      <table class="stack">
         <thead>
           <tr>
             <th>الهدف</th>
             <th>النتيجة المستهدفة</th>
-            <th>المبادرة أو الفعالية</th>
+            <th>المبادرة</th>
             <th>جهات مقترحة للتواصل</th>
-            <th>الفترة المقترحة</th>
+            <th>الفترة</th>
             <th>مؤشر القياس</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td data-label="الهدف"><strong>1. تحويل الحوار إلى توصيات</strong></td>
-            <td data-label="النتيجة المستهدفة">ورقة توصيات مكتوبة في العدالة الانتقالية في اليمن</td>
-            <td data-label="المبادرة أو الفعالية">جلسة حوار متخصصة تُختتم بصياغة توصيات</td>
-            <td data-label="جهات مقترحة للتواصل">منظمات مجتمع مدني وباحثون مختصون في العدالة الانتقالية</td>
-            <td data-label="الفترة المقترحة">الربع الأول 2027</td>
-            <td data-label="مؤشر القياس">انعقاد الجلسة ونشر ورقة التوصيات خلال 30 يومًا منها</td>
+            <td data-label="الهدف"><strong>1. مأسسة الشراكات القائمة</strong></td>
+            <td data-label="النتيجة المستهدفة">تحويل التعاون القائم على مشروع واحد إلى اتفاقات سنوية واضحة</td>
+            <td data-label="المبادرة">مذكرات تفاهم بخطة برامج سنوية مشتركة</td>
+            <td data-label="جهات مقترحة للتواصل">أكاديميا الشرق، اتحاد الطلاب اليمنيين، معهد الجزيرة للإعلام</td>
+            <td data-label="الفترة">الربع الأول</td>
+            <td data-label="مؤشر القياس">3 مذكرات موقّعة (مقترح)</td>
           </tr>
           <tr>
-            <td data-label="الهدف"><strong>2. إنتاج عمل بحثي مشترك</strong></td>
-            <td data-label="النتيجة المستهدفة">ورقة بحثية مشتركة في التنمية وإعادة الإعمار</td>
-            <td data-label="المبادرة أو الفعالية">تعاون بحثي مع مؤسسة أكاديمية أو بحثية واحدة على الأقل</td>
-            <td data-label="جهات مقترحة للتواصل">مراكز أبحاث وجامعات يمنية وعربية، ومؤسسات بحثية في قطر</td>
-            <td data-label="الفترة المقترحة">الربع الثاني إلى الثالث 2027</td>
-            <td data-label="مؤشر القياس">اتفاق بحثي مكتوب، ثم ورقة مشتركة منشورة</td>
+            <td data-label="الهدف"><strong>2. تدريب كوادر الحكم المحلي</strong></td>
+            <td data-label="النتيجة المستهدفة">دفعة من الكوادر اليمنية مدرَّبة في الإدارة المحلية والتخطيط</td>
+            <td data-label="المبادرة">برنامج تطبيقي يستفيد من خبرة البلديات، مع زيارات ميدانية</td>
+            <td data-label="جهات مقترحة للتواصل">بلدية باغجيلار، وجهات تنموية تعمل في اليمن</td>
+            <td data-label="الفترة">الربع الثاني</td>
+            <td data-label="مؤشر القياس">20–25 متدربًا (مقترح)، وتقييم قبلي وبعدي</td>
           </tr>
           <tr>
-            <td data-label="الهدف"><strong>3. توسيع أثر التدريب</strong></td>
-            <td data-label="النتيجة المستهدفة">دفعة من الباحثين وقادة المجتمع المحلي مدرَّبة في الحوكمة الرشيدة</td>
-            <td data-label="المبادرة أو الفعالية">مسار تدريبي قصير بتقييم قبلي وبعدي</td>
-            <td data-label="جهات مقترحة للتواصل">قادة مجتمع محلي، ومؤسسات تدريب، وجهات تنموية تعمل في اليمن</td>
-            <td data-label="الفترة المقترحة">الربع الثاني 2027</td>
-            <td data-label="مؤشر القياس">عدد المتدربين (مقترح: 20 إلى 25) ونسبة التحسن في التقييم البعدي</td>
+            <td data-label="الهدف"><strong>3. تحويل الحوار إلى توصيات</strong></td>
+            <td data-label="النتيجة المستهدفة">ورقة توصيات في العدالة الانتقالية أو إعادة الإعمار</td>
+            <td data-label="المبادرة">جلسة حوار متخصصة تُختتم بتوصيات مكتوبة</td>
+            <td data-label="جهات مقترحة للتواصل">باحثون ومنظمات مجتمع مدني مختصة، وخريجو دبلومات المنتدى</td>
+            <td data-label="الفترة">الربع الثاني</td>
+            <td data-label="مؤشر القياس">نشر الورقة خلال 30 يومًا من الجلسة</td>
           </tr>
           <tr>
-            <td data-label="الهدف"><strong>4. تحويل الاهتمام إلى التزامات متابعة</strong></td>
-            <td data-label="النتيجة المستهدفة">اتفاق على خطوات متابعة محددة مع مؤسسات مهتمة</td>
-            <td data-label="المبادرة أو الفعالية">لقاء مع المؤسسات التي أبدت اهتمامًا خلال مؤتمر قطر</td>
-            <td data-label="جهات مقترحة للتواصل">ممثلو المؤسسات الذين يلتقيهم المدير في المؤتمر</td>
-            <td data-label="الفترة المقترحة">خلال شهرين من انتهاء المؤتمر</td>
-            <td data-label="مؤشر القياس">محضر لقاء بخطوات ومواعيد متفق عليها مع جهتين على الأقل (مقترح)</td>
+            <td data-label="الهدف"><strong>4. إنتاج بحثي مشترك</strong></td>
+            <td data-label="النتيجة المستهدفة">نشر أفضل مخرجات المتدربين أوراقًا بحثية</td>
+            <td data-label="المبادرة">سلسلة «أوراق المنتدى» بإشراف مركز المخا وشريك أكاديمي</td>
+            <td data-label="جهات مقترحة للتواصل">مركز المخا، جامعات ومراكز بحث عربية وتركية</td>
+            <td data-label="الفترة">الربع الثالث</td>
+            <td data-label="مؤشر القياس">4 أوراق منشورة (مقترح)</td>
           </tr>
           <tr>
-            <td data-label="الهدف"><strong>5. توثيق الإنجاز</strong></td>
-            <td data-label="النتيجة المستهدفة">سجل موثّق لأنشطة المنتدى ونتائجها</td>
-            <td data-label="المبادرة أو الفعالية">تقرير سنوي يرصد الفعاليات والمشاركين والمخرجات</td>
-            <td data-label="جهات مقترحة للتواصل">فريق المنتدى، والجهة المنظِّمة، والشركاء المشاركون في الأنشطة</td>
-            <td data-label="الفترة المقترحة">الربع الرابع 2027</td>
-            <td data-label="مؤشر القياس">نشر التقرير السنوي بأرقام مدعومة بمصادر</td>
+            <td data-label="الهدف"><strong>5. قياس الأثر وبناء شبكة الخريجين</strong></td>
+            <td data-label="النتيجة المستهدفة">سجل موثّق لأثر البرامج يدعم طلبات الشراكة والتمويل</td>
+            <td data-label="المبادرة">تقرير سنوي، وشبكة خريجين بلقاء سنوي</td>
+            <td data-label="جهات مقترحة للتواصل">خريجو البرامج، والشركاء الحاليون</td>
+            <td data-label="الفترة">الربع الرابع</td>
+            <td data-label="مؤشر القياس">تقرير منشور بأرقام موثقة، ونسبة متابعة الخريجين</td>
           </tr>
         </tbody>
       </table>
     </div>
 
-    <h3 style="margin-top:32px">فرص التعاون خلال مؤتمر قطر</h3>
-    <p>ثلاثة مجالات يمكن للمدير طرحها في لقاءاته خلال المؤتمر. لم يُزوَّد اسم المؤتمر ولا برنامجه، لذلك لم تُربط هذه المجالات بمحاوره، ويمكن تكييفها عند توفرهما.</p>
+    <h3>فرص التعاون خلال مؤتمر قطر</h3>
     <ul>
       <li>
-        <strong>شراكة بحثية في التنمية وإعادة الإعمار:</strong> مع مراكز الأبحاث والجامعات المهتمة بالشأن اليمني.
-        <br><em>خطوة المتابعة:</em> إرسال مذكرة مفاهيم من صفحة واحدة خلال أسبوعين من اللقاء، تقترح محورًا بحثيًا وجدولًا زمنيًا أوليًا.
+        <strong>توسيع التعاون مع معهد الجزيرة للإعلام:</strong> البناء على دورة الكتابة الإبداعية لإطلاق مسار سنوي في الإعلام والكتابة للباحثين اليمنيين، ضمن مبادرة «سفراء الجزيرة».
+        <br><em>خطوة المتابعة:</em> طلب لقاء مع ممثلي المعهد في الدوحة، وتقديم مقترح من صفحة واحدة بثلاث دورات مقترحة للعام المقبل.
       </li>
       <li>
-        <strong>مسار تدريبي مشترك في الحوكمة الرشيدة:</strong> تستضيفه مؤسسة شريكة أو تموّله أو ترشّح له مشاركين.
-        <br><em>خطوة المتابعة:</em> تحديد موعد اجتماع افتراضي خلال شهر لتحديد الجمهور المستهدف والمحتوى ودور كل طرف.
+        <strong>شراكات بحثية مع مراكز الأبحاث والجامعات في قطر:</strong> لاستضافة مخرجات دبلومات المنتدى أو الإشراف المشترك عليها.
+        <br><em>خطوة المتابعة:</em> إرسال ملف تعريفي بالمنتدى وعيّنة من مخرجاته البحثية خلال أسبوعين من المؤتمر.
       </li>
       <li>
-        <strong>المشاركة في جلسة الحوار حول العدالة الانتقالية:</strong> بصفة متحدث أو جهة مشاركة في صياغة التوصيات.
-        <br><em>خطوة المتابعة:</em> توجيه دعوة مكتوبة تتضمن موعدًا مقترحًا وجدول أعمال أوليًا.
+        <strong>دعم برامج التنمية والحكم المحلي:</strong> مع الجهات التنموية والإنسانية المهتمة باليمن، بالاستفادة من نموذج التعاون المطروح مع بلدية باغجيلار.
+        <br><em>خطوة المتابعة:</em> الاتفاق على اجتماع افتراضي خلال شهر لتحديد الفئة المستهدفة ونطاق البرنامج.
       </li>
     </ul>
   </section>
@@ -320,31 +414,38 @@
   <!-- 7. التواصل والمصادر -->
   <section>
     <h2>التواصل والمصادر</h2>
-    <h3>الحسابات الرسمية</h3>
-    <p><span class="tag pending">بانتظار التحقق</span> لم تُزوَّد روابط الحسابات الرسمية، ولم يُتح التحقق منها من الجلسة.</p>
-    <h3>اسم المؤتمر</h3>
-    <p><span class="tag pending">بانتظار التحقق</span> لم يُزوَّد اسم المؤتمر، لذلك حُذف من التقرير.</p>
+    <h3 style="margin-top:0">قنوات التواصل</h3>
+    <ul>
+      <li>الموقع الرسمي: <a href="https://forum.mokhacenter.org/en/">forum.mokhacenter.org</a></li>
+      <li>إنستغرام: <a href="https://www.instagram.com/mokhaforum/">@mokhaforum</a></li>
+      <li>البريد الإلكتروني كما ورد في الموقع: <span dir="ltr">info@mokhforum.org</span> <span class="tag pending">يُرجى التأكد من التهجئة</span></li>
+      <li>العنوان: إسطنبول، تركيا</li>
+      <li>حسابات الجهة المنظِّمة: <a href="https://x.com/mokhacenter">X: @mokhacenter</a> · <a href="https://t.me/s/mokhacenter">تيليغرام</a> · <a href="https://mokhacenter.org/en/">mokhacenter.org</a></li>
+    </ul>
 
     <h3>المصادر</h3>
     <ul class="source-list">
-      <li>الرابط المرجعي للمستخدم (تعذّر الفتح، رفض البروكسي): <span dir="ltr">https://form.mokha.cc/forum</span></li>
-      <li>الموقع الرسمي المُكتشف عبر البحث (تعذّر الفتح من الجلسة): <span dir="ltr">https://forum.mokhacenter.org/en/</span></li>
-      <li>صفحة «عن المنتدى» (لم تُفتح): <span dir="ltr">https://forum.mokhacenter.org/en/about-the-forum/</span></li>
-      <li>صفحة «الأنشطة والبرامج والمشاريع» (لم تُفتح): <span dir="ltr">https://forum.mokhacenter.org/en/activities-programs-and-projects/</span></li>
-      <li>صفحة «الانضمام إلى المنتدى» (لم تُفتح): <span dir="ltr">https://forum.mokhacenter.org/en/join-the-forum/</span></li>
-      <li>صفحة «التواصل والمقترحات» (لم تُفتح): <span dir="ltr">https://forum.mokhacenter.org/en/contact-and-suggestions/</span></li>
-    </ul>
-
-    <h3>ما يلزم لاستكمال التقرير</h3>
-    <ul>
-      <li>السماح للجلسة بالوصول إلى <span dir="ltr">form.mokha.cc</span> و<span dir="ltr">forum.mokhacenter.org</span>، أو لصق نص الصفحات الرسمية في المحادثة.</li>
-      <li>روابط الحسابات الرسمية للمنتدى إن وُجدت.</li>
-      <li>اسم المؤتمر وبرنامجه إن أردت ربط فرص التعاون به.</li>
+      <li><a href="https://forum.mokhacenter.org/en/">الصفحة الرئيسية لمنتدى المخا لبناء القدرات</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/about-the-forum/">عن المنتدى</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/activities-programs-and-projects/">الأنشطة والبرامج والمشاريع</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/specialized-course-about-research-methodologies-ai-tools/">دورة مناهج البحث وأدوات الذكاء الاصطناعي</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/strategic-qualification-program-for-youth-leaders-march-august-2025/">برنامج التأهيل الاستراتيجي للقيادات الشبابية</a></li>
+      <li><a href="https://forum.mokhacenter.org/%D8%A7%D8%AE%D8%AA%D8%AA%D8%A7%D9%85-%D9%81%D8%B9%D8%A7%D9%84%D9%8A%D8%A7%D8%AA-%D8%AF%D9%88%D8%B1%D8%A9-%D8%A7%D9%84%D9%83%D8%AA%D8%A7%D8%A8%D8%A9-%D8%A7%D9%84%D8%A5%D8%A8%D8%AF%D8%A7%D8%B9%D9%8A/">اختتام دورة الكتابة الإبداعية</a></li>
+      <li><a href="https://forum.mokhacenter.org/%D9%85%D8%AF%D9%8A%D8%B1-%D9%85%D9%86%D8%AA%D8%AF%D9%89-%D8%A7%D9%84%D9%85%D8%AE%D8%A7-%D9%8A%D9%84%D8%AA%D9%82%D9%8A-%D9%85%D8%AF%D9%8A%D8%B1-%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D9%82%D8%A7%D8%AA-%D8%A7/">لقاء مدير المنتدى مع بلدية باغجيلار</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/intensive-summer-diploma/">الدبلوم الصيفي المكثف</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/leadership-qualification-in-international-relations/">دبلوم التأهيل القيادي في العلاقات الدولية</a></li>
+      <li><a href="https://forum.mokhacenter.org/%D8%A7%D9%84%D8%AA%D9%82%D8%B1%D9%8A%D8%B1-%D8%A7%D9%84%D8%AE%D8%AA%D8%A7%D9%85%D9%8A-%D9%84%D8%AF%D8%A8%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%AA%D8%A3%D9%87%D9%8A%D9%84-%D8%A7%D9%84%D9%82%D9%8A%D8%A7/">التقرير الختامي لدبلوم التأهيل القيادي</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/advanced-political-research-diploma-level-1/">دبلوم الباحث السياسي المتقدم (1)</a> · <a href="https://mokhacenter.org/%D8%AF%D8%A8%D9%84%D9%88%D9%85-%D8%A7%D9%84%D8%A8%D8%A7%D8%AD%D8%AB-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A-%D8%A7%D9%84%D9%85%D8%AA%D9%82%D8%AF%D9%85-%D8%A7%D9%84%D8%A3%D9%88%D9%84/">صفحة مركز المخا عن الدفعة الأولى</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/advanced-economic-researcher-diploma/">دبلوم الباحث الاقتصادي المتقدم</a></li>
+      <li><a href="https://forum.mokhacenter.org/%D8%A8%D8%B1%D9%86%D8%A7%D9%85%D8%AC-%D8%A7%D9%84%D8%A7%D8%AA%D8%B5%D8%A7%D9%84-%D9%88%D8%A7%D9%84%D8%AA%D8%B3%D9%88%D9%8A%D9%82-%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%B3%D9%8A/">برنامج الاتصال والتسويق السياسي</a></li>
+      <li><a href="https://forum.mokhacenter.org/en/diplomatic-qualification-diploma-2/">دبلوم التأهيل الدبلوماسي (2022–2023)</a></li>
+      <li><a href="https://mokhacenter.org/%D8%AA%D9%88%D9%82%D9%8A%D8%B9-%D9%85%D8%B0%D9%83%D8%B1%D8%A9-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A8%D9%8A%D9%86-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%AE%D8%A7-%D9%84%D9%84%D8%AF%D8%B1%D8%A7/">مذكرة تعاون مركز المخا وForward Thinking</a> · <a href="https://www.forward-thinking.org/highlights/seminar-on-yemen-in-the-context-of-regional-and-international-developments">ندوة Forward Thinking</a> · <a href="https://mokhacenter.org/en/women-leaders-and-parliamentarians-discuss-strengthening-responses-to-yemens-crisis/">جلسة القيادات النسائية</a></li>
+      <li><a href="https://mokhacenter.org/%D8%B4%D8%B1%D8%A7%D9%83%D8%A9-%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A8%D9%8A%D9%86-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%AE%D8%A7-%D9%84%D9%84%D8%AF%D8%B1%D8%A7%D8%B3%D8%A7%D8%AA-%D8%A7%D9%84/">شراكة مركز المخا ومنظمة سائس</a> · <a href="https://mokhacenter.org/%D9%85%D8%A3%D8%B1%D8%A8-%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D9%85%D8%AE%D8%A7-%D9%8A%D9%86%D8%B8%D9%85-%D9%86%D8%AF%D9%88%D8%A9-%D8%A7%D9%82%D8%AA%D8%B5%D8%A7%D8%AF%D9%8A%D8%A9-%D9%85%D9%88%D8%B3/">ندوة مأرب الاقتصادية</a> · <a href="https://sydialogue.org/%D9%85%D8%B1%D9%83%D8%B2-%D8%A7%D9%84%D8%AD%D9%88%D8%A7%D8%B1-%D8%A7%D9%84%D8%B3%D9%88%D8%B1%D9%8A-%D9%8A%D8%A8%D8%AD%D8%AB-%D8%A3%D9%88%D8%AC%D9%87-%D8%A7%D9%84%D8%AA%D8%B9%D8%A7%D9%88%D9%86-%D8%A7/">مركز الحوار السوري</a></li>
     </ul>
   </section>
 
   <p class="footer-note">
-    أُعدّ هذا التقرير من مقتطفات نتائج البحث ومن محاولات الوصول إلى المصادر الرسمية التي تعذّرت. يُعاد التحقق من البيانات قبل النشر أو الاستخدام الرسمي.
+    أُعدّ هذا التقرير في ديسمبر 2026 من المصادر المنشورة المذكورة أعلاه. يُستحسن التحقق من التواريخ المتعارضة، ومن قائمة الشركاء الكاملة، مع إدارة المنتدى قبل النشر الرسمي.
   </p>
 </div>
 </body>

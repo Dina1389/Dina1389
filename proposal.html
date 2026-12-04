@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>منتدى المخا لبناء القدرات | مقترح شراكة وتعاون</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #1f2d5c;
+    --blue: #2b6cb0;
+    --sky: #edf3f9;
+    --sky-2: #f6f9fc;
+    --ink: #1f2633;
+    --muted: #5f6b7a;
+    --line: #e1e7ee;
+    --sand: #f7f3ec;
+    --gold: #a77a2c;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: #eef1f5;
+    color: var(--ink);
+    font-family: "Tajawal", "IBM Plex Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    font-size: 16px;
+    line-height: 1.8;
+  }
+  .page { max-width: 940px; margin: 0 auto; background: #fff; }
+  .wrap { padding: 0 52px; }
+  a { color: var(--blue); }
+  strong { color: var(--navy); }
+  p { margin: 0 0 12px; }
+
+  /* الغلاف */
+  .cover { background: var(--navy); color: #fff; padding: 56px 52px 96px; }
+  .brand { font-size: 13px; opacity: .8; letter-spacing: .3px; }
+  .doc-type { display: inline-block; margin-top: 52px; font-size: 13px; font-weight: 700; border: 1px solid rgba(255,255,255,.45); border-radius: 999px; padding: 2px 14px; }
+  .cover h1 { font-size: 38px; font-weight: 800; line-height: 1.35; margin: 14px 0 10px; }
+  .cover .lead { font-size: 18px; max-width: 600px; opacity: .92; margin: 0; }
+  .cover .to { margin-top: 30px; font-size: 14px; opacity: .8; }
+
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: -56px 52px 0; position: relative; }
+  .stat { background: #fff; border-radius: 10px; padding: 16px 18px; border: 1px solid var(--line); box-shadow: 0 4px 18px rgba(31,45,92,.08); }
+  .stat b { display: block; font-size: 26px; font-weight: 800; color: var(--navy); line-height: 1.25; }
+  .stat span { display: block; font-size: 13px; color: var(--muted); line-height: 1.55; margin-top: 4px; }
+
+  /* الأقسام */
+  section { padding: 42px 0 6px; }
+  .sec-head { display: flex; align-items: center; gap: 12px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 1px solid var(--line); }
+  .sec-num { flex: none; width: 32px; height: 32px; border-radius: 8px; background: var(--sky); color: var(--navy); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
+  h2 { font-size: 22px; font-weight: 800; color: var(--navy); margin: 0; line-height: 1.4; }
+  h3 { font-size: 17px; font-weight: 700; margin: 0 0 6px; line-height: 1.5; }
+  .intro { font-size: 17px; }
+
+  .letter { background: var(--sand); border-radius: 12px; padding: 20px 24px; font-size: 16px; }
+  .letter p:last-child { margin: 0; }
+
+  .vm { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0 14px; }
+  .vm-card { border-radius: 10px; padding: 18px 20px; }
+  .vm-card.v { background: var(--navy); color: #fff; }
+  .vm-card.m { background: var(--sky); }
+  .vm-card .label { font-size: 13px; font-weight: 700; opacity: .8; margin-bottom: 4px; }
+  .vm-card p { margin: 0; font-size: 16px; }
+  .pillars { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .pillar { border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; text-align: center; font-weight: 700; color: var(--navy); font-size: 15px; background: var(--sky-2); }
+
+  /* الإنجازات */
+  .prog { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; margin-bottom: 12px; display: grid; grid-template-columns: 1fr auto; gap: 4px 18px; align-items: start; }
+  .prog h3 { margin: 0; }
+  .prog .yr { font-size: 13.5px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+  .prog p { grid-column: 1 / -1; margin: 0; font-size: 15px; color: #343c4d; }
+  .prog .kpis { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+  .kpi { font-size: 13px; background: var(--sky); color: var(--navy); border-radius: 999px; padding: 1px 12px; font-weight: 500; }
+  .kpi.with { background: var(--sand); color: var(--gold); font-weight: 700; }
+
+  /* الشركاء */
+  .partners { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .partner { border: 1px solid var(--line); border-radius: 10px; padding: 14px 18px; background: var(--sky-2); }
+  .partner .kind { font-size: 12.5px; font-weight: 700; color: var(--blue); }
+  .partner h3 { margin: 2px 0 2px; }
+  .partner p { font-size: 14.5px; margin: 0; color: var(--muted); }
+
+  /* ما نقدمه */
+  .offer { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .offer div { border-top: 3px solid var(--blue); background: var(--sky-2); border-radius: 8px; padding: 14px 16px; font-size: 15px; }
+  .offer b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 2px; }
+
+  /* نماذج التعاون */
+  .model { border: 1px solid var(--line); border-radius: 12px; margin-bottom: 14px; overflow: hidden; }
+  .model-head { background: var(--navy); color: #fff; padding: 10px 18px; display: flex; gap: 12px; align-items: baseline; }
+  .model-head i { font-style: normal; font-weight: 800; opacity: .7; }
+  .model-head h3 { margin: 0; color: #fff; }
+  .model-body { padding: 12px 18px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 18px; font-size: 14.5px; }
+  .model-body b { display: block; font-size: 12.5px; color: var(--blue); }
+  .model-body .ex { grid-column: 1 / -1; font-size: 13.5px; color: var(--muted); border-top: 1px dashed var(--line); padding-top: 8px; }
+
+  /* الخطة */
+  table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+  th, td { text-align: right; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { background: var(--sky); color: var(--navy); font-size: 14px; }
+  td b { color: var(--navy); }
+
+  /* الخطوات */
+  .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; counter-reset: s; }
+  .step { border: 1px solid var(--line); border-radius: 10px; padding: 14px; position: relative; font-size: 14.5px; }
+  .step::before { counter-increment: s; content: counter(s); display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--gold); color: #fff; font-weight: 800; margin-bottom: 6px; }
+  .step b { display: block; color: var(--navy); font-size: 15.5px; }
+
+  .contact { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .c-card { border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; }
+  .c-card small { display: block; font-size: 12.5px; color: var(--muted); }
+  .c-card a, .c-card span { font-weight: 700; color: var(--navy); text-decoration: none; font-size: 14.5px; white-space: nowrap; }
+  .closing { margin-top: 20px; text-align: center; font-size: 17px; color: var(--navy); font-weight: 700; }
+  footer { margin-top: 36px; background: var(--navy); color: #c9d2e6; text-align: center; font-size: 12.5px; padding: 16px; }
+
+  /* الهاتف */
+  @media (max-width: 720px) {
+    .wrap { padding: 0 18px; }
+    .cover { padding: 36px 20px 86px; }
+    .doc-type { margin-top: 32px; }
+    .cover h1 { font-size: 28px; }
+    .cover .lead { font-size: 16px; }
+    .stats { grid-template-columns: 1fr 1fr; margin: -54px 18px 0; }
+    .vm, .partners, .offer, .model-body, .contact { grid-template-columns: 1fr; }
+    .pillars, .steps { grid-template-columns: 1fr 1fr; }
+    .prog { grid-template-columns: 1fr; }
+    .c-card a, .c-card span { white-space: normal; word-break: break-word; }
+    table.stack thead { display: none; }
+    table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+    table.stack tr { border: 1px solid var(--line); border-radius: 10px; margin-bottom: 10px; padding: 4px 0; }
+    table.stack td { border: none; padding: 4px 14px; }
+    table.stack td::before { content: attr(data-label); display: block; font-size: 12.5px; color: var(--blue); font-weight: 700; }
+  }
+
+  /* الطباعة */
+  @page { size: A4; margin: 13mm; }
+  @media print {
+    * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    body { background: #fff; font-size: 10pt; line-height: 1.65; }
+    .page { max-width: none; }
+    .wrap { padding: 0; }
+    .cover { padding: 20mm 10mm 24mm; }
+    .cover h1 { font-size: 24pt; }
+    .cover .lead { font-size: 12pt; }
+    .stats { margin: -13mm 6mm 0; }
+    .stat { box-shadow: none; }
+    .stat b { font-size: 17pt; }
+    .stat span, th, .model-body b, .c-card small, .partner .kind { font-size: 8.5pt; }
+    section { padding: 7mm 0 0; }
+    h2 { font-size: 14pt; }
+    h3 { font-size: 11pt; }
+    .intro, .letter, .vm-card p { font-size: 10.5pt; }
+    .prog p, .partner p, .offer div, .model-body, table, .step, .kpi, .pillar { font-size: 9.5pt; }
+    .prog, .partner, .model, tr, .step, .vm-card, .offer div, .c-card, .letter { break-inside: avoid; }
+    .sec-head { break-after: avoid; }
+    .models-section { break-before: page; }
+    a { text-decoration: none; }
+    footer { margin-top: 8mm; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header class="cover">
+    <div class="brand">Mokha Forum for Capacity Building</div>
+    <div class="doc-type">مقترح شراكة وتعاون</div>
+    <h1>منتدى المخا لبناء القدرات</h1>
+    <p class="lead">نعدّ الباحثين اليمنيين والقيادات الشابة لصناعة السياسات وقيادة التعافي، وندعو المؤسسات إلى الشراكة معنا في هذه المهمة.</p>
+    <div class="to">مقدَّم إلى: المؤسسات والجهات المهتمة بالتعاون · إسطنبول</div>
+  </header>
+
+  <div class="stats">
+    <div class="stat"><b>5</b><span>برامج تدريبية أنجزناها منذ التأسيس</span></div>
+    <div class="stat"><b>+70</b><span>طالبًا من 23 مدينة تركية في ملتقى القيادات الشبابية</span></div>
+    <div class="stat"><b>+90%</b><span>رضا المشاركين في دبلوم التأهيل القيادي</span></div>
+    <div class="stat"><b>3</b><span>شركاء نفّذنا معهم برامج مشتركة</span></div>
+  </div>
+
+  <div class="wrap">
+
+    <!-- 1 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">1</div><h2>من نحن</h2></div>
+      <p class="intro">منتدى المخا لبناء القدرات مبادرة أطلقها <strong>مركز المخا للدراسات الاستراتيجية</strong> مطلع عام 2025، وأعلنّا انطلاقها رسميًا في <strong>1 يوليو 2025</strong>. نعمل من مقرنا في إسطنبول على تأهيل الباحثين وقادة المجتمع اليمنيين في قضايا التنمية وإعادة الإعمار والعدالة الانتقالية والحوكمة الرشيدة.</p>
+      <div class="vm">
+        <div class="vm-card v"><div class="label">رؤيتنا</div><p>أن نكون المنصة اليمنية الرائدة في إعداد باحثين وقيادات قادرين على صناعة السياسات وقيادة التعافي وبناء المؤسسات.</p></div>
+        <div class="vm-card m"><div class="label" style="color:var(--navy)">رسالتنا</div><p>نؤهّل الباحثين والقيادات اليمنية الشابة عبر برامج تدريبية وبحثية تطبيقية، نصممها مع شركائنا ونربط فيها المعرفة بالممارسة.</p></div>
+      </div>
+      <div class="pillars">
+        <div class="pillar">تأهيل الباحثين</div>
+        <div class="pillar">إعداد القيادات</div>
+        <div class="pillar">ربط المعرفة بالقرار</div>
+        <div class="pillar">بناء الشراكات</div>
+      </div>
+    </section>
+
+    <!-- 2 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">2</div><h2>لماذا نتواصل معكم</h2></div>
+      <div class="letter">
+        <p>يحتاج اليمن في مرحلة التعافي إلى كوادر تمتلك أدوات البحث والتحليل والقيادة. ونحن نصل إلى شريحة واسعة من الباحثين والطلاب اليمنيين في تركيا، ولدينا خبرة في تصميم برامج تدريبية تجمع بين التعلم الحضوري وعن بُعد.</p>
+        <p>نبحث عن شركاء يشاركوننا تصميم البرامج أو رعايتها أو الإشراف على مخرجاتها، لنوسّع أثرها ونحوّلها إلى نتائج ملموسة لصالح المؤسسات اليمنية.</p>
+      </div>
+    </section>
+
+    <!-- 3 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">3</div><h2>ما أنجزناه</h2></div>
+      <div class="prog">
+        <h3>دبلوم التأهيل القيادي في العلاقات الدولية</h3><span class="yr">يوليو – أكتوبر 2025</span>
+        <p>برنامج مدمج لمدة 12 أسبوعًا في إسطنبول، في القيادة والتحليل السياسي والتواصل الدبلوماسي.</p>
+        <div class="kpis"><span class="kpi with">بالشراكة مع أكاديميا الشرق</span><span class="kpi">12 أسبوعًا</span><span class="kpi">رضا المشاركين +90%</span></div>
+      </div>
+      <div class="prog">
+        <h3>برنامج التأهيل الاستراتيجي للقيادات الشبابية</h3><span class="yr">مارس – سبتمبر 2025</span>
+        <p>برنامج لستة أشهر لإعداد قيادات طلابية ومجتمعية، جمع بين التدريب عن بُعد وملتقيين حضوريين في إسطنبول.</p>
+        <div class="kpis"><span class="kpi with">برعايتنا وتنفيذ اتحاد الطلاب اليمنيين في إسطنبول</span><span class="kpi">120 ساعة تدريبية</span><span class="kpi">+70 طالبًا من 23 مدينة في الملتقى الأول</span></div>
+      </div>
+      <div class="prog">
+        <h3>دبلوم الباحث السياسي المتقدم: المستوى الأول</h3><span class="yr">2025</span>
+        <p>برنامج يبني المنهجية العلمية والقدرات البحثية ومهارات الكتابة لدى الباحثين السياسيين.</p>
+        <div class="kpis"><span class="kpi">مسار متدرّج</span><span class="kpi">من تنظيم المنتدى</span></div>
+      </div>
+      <div class="prog">
+        <h3>دورة الكتابة الإبداعية</h3><span class="yr">2025</span>
+        <p>استضفناها في قاعة المنتدى ضمن مبادرة «سفراء الجزيرة» التابعة لمعهد الجزيرة للإعلام.</p>
+        <div class="kpis"><span class="kpi with">بالشراكة مع نادي بوصلة</span><span class="kpi">10 ساعات تدريبية</span><span class="kpi">12 متدربًا</span></div>
+      </div>
+      <div class="prog">
+        <h3>دورة منهجيات البحث العلمي وأدوات الذكاء الاصطناعي</h3><span class="yr">2025</span>
+        <p>تدريب حضوري على مناهج البحث الأكاديمي وتوظيف أدوات الذكاء الاصطناعي.</p>
+        <div class="kpis"><span class="kpi">يومان</span><span class="kpi">8 ساعات تدريبية</span></div>
+      </div>
+    </section>
+
+    <!-- 4 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">4</div><h2>شركاؤنا</h2></div>
+      <div class="partners">
+        <div class="partner"><div class="kind">شريك أكاديمي</div><h3>أكاديميا الشرق</h3><p>شريكنا في تنفيذ دبلوم التأهيل القيادي في العلاقات الدولية.</p></div>
+        <div class="partner"><div class="kind">شريك طلابي</div><h3>اتحاد الطلاب اليمنيين في إسطنبول</h3><p>نفّذ برنامج التأهيل الاستراتيجي للقيادات الشبابية برعايتنا.</p></div>
+        <div class="partner"><div class="kind">شريك مجتمعي</div><h3>نادي بوصلة</h3><p>شريكنا في تنظيم دورة الكتابة الإبداعية.</p></div>
+        <div class="partner"><div class="kind">مبادرة استضفناها</div><h3>معهد الجزيرة للإعلام</h3><p>استضفنا دورة الكتابة الإبداعية ضمن مبادرته «سفراء الجزيرة».</p></div>
+      </div>
+      <p style="margin-top:12px;font-size:15px">ونستند إلى خبرة <strong>مركز المخا للدراسات الاستراتيجية</strong> وشبكة علاقاته البحثية الإقليمية والدولية.</p>
+    </section>
+
+    <!-- 5 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">5</div><h2>ما نقدّمه لشركائنا</h2></div>
+      <div class="offer">
+        <div><b>وصول مباشر</b>شبكة من الباحثين والطلاب اليمنيين في مدن تركيا، وقنوات تواصل نشطة معهم.</div>
+        <div><b>خبرة تصميم وتنفيذ</b>برامج ودبلومات مدمجة، من صياغة المحتوى إلى التقييم والتقرير الختامي.</div>
+        <div><b>مقر وتجهيزات</b>قاعة تدريب في إسطنبول، وإمكانية التنفيذ عن بُعد.</div>
+        <div><b>عمق بحثي</b>إسناد من مركز المخا للدراسات الاستراتيجية في المحتوى والإشراف.</div>
+        <div><b>شفافية في النتائج</b>تقارير ختامية بأعداد المشاركين ونتائج التقييم.</div>
+        <div><b>حضور لاسم الشريك</b>ظهور الشريك في البرامج والشهادات والمنشورات.</div>
+      </div>
+    </section>
+
+    <!-- 6 -->
+    <section class="models-section">
+      <div class="sec-head"><div class="sec-num">6</div><h2>نماذج التعاون المقترحة</h2></div>
+      <p>نقترح خمسة نماذج، ويمكن الجمع بينها أو تكييفها بحسب أولويات كل مؤسسة.</p>
+
+      <div class="model">
+        <div class="model-head"><i>01</i><h3>برنامج تدريبي مشترك</h3></div>
+        <div class="model-body">
+          <div><b>الفكرة</b>تصميم وتنفيذ دبلوم أو دورة في مجال تخصص الشريك</div>
+          <div><b>دورنا</b>الإدارة، والتنسيق، واستقطاب المشاركين، والمقر</div>
+          <div><b>دور الشريك</b>المحتوى المتخصص، أو المدربون، أو الاعتماد</div>
+          <div class="ex">مثال منفّذ: دبلوم التأهيل القيادي في العلاقات الدولية مع أكاديميا الشرق.</div>
+        </div>
+      </div>
+
+      <div class="model">
+        <div class="model-head"><i>02</i><h3>رعاية برنامج أو منح للمشاركين</h3></div>
+        <div class="model-body">
+          <div><b>الفكرة</b>رعاية دفعة تدريبية أو تقديم منح دراسية لعدد من المشاركين</div>
+          <div><b>دورنا</b>التنفيذ الكامل، والتقارير الدورية، والتقرير الختامي</div>
+          <div><b>دور الشريك</b>التمويل، والمشاركة في اختيار المستفيدين</div>
+          <div class="ex">مثال منفّذ: برنامج التأهيل الاستراتيجي للقيادات الشبابية مع اتحاد الطلاب اليمنيين.</div>
+        </div>
+      </div>
+
+      <div class="model">
+        <div class="model-head"><i>03</i><h3>شراكة بحثية</h3></div>
+        <div class="model-body">
+          <div><b>الفكرة</b>إشراف مشترك على مخرجات المتدربين ونشرها أوراقًا بحثية</div>
+          <div><b>دورنا</b>إعداد الباحثين، ومتابعة الكتابة، والتحرير الأولي</div>
+          <div><b>دور الشريك</b>التحكيم، والنشر، أو استضافة جلسات عرض النتائج</div>
+          <div class="ex">ينطلق من مخرجات دبلوم الباحث السياسي المتقدم.</div>
+        </div>
+      </div>
+
+      <div class="model">
+        <div class="model-head"><i>04</i><h3>استضافة مبادرات الشركاء</h3></div>
+        <div class="model-body">
+          <div><b>الفكرة</b>تنفيذ دورات الشريك أو مبادراته في مقرنا ومع جمهورنا</div>
+          <div><b>دورنا</b>القاعة، والتنظيم، والوصول إلى المشاركين</div>
+          <div><b>دور الشريك</b>المحتوى والمدربون والشهادات</div>
+          <div class="ex">مثال منفّذ: دورة الكتابة الإبداعية ضمن مبادرة «سفراء الجزيرة» لمعهد الجزيرة للإعلام.</div>
+        </div>
+      </div>
+
+      <div class="model">
+        <div class="model-head"><i>05</i><h3>تدريب كوادر مؤسسية وحكم محلي</h3></div>
+        <div class="model-body">
+          <div><b>الفكرة</b>برامج مخصصة لكوادر المؤسسات اليمنية والسلطات المحلية</div>
+          <div><b>دورنا</b>تحليل الاحتياج، وتصميم البرنامج، وتنفيذه</div>
+          <div><b>دور الشريك</b>الخبرة الميدانية، أو التمويل، أو ترشيح المتدربين</div>
+          <div class="ex">بدأنا حوارًا حول هذا المسار مع بلدية باغجيلار في إسطنبول.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">7</div><h2>أهدافنا لعام 2027</h2></div>
+      <table class="stack">
+        <thead><tr><th>الهدف</th><th>المبادرة</th><th>الفترة</th><th>مؤشر الإنجاز</th></tr></thead>
+        <tbody>
+          <tr><td data-label="الهدف"><b>مأسسة الشراكات</b></td><td data-label="المبادرة">مذكرات تفاهم بخطط برامج سنوية</td><td data-label="الفترة">الربع الأول</td><td data-label="مؤشر الإنجاز">3 مذكرات تفاهم</td></tr>
+          <tr><td data-label="الهدف"><b>تدريب كوادر الحكم المحلي</b></td><td data-label="المبادرة">برنامج تطبيقي مع زيارات ميدانية</td><td data-label="الفترة">الربع الثاني</td><td data-label="مؤشر الإنجاز">25 متدربًا</td></tr>
+          <tr><td data-label="الهدف"><b>تحويل الحوار إلى توصيات</b></td><td data-label="المبادرة">جلسة حوار في العدالة الانتقالية وإعادة الإعمار</td><td data-label="الفترة">الربع الثاني</td><td data-label="مؤشر الإنجاز">ورقة توصيات خلال 30 يومًا</td></tr>
+          <tr><td data-label="الهدف"><b>إنتاج بحثي مشترك</b></td><td data-label="المبادرة">سلسلة «أوراق المنتدى» مع شريك أكاديمي</td><td data-label="الفترة">الربع الثالث</td><td data-label="مؤشر الإنجاز">4 أوراق منشورة</td></tr>
+          <tr><td data-label="الهدف"><b>قياس الأثر</b></td><td data-label="المبادرة">تقرير سنوي وملتقى للخريجين</td><td data-label="الفترة">الربع الرابع</td><td data-label="مؤشر الإنجاز">متابعة 70% من الخريجين</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- 8 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">8</div><h2>كيف نبدأ</h2></div>
+      <div class="steps">
+        <div class="step"><b>لقاء تعريفي</b>نتعرف على أولوياتكم ونعرض تجربتنا.</div>
+        <div class="step"><b>اختيار النموذج</b>نحدد معًا نموذج التعاون الأنسب ونطاقه.</div>
+        <div class="step"><b>مذكرة تفاهم</b>نوقّع خطة تنفيذ بأدوار ومواعيد واضحة.</div>
+        <div class="step"><b>التنفيذ والتقرير</b>نطلق البرنامج ونقدّم تقريرًا ختاميًا بالنتائج.</div>
+      </div>
+    </section>
+
+    <!-- 9 -->
+    <section>
+      <div class="sec-head"><div class="sec-num">9</div><h2>تواصلوا معنا</h2></div>
+      <div class="contact">
+        <div class="c-card"><small>الموقع الإلكتروني</small><a href="https://forum.mokhacenter.org">forum.mokhacenter.org</a></div>
+        <div class="c-card"><small>البريد الإلكتروني</small><a href="mailto:info@mokhaforum.org" dir="ltr">info@mokhaforum.org</a></div>
+        <div class="c-card"><small>إنستغرام</small><a href="https://www.instagram.com/mokhaforum/" dir="ltr">@mokhaforum</a></div>
+        <div class="c-card"><small>المقر</small><span>إسطنبول، تركيا</span></div>
+      </div>
+      <p class="closing">نتطلع إلى شراكة تصنع أثرًا حقيقيًا للكوادر اليمنية.</p>
+    </section>
+
+  </div>
+  <footer>منتدى المخا لبناء القدرات · مبادرة من مركز المخا للدراسات الاستراتيجية · إسطنبول</footer>
+</div>
+</body>
+</html>

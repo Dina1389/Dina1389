@@ -117,6 +117,23 @@
   .closing { margin-top: 20px; text-align: center; font-size: 17px; color: var(--navy); font-weight: 700; }
   footer { margin-top: 36px; background: var(--navy); color: #c9d2e6; text-align: center; font-size: 12.5px; padding: 16px; }
 
+  /* الهدف */
+  .goal-hero { background: var(--navy); color: #fff; border-radius: 14px; padding: 24px 26px; }
+  .goal-hero .k { font-size: 13px; font-weight: 700; color: #f1d7a4; letter-spacing: .3px; }
+  .goal-hero p.big { font-size: 21px; font-weight: 800; line-height: 1.6; margin: 6px 0 0; }
+  .targets { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; margin: 14px 0 16px; }
+  .target { border: 1px solid var(--line); border-top: 3px solid var(--gold); border-radius: 10px; padding: 12px 12px; text-align: center; }
+  .target b { display: block; font-size: 24px; font-weight: 800; color: var(--navy); line-height: 1.3; }
+  .target span { font-size: 13px; color: var(--muted); line-height: 1.5; display: block; }
+  .why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .why div { background: var(--sky-2); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+  .why b { display: block; color: var(--navy); font-size: 16px; margin-bottom: 2px; }
+  .horizon { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .hz { border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; font-size: 15px; }
+  .hz .yr { display: inline-block; font-size: 13px; font-weight: 800; color: #fff; background: var(--blue); border-radius: 6px; padding: 0 10px; margin-bottom: 6px; }
+  .hz.now .yr { background: var(--gold); }
+  td .tgt { display: inline-block; font-size: 12px; background: var(--sand); color: var(--gold); border-radius: 999px; padding: 0 9px; font-weight: 700; }
+
   /* الهاتف */
   @media (max-width: 720px) {
     .wrap { padding: 0 18px; }
@@ -126,7 +143,9 @@
     .cover .lead { font-size: 16px; }
     .stats { grid-template-columns: 1fr 1fr; margin: -54px 18px 0; }
     .vm, .partners, .offer, .model-body, .contact { grid-template-columns: 1fr; }
-    .pillars, .steps { grid-template-columns: 1fr 1fr; }
+    .pillars, .steps, .targets { grid-template-columns: 1fr 1fr; }
+    .why, .horizon { grid-template-columns: 1fr; }
+    .goal-hero p.big { font-size: 18px; }
     .prog { grid-template-columns: 1fr; }
     .c-card a, .c-card span { white-space: normal; word-break: break-word; }
     table.stack thead { display: none; }
@@ -155,7 +174,10 @@
     h3 { font-size: 11pt; }
     .intro, .letter, .vm-card p { font-size: 10.5pt; }
     .prog p, .partner p, .offer div, .model-body, table, .step, .kpi, .pillar { font-size: 9.5pt; }
-    .prog, .partner, .model, tr, .step, .vm-card, .offer div, .c-card, .letter { break-inside: avoid; }
+    .prog, .partner, .model, tr, .step, .vm-card, .offer div, .c-card, .letter, .goal-hero, .target, .why div, .hz { break-inside: avoid; }
+    .goal-hero p.big { font-size: 13pt; }
+    .target b { font-size: 16pt; }
+    .target span, .why div, .hz { font-size: 9.5pt; }
     .sec-head { break-after: avoid; }
     .cap-section { break-before: page; }
     a { text-decoration: none; }
@@ -171,7 +193,7 @@
     <div class="brand">Mokha Forum for Capacity Building</div>
     <div class="doc-type">ملف تعريفي</div>
     <h1>منتدى المخا لبناء القدرات</h1>
-    <p class="lead">من نحن، وماذا أنجزنا، وما الذي نستطيع تقديمه، وما خططنا للعام المقبل.</p>
+    <p class="lead">هدفنا في 2027: أن نصبح المرجع الأول لتأهيل الباحثين والقيادات اليمنية الشابة، بأثر يمكن قياسه.</p>
     <div class="to">مقدَّم إلى: رئيس مركز المخا للدراسات الاستراتيجية · إسطنبول · ديسمبر 2026</div>
   </header>
 
@@ -200,7 +222,28 @@
     </section>
 
     <section>
-      <div class="sec-head"><div class="sec-num">2</div><h2>ماذا نعمل</h2></div>
+      <div class="sec-head"><div class="sec-num">2</div><h2>هدفنا لعام 2027</h2></div>
+      <div class="goal-hero">
+        <div class="k">الهدف الاستراتيجي</div>
+        <p class="big">أن يصبح منتدى المخا المرجع الأول لتأهيل الباحثين والقيادات اليمنية الشابة في تركيا، ببرامج متكاملة، ومخرجات بحثية منشورة، وأثر موثّق في مسيرة الخريجين.</p>
+      </div>
+      <div class="targets">
+        <div class="target"><b>150</b><span>متدربًا ومتدربة في برامج المنتدى</span></div>
+        <div class="target"><b>6</b><span>برامج ودبلومات مكتملة خلال العام</span></div>
+        <div class="target"><b>4</b><span>أوراق بحثية منشورة لخريجينا</span></div>
+        <div class="target"><b>25</b><span>من كوادر السلطات المحلية اليمنية مدرَّبين</span></div>
+        <div class="target"><b>70%</b><span>من الخريجين ضمن شبكة متابعة الأثر</span></div>
+      </div>
+      <h3>لماذا هذا الهدف</h3>
+      <div class="why">
+        <div><b>حاجة ملحّة</b>يحتاج اليمن في مرحلة التعافي إلى باحثين وقيادات يملكون أدوات التحليل وصناعة القرار، والفجوة في إعدادهم ما زالت واسعة.</div>
+        <div><b>نموذج مجرَّب</b>أكملنا خمسة برامج في أقل من عامين، وحققنا رضا تجاوز 90%، ووصلنا إلى طلاب من 23 مدينة تركية.</div>
+        <div><b>أثر قابل للقياس</b>نلتزم بأرقام معلنة ونقيس النتائج في تقرير سنوي، فيرى كل من يدعم المنتدى ما تحقق فعلًا.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="sec-num">3</div><h2>ماذا نعمل</h2></div>
       <div class="letter">
         <p>نصمّم برامج تدريبية ودبلومات تخصصية للباحثين والطلاب والقيادات الشابة اليمنية، وننفّذها حضوريًا في إسطنبول وعن بُعد. نغطي في برامجنا البحث السياسي، والعلاقات الدولية، والقيادة المجتمعية، ومهارات البحث والكتابة.</p>
         <p>نصل إلى شريحة واسعة من الطلاب والباحثين اليمنيين في مدن تركيا، ونختم كل برنامج بتقييم وتقرير ختامي يرصد المشاركة والنتائج.</p>
@@ -208,7 +251,7 @@
     </section>
 
     <section>
-      <div class="sec-head"><div class="sec-num">3</div><h2>ما أنجزناه</h2></div>
+      <div class="sec-head"><div class="sec-num">4</div><h2>ما أنجزناه</h2></div>
       <div class="prog">
         <h3>دبلوم التأهيل القيادي في العلاقات الدولية</h3><span class="yr">يوليو – أكتوبر 2025</span>
         <p>برنامج مدمج في إسطنبول في القيادة والتحليل السياسي والتواصل الدبلوماسي.</p>
@@ -237,7 +280,7 @@
     </section>
 
     <section class="cap-section">
-      <div class="sec-head"><div class="sec-num">4</div><h2>ما يستطيع المنتدى تقديمه</h2></div>
+      <div class="sec-head"><div class="sec-num">5</div><h2>ما يستطيع المنتدى تقديمه</h2></div>
       <p>خدمات يقدّمها المنتدى للمركز، ويمكن البناء عليها في أي تعاون يتولّاه المركز.</p>
       <div class="model">
         <div class="model-head"><i>01</i><h3>دبلومات وبرامج تدريبية تخصصية</h3></div>
@@ -287,21 +330,31 @@
     </section>
 
     <section>
-      <div class="sec-head"><div class="sec-num">5</div><h2>خططنا لعام 2027</h2></div>
+      <div class="sec-head"><div class="sec-num">6</div><h2>كيف نصل إلى هدفنا: خطة 2027</h2></div>
+      <p>كل مبادرة في الخطة مرتبطة برقم من أرقام الهدف.</p>
       <table class="stack">
-        <thead><tr><th>الهدف</th><th>المبادرة</th><th>الفترة</th><th>مؤشر الإنجاز</th></tr></thead>
+        <thead><tr><th>الفترة</th><th>المبادرة</th><th>ما تحققه</th><th>مؤشر الإنجاز</th></tr></thead>
         <tbody>
-          <tr><td data-label="الهدف"><b>استكمال المسارات التدريبية</b></td><td data-label="المبادرة">إطلاق دفعات جديدة من الدبلومات التخصصية</td><td data-label="الفترة">الربع الأول</td><td data-label="مؤشر الإنجاز">دفعتان جديدتان</td></tr>
-          <tr><td data-label="الهدف"><b>تدريب كوادر الحكم المحلي</b></td><td data-label="المبادرة">برنامج تطبيقي بزيارات ميدانية</td><td data-label="الفترة">الربع الثاني</td><td data-label="مؤشر الإنجاز">25 متدربًا</td></tr>
-          <tr><td data-label="الهدف"><b>تحويل الحوار إلى توصيات</b></td><td data-label="المبادرة">جلسة حوار في العدالة الانتقالية وإعادة الإعمار</td><td data-label="الفترة">الربع الثاني</td><td data-label="مؤشر الإنجاز">ورقة توصيات خلال 30 يومًا</td></tr>
-          <tr><td data-label="الهدف"><b>إنتاج بحثي</b></td><td data-label="المبادرة">سلسلة «أوراق المنتدى» من مخرجات المتدربين</td><td data-label="الفترة">الربع الثالث</td><td data-label="مؤشر الإنجاز">4 أوراق منشورة</td></tr>
-          <tr><td data-label="الهدف"><b>قياس الأثر</b></td><td data-label="المبادرة">تقرير سنوي وملتقى للخريجين</td><td data-label="الفترة">الربع الرابع</td><td data-label="مؤشر الإنجاز">متابعة 70% من الخريجين</td></tr>
+          <tr><td data-label="الفترة"><b>الربع الأول</b></td><td data-label="المبادرة">إطلاق دفعات جديدة من الدبلومات التخصصية، ومستويات متقدمة من دبلوم الباحث السياسي</td><td data-label="ما تحققه"><span class="tgt">150 متدربًا · 6 برامج</span></td><td data-label="مؤشر الإنجاز">برنامجان مكتملان بنهاية الربع الثاني</td></tr>
+          <tr><td data-label="الفترة"><b>الربع الثاني</b></td><td data-label="المبادرة">برنامج تطبيقي لتدريب كوادر السلطات المحلية بزيارات ميدانية</td><td data-label="ما تحققه"><span class="tgt">25 كادرًا محليًا</span></td><td data-label="مؤشر الإنجاز">25 متدربًا، وتقييم قبلي وبعدي</td></tr>
+          <tr><td data-label="الفترة"><b>الربع الثاني</b></td><td data-label="المبادرة">جلسة حوار في العدالة الانتقالية وإعادة الإعمار يشارك فيها الخريجون</td><td data-label="ما تحققه"><span class="tgt">ربط المعرفة بالقرار</span></td><td data-label="مؤشر الإنجاز">ورقة توصيات خلال 30 يومًا</td></tr>
+          <tr><td data-label="الفترة"><b>الربع الثالث</b></td><td data-label="المبادرة">سلسلة «أوراق المنتدى» من أفضل مخرجات المتدربين، بإشراف بحثي من المركز</td><td data-label="ما تحققه"><span class="tgt">4 أوراق منشورة</span></td><td data-label="مؤشر الإنجاز">نشر 4 أوراق</td></tr>
+          <tr><td data-label="الفترة"><b>الربع الرابع</b></td><td data-label="المبادرة">تقرير الأثر السنوي، وملتقى الخريجين الأول</td><td data-label="ما تحققه"><span class="tgt">70% من الخريجين</span></td><td data-label="مؤشر الإنجاز">نشر التقرير، وعقد الملتقى</td></tr>
         </tbody>
       </table>
     </section>
 
     <section>
-      <div class="sec-head"><div class="sec-num">6</div><h2>بيانات المنتدى</h2></div>
+      <div class="sec-head"><div class="sec-num">7</div><h2>إلى أين نتجه بعد 2027</h2></div>
+      <div class="horizon">
+        <div class="hz now"><span class="yr">2027</span><br><b>التثبيت:</b> برامج منتظمة، و150 متدربًا، وأول تقرير أثر وأول سلسلة أوراق.</div>
+        <div class="hz"><span class="yr">2028</span><br><b>التوسع:</b> مسارات تدريبية معتمدة بشهادات، وبرامج تُنفَّذ عن بُعد لمتدربين داخل اليمن.</div>
+        <div class="hz"><span class="yr">2029</span><br><b>المرجعية:</b> 500 خريج في شبكة نشطة، وحضور منتظم لمخرجات المنتدى في النقاش حول سياسات التعافي.</div>
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head"><div class="sec-num">8</div><h2>بيانات المنتدى</h2></div>
       <div class="contact">
         <div class="c-card"><small>الموقع الإلكتروني</small><a href="https://forum.mokhacenter.org">forum.mokhacenter.org</a></div>
         <div class="c-card"><small>البريد الإلكتروني</small><a href="mailto:info@mokhaforum.org" dir="ltr">info@mokhaforum.org</a></div>

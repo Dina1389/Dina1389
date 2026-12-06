@@ -38,11 +38,22 @@ for s, e in sil:
     if s > prev + 0.2: chunks.append((prev, s))
     prev = e
 if prev < dur - 0.2: chunks.append((prev, dur))
-# split very long chunks (whisper handles <=30s)
+# split long chunks at short pauses: whisper silently drops text in chunks > ~12 s
+def fine_split(s, e):
+    lg = subprocess.run(['ffmpeg', '-ss', f'{s}', '-to', f'{e}', '-i', str(wav), '-af', 'silencedetect=noise=-30dB:d=0.18',
+                         '-f', 'null', '-'], capture_output=True, text=True).stderr
+    cuts = [s + (float(x) + float(y)) / 2 for x, y in zip(re.findall(r'silence_start: ([\d.]+)', lg), re.findall(r'silence_end: ([\d.]+)', lg))]
+    out, a0 = [], s
+    for c in cuts:
+        if c - a0 >= 3 and e - c >= 1.5: out.append((a0, c)); a0 = c
+    out.append((a0, e))
+    return out
 fixed = []
 for s, e in chunks:
-    while e - s > 25: fixed.append((s, s + 25)); s += 25
-    fixed.append((s, e))
+    parts = fine_split(s, e) if e - s > 12 else [(s, e)]
+    for s2, e2 in parts:
+        while e2 - s2 > 14: fixed.append((s2, s2 + 12)); s2 += 12
+        fixed.append((s2, e2))
 chunks = fixed
 
 # 2) ASR

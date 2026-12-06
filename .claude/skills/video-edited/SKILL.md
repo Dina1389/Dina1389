@@ -37,7 +37,7 @@ If the user gives a new logo, put a square PNG in `assets/brand/` (`logo-origina
 pip install sherpa-onnx soundfile      # once
 python3 <skill>/scripts/sync_voiceover.py <project_dir> <voiceover.mp3>
 ```
-It transcribes the audio (whisper-small via sherpa-onnx, downloaded from GitHub releases — HuggingFace is often blocked), aligns it to the cues and writes `CUE_TIMES` + `AUDIO_DURATION` into timeline.js. Read `build/sync-report.txt`: match ≥ ~70% is good; if low, the recording deviates from the script — update the cue text to what was actually said and re-run. All animations move automatically because they use cue anchors.
+It transcribes the audio (whisper-small via sherpa-onnx, downloaded from GitHub releases — HuggingFace is often blocked), aligns it to the cues and writes `CUE_TIMES` + `AUDIO_DURATION` into timeline.js. Read `build/sync-report.txt`: match ≥ ~70% is good. Look for cues squeezed into < 0.5 s or one cue spanning a long stretch — that means a chunk was mis-transcribed: check `build/asr.json` around it, re-transcribe that range in 3 s windows, and set those CUE_TIMES by hand from the pauses. If the overall match is low, the recording deviates from the script — update the cue text to what was actually said and re-run. All animations move automatically because they use cue anchors.
 
 ### 6. Preview, then render
 Preview key frames before every full render (a full render takes minutes):

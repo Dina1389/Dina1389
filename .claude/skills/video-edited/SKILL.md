@@ -1,5 +1,5 @@
 ---
-name: bqalam-dina-video
+name: video-edited
 description: "Make Arabic (Gulf dialect) vertical motion-graphics explainer and tutorial videos in the «بقلم دينا» style — cream grid background, terracotta rounded cards, the بقلم دينا logo, animated cursor clicking schematic UI, keyword pills synced to the voice-over, 1080×1920 for TikTok/Reels/Shorts. Covers the whole pipeline: research official sources, write the voice-over script, wait for approval and audio, sync animations to the real voice with speech recognition, render MP4 (with and without voice), SRT subtitles, cover image and post caption. Use this whenever the user asks for a شرح / فيديو / موشن جرافيك / تيك توك / ريلز video, a video about a new feature or update (Claude or any app/product), 'نفس طريقة الفيديو', 'بقلم دينا', or wants to turn a script or an article into an explainer video — even if they don't name the style."
 ---
 

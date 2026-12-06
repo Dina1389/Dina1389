@@ -90,8 +90,8 @@ const head = (title) => `<!DOCTYPE html>
 <body>
 `;
 
-const top = (n, dark) =>
-  `<div class="top"><div class="brand"><img src="../assets/brand-icon.png" alt="" width="44" height="44">Claude Update</div><div class="num">${n} / 12</div></div>`;
+const top = (n, dark, total = 12) =>
+  `<div class="top"><div class="brand"><img src="../assets/brand-icon.png" alt="" width="44" height="44">Claude Update</div><div class="num">${n} / ${total}</div></div>`;
 const foot = (right) =>
   `<div class="foot"><span>Claude Update</span><span>${right || ''}</span></div>`;
 const cube = (label, cls, size, pos) =>
@@ -182,7 +182,7 @@ ${foot('1 / 12 · مرّر للمتابعة ←')}
 products.forEach((p) => {
   slides.push(head(`${p.en} — Claude Update`) + `
 <main class="slide">
-${top(p.n)}
+${top(String(products.indexOf(p) + 1).padStart(2, "0"), false, 11)}
 ${p.n === '10' ? '' : cube(p.n, p.n === '02' ? '' : (['04', '07', '09'].includes(p.n) ? 'alt' : ''), 200, 'top:290px;right:110px')}
 <section class="content">
   <div class="eyebrow">${p.ar}</div>
@@ -200,7 +200,7 @@ ${foot('Claude Update')}
 // 11 Ecosystem
 slides.push(head('Plugins, Skills, Connectors & MCP — Claude Update') + `
 <main class="slide">
-${top('11')}
+${top('11', false, 11)}
 <section class="content">
   <div class="eyebrow">توسيع Claude</div>
   <h2 class="name lg">Plugins, Skills, Connectors &amp; MCP</h2>
@@ -246,3 +246,5 @@ slides.forEach((html, i) => {
 });
 
 console.log('Wrote', slides.length, 'slides to', slidesDir);
+
+module.exports = { products };

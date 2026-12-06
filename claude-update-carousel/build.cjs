@@ -93,7 +93,7 @@ const head = (title) => `<!DOCTYPE html>
 const top = (n, dark) =>
   `<div class="top"><div class="brand"><img src="../assets/brand-icon.png" alt="" width="44" height="44">Claude Update</div><div class="num">${n} / 12</div></div>`;
 const foot = (right) =>
-  `<div class="foot"><span>قناة مستقلة · غير تابعة لـ Anthropic</span><span>${right || ''}</span></div>`;
+  `<div class="foot"><span>Claude Update</span><span>${right || ''}</span></div>`;
 const cube = (label, cls, size, pos) =>
   `<div class="scene ${cls}" style="--s:${size}px;${pos}"><div class="cube ${cls}"><div class="face f-front">${label}</div><div class="face f-back"></div><div class="face f-right"></div><div class="face f-left"></div><div class="face f-top"></div><div class="face f-bottom"></div></div></div>`;
 
@@ -229,7 +229,7 @@ ${cube('', 'cream', 110, 'top:300px;right:440px')}
   <p class="desc">شروحات وأخبار وتحديثات Claude بالعربية، مبسّطة وعملية. احفظ هذه الجولة وشاركها مع من يحتاجها.</p>
   <div class="badges" style="margin-top:36px"><span class="badge o">تابعنا</span><span class="badge">احفظ الكاروسيل</span><span class="badge">شارك مع فريقك</span></div>
 </section>
-${foot('قناة مستقلة · غير تابعة لـ Anthropic')}
+${foot('')}
 </main>
 </body></html>`);
 

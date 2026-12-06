@@ -1,0 +1,89 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>بقلم دينا — video</title>
+<link rel="stylesheet" href="style.css"></head><body>
+<div id="stage"><div id="vignette"></div>
+<div id="progress"></div>
+<div id="logo"><img src="assets/brand/logo-corner-150.png"></div>
+<div id="topic"><span class="dot"></span><span id="topicTxt"></span></div>
+
+<!-- ============ SCENES: one <section> per SEGMENT id in timeline.js ============ -->
+
+<!-- HOOK: big question + app icon pop -->
+<section class="scene" data-seg="hook" data-topic="Claude">
+  <div class="hdr"><div class="pill white" data-in="hook.0" data-fx="down">✨ ميزة جديدة</div></div>
+  <div class="area">
+    <div class="L" data-out="hook.1">
+      <div class="h1" data-in="hook.0+0.2">عندك أداة<br>تستخدمها <span class="clay">كل يوم</span>؟</div>
+    </div>
+    <div class="L">
+      <div class="appIcon" data-in="hook.1" data-fx="pop"><i data-i="app-window"></i></div>
+      <div class="h2" data-in="hook.1+0.4">حوّلها <span class="clay">لتطبيق</span><br>بضغطة وحدة!</div>
+    </div>
+  </div>
+</section>
+
+<!-- STEP: stepTag + heading + schematic window + cursor clicks -->
+<section class="scene" data-seg="step1" data-topic="Install as app">
+  <div class="hdr">
+    <div class="stepTag" data-in="step1.0" data-fx="pop"><b>1</b>الخطوة الأولى</div>
+    <div class="h2" data-in="step1.0+0.3">افتح الـ <span class="ltr clay">Artifact</span></div>
+  </div>
+  <div class="area">
+    <div class="card win" style="inset:40px 0 80px" data-in="step1.0+0.5" data-fx="scale">
+      <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">My Tracker</span>
+        <span style="margin-left:auto" class="btn ghost" id="shareBtn"><i data-i="share"></i>Share</span></div>
+      <div style="padding:40px;display:flex;flex-direction:column;gap:22px">
+        <div class="lbl">Tasks</div><div class="bar2"><div data-grow="step1.0+0.8" data-gd="3"></div></div>
+        <div class="card" id="menu" style="position:absolute;right:30px;top:90px;width:430px;padding:16px" data-in="step1.1+0.3" data-fx="down">
+          <div class="nav" data-on="step1.2" id="installItem"><i data-i="download"></i>Install as app</div>
+          <div class="nav"><i data-i="link"></i>Copy link</div>
+        </div>
+      </div>
+    </div>
+    <div class="note">رسم توضيحي — قد يختلف شكل الواجهة</div>
+  </div>
+</section>
+
+<!-- LIST: benefit rows -->
+<section class="scene" data-seg="benefits" data-topic="Benefits">
+  <div class="hdr"><div class="h2" data-in="benefits.0">وش <span class="clay">تستفيد</span>؟</div></div>
+  <div class="area"><div class="L"><div class="list">
+    <div class="card li" data-in="benefits.1" data-fx="right"><div class="iconBox"><i data-i="image"></i></div><div>أيقونة خاصة<small>على سطح المكتب</small></div></div>
+    <div class="card li" data-in="benefits.1+0.8" data-fx="right"><div class="iconBox"><i data-i="app-window"></i></div><div>نافذة لحاله<small>بعيد عن المحادثات</small></div></div>
+    <div class="card li" data-in="benefits.1+1.6" data-fx="right"><div class="iconBox"><i data-i="zap"></i></div><div>يفتح بسرعة</div></div>
+  </div></div></div>
+</section>
+
+<!-- OUTRO: big logo + CTA -->
+<section class="scene" data-seg="outro" data-topic="">
+  <div class="area" style="top:330px;height:1100px"><div class="L" style="gap:44px">
+    <img src="assets/brand/logo-original.png" style="width:380px" data-in="outro.0" data-fx="pop">
+    <div class="h2" data-in="outro.0+0.3">وش أول أداة<br><span class="clay">بتحولها؟</span> 👇</div>
+    <div class="pill solid" data-in="outro.1" data-fx="pop">تابع للمزيد</div>
+  </div></div>
+</section>
+
+<div id="kw"><div class="pill" id="kwPill"></div></div>
+<div id="subs"><div></div></div>
+<svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2l16 9-7 2-3 7z" fill="#fff" stroke="#3B2A20" stroke-width="1.6" stroke-linejoin="round"/></svg>
+<div class="ripple" id="rip"></div>
+</div>
+<script src="timeline.js"></script>
+<script src="icons.js"></script>
+<script>
+// Keyword pill synced to the voice: [from, to, text]. Latin-only text → use → not ←.
+const KW=[
+  ['hook.1','hook.1+2.5','تطبيق بضغطة وحدة'],
+  ['step1.1','step1.1+2','Share'],
+  ['step1.2','step1.2+2.2','Install as app'],
+];
+// Cursor track: [time, '#selector' | [x,y], click?]. Gaps > 6s hide the cursor.
+const CUR=[
+  ['step1.1-0.6',[760,1350]],
+  ['step1.1+0.2','#shareBtn',true],
+  ['step1.2-0.2','#installItem'],
+  ['step1.2+0.3','#installItem',true],
+  ['step1.2+1.2',[900,1400]],
+];
+</script>
+<script src="engine.js"></script>
+</body></html>

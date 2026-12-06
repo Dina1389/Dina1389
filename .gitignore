@@ -1,3 +1,5 @@
 video/build/
 video/assets/npm/
 video/build.log
+claude-update-dec2026/build/
+claude-update-dec2026/*.log

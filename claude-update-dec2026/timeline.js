@@ -84,7 +84,8 @@ const SEGMENTS = [
     'Claude Update — Discover. Learn. Stay Updated.'
   ]}
 ];
-const CUE_TIMES = null; // filled after voice-over sync
+const CUE_TIMES = null; // filled by sync_voiceover.py
+const AUDIO_DURATION = null;
 
 (function build(){
   const RATE=11, PAUSE=0.35, SEG_GAP=0.5, LEAD=0.4;
@@ -102,7 +103,8 @@ const CUE_TIMES = null; // filled after voice-over sync
   // segment boundaries: each segment lasts until next starts
   for(let i=0;i<SEGMENTS.length;i++){const s=SEGMENTS[i];s.start=i===0?0:Math.min(s.start,s.cueT[0][0]-0.25);}
   for(let i=0;i<SEGMENTS.length-1;i++) SEGMENTS[i].end=SEGMENTS[i+1].start;
-  SEGMENTS[SEGMENTS.length-1].end+=2.2;
+  const last=SEGMENTS[SEGMENTS.length-1];
+  last.end=Math.max(last.end+2.2, AUDIO_DURATION? AUDIO_DURATION+0.5 : 0);
 })();
 const DURATION = SEGMENTS[SEGMENTS.length-1].end;
 // Subtitle cues: long lines are split in two (at a comma/space near the middle), timed by length.

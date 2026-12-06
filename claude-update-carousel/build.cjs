@@ -19,7 +19,7 @@ body{background:#8a8a8a;padding:40px 0}
 
 .top{position:absolute;top:56px;left:80px;right:80px;display:flex;justify-content:space-between;align-items:center;z-index:2}
 .brand{display:flex;align-items:center;gap:12px;font-size:26px;font-weight:800;letter-spacing:.01em}
-.brand i{width:14px;height:14px;border-radius:50%;background:var(--or);display:inline-block}
+.brand img{width:44px;height:44px;border-radius:12px;display:block}
 .num{font-size:24px;font-weight:700;opacity:.55;direction:ltr}
 .foot{position:absolute;bottom:50px;left:80px;right:80px;display:flex;justify-content:space-between;font-size:21px;font-weight:600;opacity:.7;z-index:2}
 
@@ -91,7 +91,7 @@ const head = (title) => `<!DOCTYPE html>
 `;
 
 const top = (n, dark) =>
-  `<div class="top"><div class="brand"><i></i>Claude Update</div><div class="num">${n} / 12</div></div>`;
+  `<div class="top"><div class="brand"><img src="../assets/brand-icon.png" alt="" width="44" height="44">Claude Update</div><div class="num">${n} / 12</div></div>`;
 const foot = (right) =>
   `<div class="foot"><span>قناة مستقلة · غير تابعة لـ Anthropic</span><span>${right || ''}</span></div>`;
 const cube = (label, cls, size, pos) =>

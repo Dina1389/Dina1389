@@ -1,10 +1,11 @@
-# Storyboard — Claude Update (Nov 24 – Dec 5, 2026)
+# Storyboard: Claude updates (Nov 24 – Dec 5, 2026) in the «بقلم دينا» style
 
-1080×1920 · 9:16 · 30 fps · ≈5:28 at the estimated pace; the timeline re-syncs to the real voice-over.
-Fixed elements in every scene: the "Claude Update" wordmark (top left), a scene counter "01 / 09" (top right), a thin terracotta progress bar along the top edge, Arabic subtitles (y≈1460), a source line, and "Independent channel · Not affiliated with Anthropic".
-Transition between scenes: a 0.45 s slide and fade (in from the right, out to the left) with a soft whoosh. UI windows enter with a 3D tilt (rotateX 18°→0°) and a scale from 0.92 to 1.
-SFX: a whoosh on each scene change and a click on each cursor tap. No music; add your own track if you want one.
-Full voice-over text per scene: `01-voiceover-script.md`. Exact cue timings: `timeline.js`.
+1080×1920 · 9:16 · 30 fps · about 5:28 at the estimated pace; the timeline re-syncs to the real voice-over.
+
+**Visual style (same as the Install as app video):** cream background with a light geometric grid, the «بقلم دينا» logo top right throughout, and a chip top left with the update's English name. A thin terracotta progress bar runs along the top. Each update opens with a pill «التحديث 1… 9», then an Arabic heading with English terms in terracotta, then date and status pills. The explanation is built from rounded cards with soft shadows, with an animated cursor that moves to each button and clicks it. UI windows are labelled «رسم توضيحي — قد يختلف شكل الواجهة». A dark keyword pill at the bottom appears in sync with the voice-over. Font is Tajawal; on-screen text is Arabic, with button names in English. The ending is the large logo, then «تابع قناة Claude Update», then the tagline.
+
+Transitions: a 0.45 s fade with a slight vertical move, elements entering with pop/slide, plus a light whoosh and click (they sit under the voice-over).
+The on-screen text below is translated into Arabic in the video itself; the full voice-over is in `01-voiceover-script.md`.
 
 | # | Time (est.) | Voice-over (summary) | On-screen text (EN) | Claude UI shown | Cursor and steps | Motion | Source |
 |---|---|---|---|---|---|---|---|

@@ -1,560 +1,544 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<title>Claude Update — Nov 24–Dec 5, 2026</title>
+<title>تحديثات Claude</title>
 <style>
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-400.ttf);font-weight:400}
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-600.ttf);font-weight:600}
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-700.ttf);font-weight:700}
-@font-face{font-family:Inter;src:url(assets/fonts/Inter-800.ttf);font-weight:800}
-@font-face{font-family:SG;src:url(assets/fonts/SpaceGrotesk-500.ttf);font-weight:500}
-@font-face{font-family:SG;src:url(assets/fonts/SpaceGrotesk-700.ttf);font-weight:700}
-@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSansArabic-400.ttf);font-weight:400}
-@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSansArabic-500.ttf);font-weight:500}
-@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSansArabic-600.ttf);font-weight:600}
-@font-face{font-family:Plex;src:url(assets/fonts/IBMPlexSansArabic-700.ttf);font-weight:700}
-:root{--tc:#D97757;--tc2:#C4623F;--tcs:#F7E0D5;--cream:#F5F0E8;--ch:#191919;--ch2:#4A4643;--mute:#9C958D;--line:#E7DFD3;--white:#FFFFFF;
-  --sh:0 30px 60px rgba(25,25,25,.10),0 6px 16px rgba(25,25,25,.06)}
+@font-face{font-family:T;src:url(../video/assets/fonts/Tajawal-Regular.ttf);font-weight:400}
+@font-face{font-family:T;src:url(../video/assets/fonts/Tajawal-Medium.ttf);font-weight:500}
+@font-face{font-family:T;src:url(../video/assets/fonts/Tajawal-Bold.ttf);font-weight:700}
+@font-face{font-family:T;src:url(../video/assets/fonts/Tajawal-ExtraBold.ttf);font-weight:800}
+:root{--bg:#F5EEE2;--grid:#E6DAC7;--card:#FFFCF7;--ink:#3B2A20;--ink2:#7A5C48;--mute:#B9A391;
+  --clay:#D97757;--clay2:#C2603F;--claySoft:#F6DDD0;--brown:#6B4430;--line:#EADFCF;
+  --shadow:0 18px 40px rgba(110,70,40,.13),0 3px 10px rgba(110,70,40,.08)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
-body{font-family:Inter,Plex,sans-serif;color:var(--ch);-webkit-font-smoothing:antialiased}
-#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background:var(--cream)}
-#bgdots{position:absolute;inset:0;background-image:radial-gradient(rgba(25,25,25,.07) 1.6px,transparent 1.7px);background-size:40px 40px}
-#glow{position:absolute;width:1400px;height:1400px;border-radius:50%;left:-160px;top:-300px;background:radial-gradient(circle,rgba(217,119,87,.16),rgba(217,119,87,0) 62%)}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--bg)}
+body{font-family:T,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+#stage{position:relative;width:1080px;height:1920px;overflow:hidden;background-color:var(--bg);
+  background-image:linear-gradient(var(--grid) 1.5px,transparent 1.5px),linear-gradient(90deg,var(--grid) 1.5px,transparent 1.5px);
+  background-size:72px 72px;background-position:-18px -18px}
+#vignette{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,rgba(245,238,226,0) 40%,rgba(245,238,226,.85) 100%)}
+.ltr{direction:ltr;unicode-bidi:isolate}
+div.ltr{display:block}
 svg.ic{width:1em;height:1em;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;display:block}
 i[data-i]{display:inline-flex}
-.ar{font-family:Plex,sans-serif;direction:rtl}
-.mono{font-family:'SFMono-Regular',Menlo,Consolas,monospace}
+#logo{position:absolute;top:70px;right:48px;width:132px;height:132px;z-index:50}
+#logo img{width:100%;height:100%;filter:drop-shadow(0 8px 14px rgba(110,60,30,.18))}
+#topic{position:absolute;top:104px;left:48px;z-index:50;display:flex;gap:12px;align-items:center;direction:ltr;
+  background:var(--card);border-radius:40px;padding:14px 26px;box-shadow:var(--shadow);font-size:30px;font-weight:700;color:var(--brown)}
+#topic .dot{width:14px;height:14px;border-radius:50%;background:var(--clay)}
+#progress{position:absolute;top:0;right:0;height:10px;background:var(--clay);z-index:60;border-radius:0 0 0 6px}
 
-/* chrome */
-#top{position:absolute;top:64px;left:56px;right:56px;height:80px;display:flex;align-items:center;justify-content:space-between;z-index:50}
-.brand{display:flex;align-items:center;gap:16px;font-family:SG;font-weight:700;font-size:36px;letter-spacing:-.5px}
-.mark{width:52px;height:52px;border-radius:16px;background:var(--ch);display:grid;place-items:center;color:var(--tc);font-size:30px}
-#counter{font-family:SG;font-weight:700;font-size:30px;color:var(--ch2);background:var(--white);border-radius:40px;padding:12px 26px;box-shadow:var(--sh)}
-#counter b{color:var(--tc)}
-#prog{position:absolute;top:0;left:0;height:8px;background:var(--tc);z-index:60}
-#indep{position:absolute;bottom:212px;left:0;right:0;text-align:center;font-size:22px;color:var(--mute);z-index:50;letter-spacing:.3px}
-#src{position:absolute;bottom:246px;left:0;right:0;text-align:center;font-size:24px;color:var(--ch2);z-index:50;font-weight:600}
+.scene{position:absolute;inset:0}
+.hdr{position:absolute;top:250px;left:60px;right:60px;display:flex;flex-direction:column;align-items:center;gap:24px;text-align:center}
+.area{position:absolute;left:70px;right:70px;top:620px;height:820px}
+.L{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px}
+.h1{font-size:96px;font-weight:800;line-height:1.15;text-align:center}
+.h2{font-size:72px;font-weight:800;line-height:1.2;text-align:center}
+.sub{font-size:44px;font-weight:500;color:var(--ink2);text-align:center;line-height:1.45}
+.clay{color:var(--clay2)}
+.card{background:var(--card);border-radius:40px;box-shadow:var(--shadow);border:2px solid var(--line)}
+.pill{display:inline-flex;align-items:center;gap:14px;border-radius:60px;padding:14px 32px 10px;font-size:38px;font-weight:700;background:var(--claySoft);color:var(--clay2)}
+.pill.solid{background:var(--clay);color:#fff}.pill.dark{background:var(--ink);color:#fff}.pill.white{background:var(--card);color:var(--brown);box-shadow:var(--shadow)}
+.stepTag{display:inline-flex;align-items:center;gap:16px;background:var(--clay);color:#fff;border-radius:60px;padding:14px 36px 10px;font-size:42px;font-weight:800;box-shadow:0 10px 24px rgba(194,96,63,.3)}
+.stepTag b{background:#fff;color:var(--clay2);border-radius:50%;width:56px;height:56px;display:grid;place-items:center;font-size:36px;margin-bottom:4px}
+.row{display:flex;gap:22px;align-items:center;justify-content:center;flex-wrap:wrap}
+.iconBox{width:150px;height:150px;border-radius:40px;display:grid;place-items:center;font-size:76px;background:var(--claySoft);color:var(--clay2);flex:none}
+.appIcon{width:190px;height:190px;border-radius:48px;display:grid;place-items:center;font-size:100px;color:#fff;
+  background:linear-gradient(160deg,#E38A69,#C65E3D);box-shadow:0 22px 40px rgba(194,96,63,.35),inset 0 2px 0 rgba(255,255,255,.3)}
+.tile{width:290px;padding:36px 18px 30px;display:flex;flex-direction:column;align-items:center;gap:20px;text-align:center;font-size:36px;font-weight:700}
+.tile .iconBox{width:116px;height:116px;font-size:60px;border-radius:32px}
+.tile small{font-size:26px;color:var(--ink2);font-weight:500;line-height:1.3}
+.list{display:flex;flex-direction:column;gap:22px;width:100%}
+.li{display:flex;align-items:center;gap:28px;padding:28px 36px;font-size:42px;font-weight:700}
+.li .iconBox{width:100px;height:100px;font-size:52px;border-radius:28px}
+.li small{display:block;font-size:32px;font-weight:500;color:var(--ink2);margin-top:6px;line-height:1.35}
+.note{position:absolute;left:0;right:0;bottom:-40px;text-align:center;font-size:24px;color:var(--mute);font-weight:500}
+.arrowDown{font-size:84px;color:var(--clay)}
+.warnBox{background:#FBE7DE;border:3px solid var(--clay)}
+.kbig{font-size:150px;font-weight:800;color:var(--clay2);line-height:1}
 
-/* subtitles */
-#subs{position:absolute;left:60px;right:60px;top:1462px;display:flex;justify-content:center;z-index:45}
-#subs div{font-family:Plex;direction:rtl;font-weight:600;font-size:44px;line-height:1.5;color:#fff;background:rgba(25,25,25,.86);padding:16px 34px 20px;border-radius:26px;text-align:center;max-width:960px}
-
-/* scenes */
-.scene{position:absolute;inset:0;padding:190px 64px 0;display:flex;flex-direction:column;align-items:center}
-.hdr{display:flex;flex-direction:column;align-items:center;gap:20px;margin-top:20px;text-align:center}
-.meta{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
-.tag{font-family:SG;font-weight:700;font-size:26px;letter-spacing:1px;text-transform:uppercase;padding:10px 20px;border-radius:30px;background:var(--white);color:var(--ch2);box-shadow:0 4px 12px rgba(25,25,25,.06)}
-.tag.tc{background:var(--tc);color:#fff}.tag.dk{background:var(--ch);color:#fff}
-.title{font-family:SG;font-weight:700;font-size:96px;line-height:1.02;letter-spacing:-2.5px}
-.title em{font-style:normal;color:var(--tc)}
-.num{font-family:SG;font-weight:700;font-size:30px;color:var(--tc);letter-spacing:2px}
-.area{position:absolute;left:64px;right:64px;top:560px;height:860px}
-.abs{position:absolute}
-.center{left:0;right:0;margin:auto}
-
-/* UI kit (schematic) */
-.win{background:var(--white);border-radius:34px;box-shadow:var(--sh);border:2px solid var(--line);overflow:hidden;position:absolute}
-.wbar{height:64px;display:flex;align-items:center;gap:12px;padding:0 26px;border-bottom:2px solid var(--line);background:#FBF8F3}
-.wbar i.d{width:16px;height:16px;border-radius:50%;background:#E2D9CC;display:block}
-.wbar .t{margin-left:14px;font-weight:600;font-size:26px;color:var(--ch2)}
-.side{position:absolute;left:0;top:64px;bottom:0;width:270px;border-right:2px solid var(--line);background:#FAF6F0;padding:26px 16px;display:flex;flex-direction:column;gap:8px}
-.nav{display:flex;align-items:center;gap:16px;padding:16px 18px;border-radius:16px;font-size:30px;font-weight:600;color:var(--ch2)}
-.nav i{font-size:32px}
-.nav.on{background:var(--tcs);color:var(--tc2)}
-.main{position:absolute;left:270px;right:0;top:64px;bottom:0;padding:30px}
-.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ch);color:#fff;border-radius:18px;padding:16px 26px;font-size:28px;font-weight:700}
-.btn.tc{background:var(--tc)}.btn.ghost{background:#fff;color:var(--ch);border:2px solid var(--line)}
-.field{border:2px solid var(--line);border-radius:16px;padding:16px 20px;font-size:28px;min-height:64px;background:#fff}
+/* schematic UI (English, LTR like the real product) */
+.win{position:absolute;overflow:hidden;direction:ltr;text-align:left}
+.win .bar{height:72px;display:flex;align-items:center;gap:12px;padding:0 28px;border-bottom:2px solid var(--line);background:#FBF6EE}
+.win .bar i.d{width:18px;height:18px;border-radius:50%;background:#E3D3C1;display:block}
+.win .bar .t{margin-left:12px;font-size:28px;font-weight:700;color:var(--ink2)}
+.side{position:absolute;left:0;top:72px;bottom:0;width:280px;border-right:2px solid var(--line);background:#FAF4EC;padding:24px 16px;display:flex;flex-direction:column;gap:8px}
+.nav{display:flex;align-items:center;gap:16px;padding:16px 18px 12px;border-radius:18px;font-size:32px;font-weight:700;color:var(--ink2)}
+.nav i{font-size:32px;margin-bottom:4px}
+.nav.on{background:var(--claySoft);color:var(--clay2)}
+.mainp{position:absolute;left:280px;right:0;top:72px;bottom:0;padding:30px}
+.btn{display:inline-flex;align-items:center;gap:12px;background:var(--ink);color:#fff;border-radius:18px;padding:16px 26px 12px;font-size:30px;font-weight:700}
+.btn.tc{background:var(--clay)}.btn.ghost{background:#fff;color:var(--ink);border:2px solid var(--line)}
+.field{border:2px solid var(--line);border-radius:16px;padding:14px 20px 10px;font-size:30px;min-height:64px;background:#fff;font-weight:500}
 .lbl{font-size:22px;font-weight:700;color:var(--mute);text-transform:uppercase;letter-spacing:1px;margin:14px 0 8px}
-.chip{display:inline-flex;align-items:center;gap:10px;border-radius:30px;padding:10px 20px;font-size:26px;font-weight:700;background:#F1ECE4;color:var(--ch2)}
-.chip.on{background:var(--ch);color:#fff}
-.card{background:var(--white);border-radius:30px;box-shadow:var(--sh);border:2px solid var(--line)}
-.caret{display:inline-block;width:3px;height:1.05em;background:var(--tc);vertical-align:-3px;margin-left:2px}
+.chip{display:inline-flex;align-items:center;gap:10px;border-radius:30px;padding:10px 22px 6px;font-size:28px;font-weight:700;background:#F1E8DC;color:var(--ink2)}
+.chip.on{background:var(--ink);color:#fff}
+.bar2{height:14px;border-radius:8px;background:#EFE5D7;overflow:hidden;width:100%}.bar2>div{height:100%;background:var(--clay);border-radius:8px;width:0}
+.code{background:var(--ink);color:#F6EEE4;border-radius:32px;padding:34px 36px;font-size:36px;line-height:1.6;box-shadow:var(--shadow);direction:ltr;text-align:left;font-family:Menlo,Consolas,monospace}
+.code .p{color:var(--clay)}.code .c{color:#A89382}
+.caret{display:inline-block;width:4px;height:1.1em;background:var(--clay);vertical-align:-4px;margin-left:2px}
 .pressed{transform:scale(.94)!important}
-.bar{height:14px;border-radius:8px;background:#EFE8DD;overflow:hidden}.bar>div{height:100%;background:var(--tc);border-radius:8px;width:0}
-.cursor{position:absolute;width:62px;height:62px;z-index:80;pointer-events:none;filter:drop-shadow(0 6px 8px rgba(0,0,0,.25));left:0;top:0}
-.ripple{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:6px solid var(--tc);z-index:79;opacity:0}
-.schem{position:absolute;bottom:-34px;left:0;right:0;text-align:center;font-size:20px;color:var(--mute);letter-spacing:.5px}
-.big3d{transform-style:preserve-3d}
-.tile{display:flex;flex-direction:column;gap:14px;padding:28px;border-radius:28px;background:#fff;border:2px solid var(--line);box-shadow:var(--sh)}
-.tile .ico{width:84px;height:84px;border-radius:24px;background:var(--tcs);color:var(--tc2);display:grid;place-items:center;font-size:44px}
-.tile h4{font-family:SG;font-size:36px;font-weight:700;letter-spacing:-.5px}
-.tile p{font-size:24px;color:var(--ch2);line-height:1.35;font-weight:600}
-.code{background:var(--ch);color:#F3EDE4;border-radius:30px;padding:34px 36px;font-size:34px;line-height:1.6;box-shadow:var(--sh)}
-.code .p{color:var(--tc)}.code .c{color:#8E8780}
-.kbig{font-family:SG;font-weight:700;font-size:150px;letter-spacing:-5px;line-height:.95}
+.cursor{position:absolute;width:64px;height:64px;z-index:80;left:0;top:0;filter:drop-shadow(0 4px 6px rgba(0,0,0,.25))}
+.ripple{position:absolute;width:130px;height:130px;margin:-65px 0 0 -65px;border-radius:50%;border:6px solid var(--clay);z-index:79;opacity:0}
+#kw{position:absolute;left:0;right:0;top:1505px;display:flex;justify-content:center;z-index:30}
+#kw .pill{font-size:42px;background:var(--ink);color:#fff;box-shadow:0 12px 30px rgba(59,42,32,.25);padding:18px 40px 14px}
 </style>
 </head>
 <body>
 <div id="stage">
-<div id="bgdots"></div><div id="glow"></div>
-<div id="prog"></div>
-<div id="top"><div class="brand"><span class="mark"><i data-i="sparkle"></i></span>Claude Update</div><div id="counter"></div></div>
+<div id="vignette"></div><div id="progress"></div>
+<div id="logo"><img src="../brand/logo-corner-150.png" alt=""></div>
+<div id="topic"><span class="dot"></span><span id="topicTxt">Claude Updates</span></div>
 
-<!-- ================= HOOK ================= -->
-<section class="scene" data-seg="hook">
-  <div class="area" style="top:300px;height:1100px">
-    <div class="card abs center" style="width:760px;top:40px;padding:34px 40px;display:flex;gap:26px;align-items:center" data-in="hook.0" data-out="hook.1+0.6" data-fx="up" id="hkCard">
-      <div class="tile" style="padding:0;border:0;box-shadow:none"><div class="ico"><i data-i="app-window"></i></div></div>
-      <div><div style="font-family:SG;font-weight:700;font-size:44px">Install as app</div><div style="font-size:26px;color:var(--mute);font-weight:600">Nov 24 · last video</div></div>
-      <div style="margin-left:auto;font-size:56px;color:var(--tc)" data-in="hook.0+1.6" data-fx="pop"><i data-i="circle-check"></i></div>
+<!-- ============ HOOK ============ -->
+<section class="scene" data-seg="hook" data-topic="Claude Updates">
+  <div class="area" style="top:280px;height:1160px">
+    <div class="L" style="justify-content:flex-start;padding-top:40px">
+      <div class="card row" style="padding:28px 40px;gap:24px;flex-wrap:nowrap" data-in="hook.0" data-out="hook.1+0.4" data-fx="up">
+        <div class="iconBox" style="width:96px;height:96px;font-size:50px"><i data-i="app-window"></i></div>
+        <div style="text-align:right"><div class="ltr" style="font-size:46px;font-weight:800">Install as app</div><div style="font-size:30px;color:var(--ink2);font-weight:500">شرحناه في الفيديو السابق</div></div>
+        <div style="font-size:60px;color:var(--clay)" data-in="hook.0+1.6" data-fx="pop"><i data-i="circle-check"></i></div>
+      </div>
     </div>
-    <div class="abs center" style="top:260px;text-align:center" data-in="hook.1" data-fx="scale">
-      <div class="kbig">You missed<br><span style="color:var(--tc)">these.</span></div>
+    <div class="L" style="justify-content:flex-start;padding-top:60px">
+      <div class="h1" style="font-size:130px" data-in="hook.1" data-fx="pop">فاتك <span class="clay">كثير!</span></div>
+      <div class="sub" data-in="hook.2" data-fx="up">آخر تحديثات <span class="ltr">Claude</span>… وكيف تستخدمها</div>
+      <div class="row" style="width:900px;gap:16px;margin-top:10px">
+        <span class="pill white ltr" data-in="hook.2+0.6" data-fx="pop">Projects</span><span class="pill white ltr" data-in="hook.2+0.8" data-fx="pop">Plugins</span>
+        <span class="pill white ltr" data-in="hook.2+1.0" data-fx="pop">Claude Design</span><span class="pill white ltr" data-in="hook.2+1.2" data-fx="pop">Claude Science</span>
+        <span class="pill white ltr" data-in="hook.2+1.4" data-fx="pop">Apple Watch</span><span class="pill white ltr" data-in="hook.2+1.6" data-fx="pop">MCP</span>
+        <span class="pill white ltr" data-in="hook.2+1.8" data-fx="pop">Claude Code</span><span class="pill white" data-in="hook.2+2.0" data-fx="pop">الجوال</span>
+        <span class="pill white" data-in="hook.2+2.2" data-fx="pop">الشركات</span>
+      </div>
     </div>
-    <div class="abs" style="left:0;right:0;top:640px;display:flex;flex-wrap:wrap;gap:16px;justify-content:center" id="hkTags">
-      <span class="tag" data-in="hook.2+0.0" data-fx="pop">Projects</span><span class="tag" data-in="hook.2+0.25" data-fx="pop">Plugins</span>
-      <span class="tag" data-in="hook.2+0.5" data-fx="pop">Claude Design</span><span class="tag" data-in="hook.2+0.75" data-fx="pop">Claude Science</span>
-      <span class="tag" data-in="hook.2+1.0" data-fx="pop">Apple Watch</span><span class="tag" data-in="hook.2+1.25" data-fx="pop">MCP</span>
-      <span class="tag" data-in="hook.2+1.5" data-fx="pop">Claude Code</span><span class="tag" data-in="hook.2+1.75" data-fx="pop">Mobile</span>
-      <span class="tag" data-in="hook.2+2.0" data-fx="pop">Enterprise</span>
-    </div>
-    <div class="abs center" style="top:900px;text-align:center" data-in="hook.2+2.4" data-fx="up"><span class="tag tc" style="font-size:30px">Nov 24 — Dec 5, 2026</span></div>
   </div>
 </section>
 
-<!-- ================= 01 PROJECTS ================= -->
-<section class="scene" data-seg="projects" data-n="01">
+<!-- ============ 1 PROJECTS ============ -->
+<section class="scene" data-seg="projects" data-topic="Projects">
   <div class="hdr">
-    <div class="num" data-in="projects.0">01 / 09</div>
-    <div class="title" data-in="projects.0+0.15">New <em>Projects</em></div>
-    <div class="meta" data-in="projects.0+0.4"><span class="tag">Nov 30</span><span class="tag tc">Beta</span><span class="tag">Team · Enterprise</span></div>
+    <div class="stepTag" data-in="projects.0" data-fx="pop"><b>1</b>التحديث الأول</div>
+    <div class="h2" data-in="projects.0+0.5"><span class="ltr clay">Projects</span> الجديدة</div>
+    <div class="row" data-in="projects.0+1"><span class="pill">30 نوفمبر</span><span class="pill solid ltr">Beta</span></div>
   </div>
   <div class="area">
-    <!-- A: concept -->
-    <div class="abs" style="inset:0" data-in="projects.1" data-out="projects.3-0.1" data-fx="fade">
-      <div class="card abs center" style="width:620px;top:20px;padding:26px 32px;font-size:30px;font-weight:700;display:flex;gap:18px;align-items:center" data-in="projects.1" data-fx="up"><i data-i="message-square" style="font-size:40px;color:var(--tc)"></i>One conversation</div>
-      <svg class="abs" style="left:0;top:120px" width="952" height="200" viewBox="0 0 952 200" data-in="projects.2" data-fx="fade"><path d="M476 0 V60 M476 60 C476 120 160 90 160 200 M476 60 V200 M476 60 C476 120 792 90 792 200" stroke="#D97757" stroke-width="5" fill="none" stroke-linecap="round" class="draw" data-draw="projects.2"/></svg>
-      <div class="abs" style="left:0;right:0;top:330px;display:flex;gap:22px;justify-content:center">
-        <div class="tile" style="width:290px" data-in="projects.2+0.5" data-fx="up"><h4>Thread 1</h4><div class="bar"><div data-grow="projects.2+0.6" data-gd="6"></div></div></div>
-        <div class="tile" style="width:290px" data-in="projects.2+0.7" data-fx="up"><h4>Thread 2</h4><div class="bar"><div data-grow="projects.2+0.8" data-gd="4.5"></div></div></div>
-        <div class="tile" style="width:290px" data-in="projects.2+0.9" data-fx="up"><h4>Thread 3</h4><div class="bar"><div data-grow="projects.2+1.0" data-gd="8"></div></div></div>
+    <div class="L" data-in="projects.1" data-out="projects.3-0.1" data-fx="fade" style="justify-content:flex-start;gap:20px">
+      <div class="card row" style="padding:26px 40px;flex-wrap:nowrap;font-size:42px;font-weight:700" data-in="projects.1" data-fx="up"><div class="iconBox" style="width:90px;height:90px;font-size:46px"><i data-i="message-square"></i></div>محادثة وحدة</div>
+      <div class="arrowDown" data-in="projects.2" data-fx="down"><i data-i="arrow-down"></i></div>
+      <div class="row" style="flex-wrap:nowrap">
+        <div class="card tile" data-in="projects.2+0.4" data-fx="up"><span class="ltr">Thread 1</span><div class="bar2"><div data-grow="projects.2+0.6" data-gd="6"></div></div></div>
+        <div class="card tile" data-in="projects.2+0.6" data-fx="up"><span class="ltr">Thread 2</span><div class="bar2"><div data-grow="projects.2+0.8" data-gd="4.5"></div></div></div>
+        <div class="card tile" data-in="projects.2+0.8" data-fx="up"><span class="ltr">Thread 3</span><div class="bar2"><div data-grow="projects.2+1.0" data-gd="8"></div></div></div>
       </div>
-      <div class="abs center" style="top:560px;text-align:center" data-in="projects.2+2.2" data-fx="up"><span class="tag dk" style="font-size:32px">Running in parallel</span></div>
+      <div class="pill dark" data-in="projects.2+2" data-fx="pop">تشتغل بالتوازي</div>
     </div>
-    <!-- B: UI create -->
-    <div class="abs big3d" style="inset:0" data-in="projects.3" data-out="projects.5-0.1" data-fx="tilt">
-      <div class="win" style="left:0;right:0;top:0;height:800px">
-        <div class="wbar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">Claude</span></div>
+    <div class="L" data-in="projects.3" data-out="projects.5-0.1" data-fx="scale">
+      <div class="card win" style="left:0;right:0;top:0;height:780px">
+        <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">Claude</span></div>
         <div class="side"><div class="nav" id="pjNav"><i data-i="folder-kanban"></i>Projects</div><div class="nav"><i data-i="shapes"></i>Artifacts</div><div class="nav"><i data-i="blocks"></i>Plugins</div></div>
-        <div class="main">
-          <div style="display:flex;justify-content:space-between;align-items:center" data-in="projects.3+1.4" data-fx="fade"><div style="font-family:SG;font-size:40px;font-weight:700">Projects</div><div class="btn tc" id="pjNew"><i data-i="plus"></i>New project</div></div>
-          <div class="card abs" style="left:40px;right:40px;top:130px;padding:30px" data-in="projects.4+0.3" data-fx="scale" id="pjDlg">
-            <div style="font-family:SG;font-size:34px;font-weight:700">New project</div>
+        <div class="mainp">
+          <div style="display:flex;justify-content:space-between;align-items:center" data-in="projects.3+1.4" data-fx="fade"><div style="font-size:40px;font-weight:800">Projects</div><div class="btn tc" id="pjNew"><i data-i="plus"></i>New project</div></div>
+          <div class="card" style="position:absolute;left:30px;right:30px;top:130px;padding:28px" data-in="projects.4+0.3" data-fx="scale">
+            <div style="font-size:34px;font-weight:800">New project</div>
             <div class="lbl">Name</div><div class="field"><span data-type="projects.4+0.9" data-td="1.2">Product launch</span></div>
-            <div class="lbl">What do you want to work on?</div><div class="field" style="min-height:110px"><span data-type="projects.4+2.2" data-td="2">Plan the launch of our new app</span></div>
+            <div class="lbl">What do you want to work on?</div><div class="field" style="min-height:100px"><span data-type="projects.4+2.2" data-td="2">Plan the launch of our new app</span></div>
             <div style="display:flex;justify-content:flex-end;margin-top:22px"><div class="btn" id="pjCreate">Create project</div></div>
           </div>
         </div>
       </div>
-      <div class="schem">Schematic — labels from Claude docs; actual UI may differ</div>
+      <div class="note">رسم توضيحي — قد يختلف شكل الواجهة</div>
     </div>
-    <!-- C: tasks -> threads -->
-    <div class="abs" style="inset:0" data-in="projects.5" data-out="projects.6-0.1" data-fx="fade">
-      <div class="card abs center" style="width:900px;top:0;padding:28px 32px">
-        <div class="lbl" style="margin-top:0">Project conversation</div>
-        <div style="font-size:30px;line-height:1.55;font-weight:600"><span data-type="projects.5+0.2" data-td="3">Research competitors, draft the landing page, and write the launch email.</span></div>
-      </div>
-      <div class="abs" style="left:0;right:0;top:300px;display:flex;flex-direction:column;gap:18px;align-items:center">
-        <div class="tile" style="width:860px;flex-direction:row;align-items:center" data-in="projects.5+3.3" data-fx="right"><div class="ico"><i data-i="search"></i></div><h4>Competitor research</h4><span class="chip" style="margin-left:auto">Thread</span></div>
-        <div class="tile" style="width:860px;flex-direction:row;align-items:center" data-in="projects.5+3.6" data-fx="right"><div class="ico"><i data-i="layout-template"></i></div><h4>Landing page</h4><span class="chip" style="margin-left:auto">Thread</span></div>
-        <div class="tile" style="width:860px;flex-direction:row;align-items:center" data-in="projects.5+3.9" data-fx="right"><div class="ico"><i data-i="mail"></i></div><h4>Launch email</h4><span class="chip" style="margin-left:auto">Thread</span></div>
+    <div class="L" data-in="projects.5" data-out="projects.6-0.1" data-fx="fade" style="justify-content:flex-start">
+      <div class="card" style="width:100%;padding:28px 36px;font-size:38px;font-weight:700;line-height:1.5"><div style="font-size:26px;color:var(--mute);margin-bottom:6px">رسالة واحدة فيها 3 مهام</div><span data-type="projects.5+0.2" data-td="3">ابحث عن المنافسين، واكتب صفحة الهبوط، وجهّز إيميل الإطلاق</span></div>
+      <div class="list">
+        <div class="card li" data-in="projects.5+3.3" data-fx="right"><div class="iconBox"><i data-i="search"></i></div>بحث المنافسين<span class="pill ltr" style="margin-right:auto;font-size:28px">Thread</span></div>
+        <div class="card li" data-in="projects.5+3.6" data-fx="right"><div class="iconBox"><i data-i="layout-template"></i></div>صفحة الهبوط<span class="pill ltr" style="margin-right:auto;font-size:28px">Thread</span></div>
+        <div class="card li" data-in="projects.5+3.9" data-fx="right"><div class="iconBox"><i data-i="mail"></i></div>إيميل الإطلاق<span class="pill ltr" style="margin-right:auto;font-size:28px">Thread</span></div>
       </div>
     </div>
-    <!-- D: overview -->
-    <div class="abs" style="inset:0" data-in="projects.6" data-out="projects.7-0.1" data-fx="fade">
-      <div class="card abs center" style="width:900px;top:0;padding:30px 34px">
-        <div style="font-family:SG;font-size:40px;font-weight:700;margin-bottom:18px">Overview</div>
-        <div class="lbl">Waiting on you</div>
-        <div class="tile" style="flex-direction:row;align-items:center;padding:20px;border-color:var(--tc)" data-in="projects.6+0.4" data-fx="pop"><span style="width:18px;height:18px;border-radius:50%;background:var(--tc)"></span><h4 style="font-size:30px">Landing page</h4></div>
-        <div class="lbl">Ready for review</div>
-        <div class="tile" style="flex-direction:row;align-items:center;padding:20px" data-in="projects.6+2.6" data-fx="pop"><i data-i="circle-check" style="font-size:34px;color:var(--tc)"></i><h4 style="font-size:30px">Competitor research</h4></div>
-        <div class="lbl">Working</div>
-        <div class="tile" style="flex-direction:row;align-items:center;padding:20px" data-in="projects.6+0.8" data-fx="pop"><i data-i="loader" data-spin="projects.6" style="font-size:34px;color:var(--mute)"></i><h4 style="font-size:30px">Launch email</h4></div>
+    <div class="L" data-in="projects.6" data-out="projects.7-0.1" data-fx="fade">
+      <div class="card" style="width:100%;padding:30px 36px">
+        <div class="ltr" style="font-size:40px;font-weight:800;margin-bottom:10px">Overview</div>
+        <div class="list" style="gap:16px">
+          <div class="li warnBox" style="border-radius:28px;padding:20px 28px" data-in="projects.6+0.4" data-fx="pop"><div class="iconBox" style="width:80px;height:80px;font-size:42px;background:var(--clay);color:#fff"><i data-i="hand"></i></div><div><span class="ltr">Waiting on you</span><small>صفحة الهبوط</small></div></div>
+          <div class="li" style="border-radius:28px;padding:20px 28px;background:#fff;border:2px solid var(--line)" data-in="projects.6+2.6" data-fx="pop"><div class="iconBox" style="width:80px;height:80px;font-size:42px"><i data-i="circle-check"></i></div><div><span class="ltr">Ready for review</span><small>بحث المنافسين</small></div></div>
+          <div class="li" style="border-radius:28px;padding:20px 28px;background:#fff;border:2px solid var(--line)" data-in="projects.6+0.8" data-fx="pop"><div class="iconBox" style="width:80px;height:80px;font-size:42px"><i data-i="loader" data-spin="projects.6"></i></div><div><span class="ltr">Working</span><small>إيميل الإطلاق</small></div></div>
+        </div>
       </div>
     </div>
-    <!-- E: availability -->
-    <div class="abs" style="inset:0;display:flex;flex-direction:column;gap:26px;align-items:center;padding-top:60px" data-in="projects.7" data-fx="fade">
-      <div class="tag tc" style="font-size:40px;padding:16px 36px" data-in="projects.7" data-fx="pop">Beta · Team & Enterprise</div>
-      <div class="card" style="padding:30px 36px;font-size:34px;font-weight:700;display:flex;gap:16px;align-items:center" data-in="projects.7+1" data-fx="up"><i data-i="settings" style="color:var(--tc)"></i>Organization settings <i data-i="chevron-right"></i> Projects</div>
-      <div style="font-size:28px;color:var(--ch2);font-weight:600" data-in="projects.7+1.8" data-fx="up">Enabled by an Owner</div>
+    <div class="L" data-in="projects.7" data-fx="fade">
+      <div class="list">
+        <div class="card li" data-in="projects.7" data-fx="right"><div class="iconBox"><i data-i="flask-conical"></i></div><div>تجريبية <span class="ltr">(Beta)</span><small>في خطط <span class="ltr">Team</span> و <span class="ltr">Enterprise</span></small></div></div>
+        <div class="card li warnBox" data-in="projects.7+1.4" data-fx="right"><div class="iconBox" style="background:var(--clay);color:#fff"><i data-i="settings"></i></div><div>يفعّلها مالك الحساب<small class="ltr" style="text-align:right">Organization settings › Projects</small></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 02 PLUGINS ================= -->
-<section class="scene" data-seg="plugins" data-n="02">
+<!-- ============ 2 PLUGINS ============ -->
+<section class="scene" data-seg="plugins" data-topic="Plugins">
   <div class="hdr">
-    <div class="num" data-in="plugins.0">02 / 09</div>
-    <div class="title" data-in="plugins.0+0.15">One <em>Plugins</em> page</div>
-    <div class="meta" data-in="plugins.0+0.4"><span class="tag">Nov 30</span><span class="tag tc">Rolling out</span><span class="tag">Team → Enterprise next</span></div>
+    <div class="stepTag" data-in="plugins.0" data-fx="pop"><b>2</b>التحديث الثاني</div>
+    <div class="h2" data-in="plugins.0+0.5">صفحة <span class="ltr clay">Plugins</span></div>
+    <div class="row" data-in="plugins.0+1"><span class="pill">30 نوفمبر</span><span class="pill solid">مكان واحد لكل شيء</span></div>
   </div>
   <div class="area">
-    <div class="abs" style="left:0;right:0;top:20px;display:flex;gap:22px;justify-content:center" data-in="plugins.1" data-out="plugins.2-0.1" data-fx="fade">
-      <div class="tile" style="width:290px;align-items:center" data-in="plugins.1" data-fx="up"><div class="ico"><i data-i="sparkles"></i></div><h4>Skills</h4></div>
-      <div class="tile" style="width:290px;align-items:center" data-in="plugins.1+0.3" data-fx="up"><div class="ico"><i data-i="plug"></i></div><h4>Connectors</h4></div>
-      <div class="tile" style="width:290px;align-items:center" data-in="plugins.1+0.6" data-fx="up"><div class="ico"><i data-i="blocks"></i></div><h4>Plugins</h4></div>
-      <div class="abs center" style="top:300px;text-align:center" data-in="plugins.1+1.6" data-fx="scale"><span class="tag dk" style="font-size:36px;padding:16px 34px">All in one place</span></div>
+    <div class="L" data-in="plugins.1" data-out="plugins.2-0.1" data-fx="fade">
+      <div class="row" style="flex-wrap:nowrap">
+        <div class="card tile" data-in="plugins.1" data-fx="up"><div class="iconBox"><i data-i="sparkles"></i></div><span class="ltr">Skills</span></div>
+        <div class="card tile" data-in="plugins.1+0.4" data-fx="up"><div class="iconBox"><i data-i="plug"></i></div><span class="ltr">Connectors</span></div>
+        <div class="card tile" data-in="plugins.1+0.8" data-fx="up"><div class="iconBox"><i data-i="blocks"></i></div><span class="ltr">Plugins</span></div>
+      </div>
+      <div class="pill dark" data-in="plugins.1+1.8" data-fx="pop">تلاقيها وتضيفها وتديرها من صفحة وحدة</div>
     </div>
-    <div class="abs big3d" style="inset:0" data-in="plugins.2" data-out="plugins.4-0.1" data-fx="tilt">
-      <div class="win" style="left:0;right:0;top:0;height:800px">
-        <div class="wbar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">claude.ai/plugins</span></div>
+    <div class="L" data-in="plugins.2" data-out="plugins.4-0.1" data-fx="scale">
+      <div class="card win" style="left:0;right:0;top:0;height:780px">
+        <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">claude.ai/plugins</span></div>
         <div class="side"><div class="nav"><i data-i="folder-kanban"></i>Projects</div><div class="nav"><i data-i="shapes"></i>Artifacts</div><div class="nav" id="plNav"><i data-i="blocks"></i><span id="plNavTxt">Customize</span></div></div>
-        <div class="main">
-          <div style="font-family:SG;font-size:40px;font-weight:700" data-in="plugins.2+1.2" data-fx="fade">Plugins</div>
+        <div class="mainp">
+          <div style="font-size:40px;font-weight:800" data-in="plugins.2+1.2" data-fx="fade">Plugins</div>
           <div class="lbl" data-in="plugins.2+1.4" data-fx="fade">Your plugins</div>
           <div style="display:flex;gap:12px;margin:6px 0 22px" data-in="plugins.3" data-fx="fade"><span class="chip" id="plAll">All</span><span class="chip" id="plSk">Skills</span><span class="chip" id="plCn">Connectors</span></div>
           <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" data-in="plugins.3+0.4" data-fx="up">
-            <div class="tile" style="padding:20px"><div class="ico" style="width:60px;height:60px;font-size:30px"><i data-i="briefcase"></i></div><h4 style="font-size:28px">Department</h4></div>
-            <div class="tile" style="padding:20px"><div class="ico" style="width:60px;height:60px;font-size:30px"><i data-i="factory"></i></div><h4 style="font-size:28px">Industry</h4></div>
-            <div class="tile" style="padding:20px"><div class="ico" style="width:60px;height:60px;font-size:30px"><i data-i="lightbulb"></i></div><h4 style="font-size:28px">Topic</h4></div>
-            <div class="tile" style="padding:20px"><div class="ico" style="width:60px;height:60px;font-size:30px"><i data-i="coffee"></i></div><h4 style="font-size:28px">Everyday life</h4></div>
+            <div class="card" style="padding:20px;display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700"><div class="iconBox" style="width:60px;height:60px;font-size:30px;border-radius:18px"><i data-i="briefcase"></i></div>Department</div>
+            <div class="card" style="padding:20px;display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700"><div class="iconBox" style="width:60px;height:60px;font-size:30px;border-radius:18px"><i data-i="factory"></i></div>Industry</div>
+            <div class="card" style="padding:20px;display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700"><div class="iconBox" style="width:60px;height:60px;font-size:30px;border-radius:18px"><i data-i="lightbulb"></i></div>Topic</div>
+            <div class="card" style="padding:20px;display:flex;gap:14px;align-items:center;font-size:28px;font-weight:700"><div class="iconBox" style="width:60px;height:60px;font-size:30px;border-radius:18px"><i data-i="coffee"></i></div>Everyday life</div>
           </div>
         </div>
       </div>
-      <div class="schem">Schematic — labels from Claude Help Center; actual UI may differ</div>
+      <div class="note">رسم توضيحي — قد يختلف شكل الواجهة</div>
     </div>
-    <div class="abs" style="inset:0" data-in="plugins.4" data-out="plugins.5-0.1" data-fx="fade">
-      <div class="card abs center" style="width:900px;top:330px;padding:26px 30px;display:flex;align-items:center;gap:18px;font-size:34px;font-weight:600">
+    <div class="L" data-in="plugins.4" data-out="plugins.5-0.1" data-fx="fade">
+      <div class="sub">بعد ما تضيف <span class="ltr">Skill</span>، استدعيه من المحادثة</div>
+      <div class="card" style="width:100%;padding:26px 30px;display:flex;align-items:center;gap:20px;font-size:40px;font-weight:700;direction:ltr">
         <div class="btn ghost" id="plPlus" style="padding:12px 18px"><i data-i="plus"></i></div><span data-type="plugins.4+2.3" data-td="0.3">/</span><span style="color:var(--mute)" data-in="plugins.4+2.7" data-fx="fade">your skill…</span>
       </div>
-      <div class="card abs center" style="width:620px;top:120px;padding:16px" data-in="plugins.4+0.9" data-out="plugins.4+2.2" data-fx="up">
-        <div class="nav on"><i data-i="sparkles"></i>Skills</div><div class="nav"><i data-i="plug"></i>Connectors</div>
-      </div>
-      <div class="abs center" style="top:500px;text-align:center" data-in="plugins.4+2.9" data-fx="up"><span class="tag dk" style="font-size:34px">+  or  /  to use it in chat</span></div>
+      <div class="row"><span class="pill solid" data-in="plugins.4+0.8" data-fx="pop">زر +</span><span class="sub" data-in="plugins.4+2.2" data-fx="fade">أو</span><span class="pill solid" data-in="plugins.4+2.4" data-fx="pop">اكتب /</span></div>
     </div>
-    <div class="abs" style="inset:0;display:flex;flex-direction:column;gap:22px;align-items:center;padding-top:80px" data-in="plugins.5" data-fx="fade">
-      <div class="tag" style="font-size:36px;padding:14px 30px">Free · Pro · Max · Ultra <b style="color:var(--tc)">✓</b></div>
-      <div class="tag tc" style="font-size:36px;padding:14px 30px" data-in="plugins.5+0.6" data-fx="pop">Team — from Nov 30</div>
-      <div class="tag dk" style="font-size:36px;padding:14px 30px" data-in="plugins.5+2.4" data-fx="pop">Enterprise — coming weeks</div>
+    <div class="L" data-in="plugins.5" data-fx="fade">
+      <div class="list">
+        <div class="card li" data-in="plugins.5" data-fx="right"><div class="iconBox"><i data-i="users"></i></div><div><span class="ltr">Team</span><small>بدأت توصل من 30 نوفمبر</small></div></div>
+        <div class="card li" data-in="plugins.5+2.4" data-fx="right"><div class="iconBox"><i data-i="building-2"></i></div><div><span class="ltr">Enterprise</span><small>بعدها، خلال الأسابيع الجاية</small></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 03 DESIGN ================= -->
-<section class="scene" data-seg="design" data-n="03">
+<!-- ============ 3 DESIGN ============ -->
+<section class="scene" data-seg="design" data-topic="Claude Design">
   <div class="hdr">
-    <div class="num" data-in="design.0">03 / 09</div>
-    <div class="title" data-in="design.0+0.15">Claude Design<br><em>moves into Claude</em></div>
-    <div class="meta" data-in="design.0+0.4"><span class="tag">Dec 1</span><span class="tag tc">All plans</span><span class="tag">Artifact type</span></div>
+    <div class="stepTag" data-in="design.0" data-fx="pop"><b>3</b>التحديث الثالث</div>
+    <div class="h2" data-in="design.0+0.5"><span class="ltr clay">Claude Design</span><br>صار داخل <span class="ltr">Claude</span></div>
+    <div class="row" data-in="design.1"><span class="pill">1 ديسمبر</span><span class="pill solid">لكل الخطط</span></div>
   </div>
-  <div class="area" style="top:640px">
-    <div class="abs big3d" style="inset:0" data-in="design.1" data-out="design.3-0.1" data-fx="tilt">
-      <div class="win" style="left:0;right:0;top:0;height:700px">
-        <div class="wbar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">Claude</span></div>
+  <div class="area" style="top:700px;height:740px">
+    <div class="L" data-in="design.2" data-out="design.3-0.1" data-fx="scale">
+      <div class="card win" style="left:0;right:0;top:0;height:640px">
+        <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">Claude</span></div>
         <div class="side"><div class="nav"><i data-i="folder-kanban"></i>Projects</div><div class="nav" id="dsNav"><i data-i="shapes"></i>Artifacts</div><div class="nav"><i data-i="blocks"></i>Plugins</div></div>
-        <div class="main">
-          <div class="lbl" style="margin-top:0" data-in="design.2" data-fx="fade">Make something new</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" data-in="design.2+0.2" data-fx="up">
-            <div class="tile" id="dsTile" style="padding:24px;border-color:var(--line)"><div class="ico"><i data-i="pen-tool"></i></div><h4>Design</h4></div>
-            <div class="tile" style="padding:24px;opacity:.45"><div class="ico" style="background:#EEE"></div><h4 style="color:#BBB">· · ·</h4></div>
+        <div class="mainp">
+          <div class="lbl" style="margin-top:0">Make something new</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px" data-in="design.2+0.6" data-fx="up">
+            <div class="card" id="dsTile" style="padding:26px;display:flex;flex-direction:column;gap:14px;font-size:34px;font-weight:800"><div class="iconBox" style="width:90px;height:90px;font-size:46px;border-radius:26px"><i data-i="pen-tool"></i></div>Design</div>
+            <div class="card" style="padding:26px;opacity:.4;display:flex;flex-direction:column;gap:14px;font-size:34px;font-weight:800;color:#bbb"><div class="iconBox" style="width:90px;height:90px;background:#eee"></div>· · ·</div>
           </div>
         </div>
       </div>
-      <div class="schem">Schematic — labels from Claude Help Center; actual UI may differ</div>
+      <div class="note">رسم توضيحي — قد يختلف شكل الواجهة</div>
     </div>
-    <div class="abs" style="inset:0" data-in="design.3" data-out="design.4-0.1" data-fx="fade">
-      <div class="win" style="left:60px;right:60px;top:0;height:400px">
-        <div class="wbar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">claude.ai/design · old site</span></div>
-        <div style="padding:34px;display:flex;flex-direction:column;gap:20px;align-items:flex-start">
-          <div style="font-family:SG;font-size:36px;font-weight:700">My project</div>
-          <div style="display:flex;gap:16px"><div class="btn tc" id="dsMove"><i data-i="arrow-right-left"></i>Move to Claude</div><div class="btn ghost"><i data-i="file-archive"></i>ZIP</div></div>
-        </div>
+    <div class="L" data-in="design.3" data-out="design.4-0.1" data-fx="fade" style="justify-content:flex-start;gap:20px">
+      <div class="sub">عندك مشاريع في الموقع القديم؟</div>
+      <div class="card" style="width:860px;padding:30px 34px;direction:ltr;text-align:left">
+        <div style="font-size:26px;color:var(--mute);font-weight:700">claude.ai/design</div>
+        <div style="font-size:38px;font-weight:800;margin:10px 0 20px">My project</div>
+        <div style="display:flex;gap:16px"><div class="btn tc" id="dsMove"><i data-i="arrow-right-left"></i>Move to Claude</div><div class="btn ghost"><i data-i="file-archive"></i>ZIP</div></div>
       </div>
-      <div class="abs center" style="top:460px;font-size:80px;color:var(--tc);width:80px" data-in="design.3+2.4" data-fx="down"><i data-i="arrow-down"></i></div>
-      <div class="tile abs center" style="top:570px;width:420px;flex-direction:row;align-items:center" data-in="design.3+2.9" data-fx="pop"><div class="ico"><i data-i="shapes"></i></div><h4>In Claude</h4></div>
+      <div class="arrowDown" data-in="design.3+2.4" data-fx="down"><i data-i="arrow-down"></i></div>
+      <div class="card li" data-in="design.3+2.9" data-fx="pop"><div class="iconBox"><i data-i="shapes"></i></div>ينتقل داخل <span class="ltr">Claude</span></div>
     </div>
-    <div class="abs" style="inset:0;display:flex;flex-direction:column;align-items:center;gap:20px;padding-top:40px" data-in="design.4" data-fx="fade">
-      <div style="font-size:34px;font-weight:700;color:var(--ch2)">Old site closes</div>
-      <div class="kbig" style="color:var(--tc)" data-in="design.4+0.3" data-fx="pop">Dec 14</div>
-      <div class="tag dk" style="font-size:30px" data-in="design.4+1" data-fx="up">Move or download before then</div>
+    <div class="L" data-in="design.4" data-fx="fade">
+      <div class="sub">الموقع القديم يقفل</div>
+      <div class="kbig" data-in="design.4+0.3" data-fx="pop">14 ديسمبر</div>
+      <div class="pill dark" data-in="design.4+1" data-fx="up">انقل مشاريعك أو نزّلها قبلها</div>
     </div>
   </div>
 </section>
 
-<!-- ================= 04 SCIENCE ================= -->
-<section class="scene" data-seg="science" data-n="04">
+<!-- ============ 4 SCIENCE ============ -->
+<section class="scene" data-seg="science" data-topic="Claude Science">
   <div class="hdr">
-    <div class="num" data-in="science.0">04 / 09</div>
-    <div class="title" data-in="science.0+0.15">Claude Science<br><em>inside Claude</em></div>
-    <div class="meta" data-in="science.0+0.4"><span class="tag">Dec 2</span><span class="tag tc">Beta · Rolling out</span><span class="tag">Web · Desktop</span></div>
+    <div class="stepTag" data-in="science.0" data-fx="pop"><b>4</b>التحديث الرابع</div>
+    <div class="h2" data-in="science.0+0.5"><span class="ltr clay">Claude Science</span><br>داخل <span class="ltr">Claude</span></div>
+    <div class="row" data-in="science.0+1"><span class="pill">2 ديسمبر</span><span class="pill solid ltr">Beta</span><span class="pill">الويب والكمبيوتر</span></div>
   </div>
-  <div class="area" style="top:640px">
-    <div class="abs big3d" style="inset:0" data-in="science.1" data-out="science.2-0.1" data-fx="tilt">
-      <div class="win" style="left:40px;right:40px;top:40px;height:520px">
-        <div class="wbar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">claude.ai/science</span></div>
-        <div style="padding:60px;display:flex;flex-direction:column;align-items:center;gap:30px">
-          <div class="tile" style="padding:0;border:0;box-shadow:none"><div class="ico" style="width:120px;height:120px;font-size:64px"><i data-i="flask-conical"></i></div></div>
-          <div class="btn tc" id="scOn" style="font-size:34px;padding:22px 34px">Turn on Claude Science</div>
+  <div class="area" style="top:700px;height:740px">
+    <div class="L" data-in="science.1" data-out="science.2-0.1" data-fx="scale">
+      <div class="card win" style="left:40px;right:40px;top:40px;height:520px">
+        <div class="bar"><i class="d"></i><i class="d"></i><i class="d"></i><span class="t">claude.ai/science</span></div>
+        <div style="padding:60px;display:flex;flex-direction:column;align-items:center;gap:34px">
+          <div class="iconBox" style="width:130px;height:130px;font-size:70px"><i data-i="flask-conical"></i></div>
+          <div class="btn tc" id="scOn" style="font-size:36px;padding:22px 36px 18px">Turn on Claude Science</div>
         </div>
       </div>
-      <div class="schem" style="bottom:240px">Schematic — label from Claude docs; actual UI may differ</div>
+      <div class="note" style="bottom:120px">رسم توضيحي — قد يختلف شكل الواجهة</div>
     </div>
-    <div class="abs" style="inset:0" data-in="science.2" data-fx="fade">
-      <div class="card abs center" style="width:900px;top:0;padding:26px 32px;font-size:30px;font-weight:600;line-height:1.5">
-        <span data-type="science.2+0.2" data-td="2.6">Compare group A and group B, and make a bar chart.</span>
-      </div>
-      <div class="card abs center" style="width:900px;top:180px;padding:26px 36px;height:480px" data-in="science.3" data-fx="up">
-        <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-family:SG;font-size:32px;font-weight:700">Result</div><span class="chip">Demo data</span></div>
-        <svg width="828" height="340" viewBox="0 40 828 340" style="margin-top:8px">
-          <line x1="80" y1="330" x2="800" y2="330" stroke="#E7DFD3" stroke-width="3"/>
-          <rect class="bargrow" data-gt="science.3+0.4" x="190" width="180" y="330" height="0" data-h="230" rx="16" fill="#D97757"/>
-          <rect class="bargrow" data-gt="science.3+0.7" x="500" width="180" y="330" height="0" data-h="150" rx="16" fill="#191919"/>
-          <text x="280" y="370" text-anchor="middle" font-size="28" font-weight="700" fill="#4A4643" font-family="Inter">Group A</text>
-          <text x="590" y="370" text-anchor="middle" font-size="28" font-weight="700" fill="#4A4643" font-family="Inter">Group B</text>
+    <div class="L" data-in="science.2" data-out="science.4-0.1" data-fx="fade" style="justify-content:flex-start;gap:20px">
+      <div class="card" style="width:100%;padding:24px 32px;font-size:38px;font-weight:700"><span data-type="science.2+0.6" data-td="2.4">قارن بين المجموعتين وطلّع لي رسم بياني</span></div>
+      <div class="card" style="width:100%;padding:24px 34px" data-in="science.3" data-fx="up">
+        <div style="display:flex;justify-content:space-between;align-items:center"><div style="font-size:34px;font-weight:800">النتيجة</div><span class="pill" style="font-size:26px">بيانات تجريبية</span></div>
+        <svg width="800" height="300" viewBox="0 0 800 300" style="display:block;margin:6px auto 0">
+          <line x1="60" y1="250" x2="760" y2="250" stroke="#EADFCF" stroke-width="3"/>
+          <rect data-gt="science.3+0.4" data-base="250" data-h="200" x="170" width="170" y="250" height="0" rx="16" fill="#D97757"/>
+          <rect data-gt="science.3+0.7" data-base="250" data-h="120" x="460" width="170" y="250" height="0" rx="16" fill="#3B2A20"/>
+          <text x="255" y="290" text-anchor="middle" font-size="30" font-weight="700" fill="#7A5C48" font-family="T">المجموعة أ</text>
+          <text x="545" y="290" text-anchor="middle" font-size="30" font-weight="700" fill="#7A5C48" font-family="T">المجموعة ب</text>
         </svg>
-        <div style="display:flex;gap:12px" data-in="science.3+1.4" data-fx="up"><span class="chip"><i data-i="code"></i>Code</span><span class="chip"><i data-i="chart-column"></i>Figure</span><span class="chip"><i data-i="table"></i>Table</span></div>
+        <div class="row" style="justify-content:flex-start;gap:12px;margin-top:10px" data-in="science.3+1.4" data-fx="up"><span class="chip"><i data-i="code"></i>الكود</span><span class="chip"><i data-i="chart-column"></i>الرسم</span><span class="chip"><i data-i="table"></i>الجدول</span></div>
       </div>
-      <div class="abs" style="left:0;right:0;top:690px;display:flex;gap:12px;justify-content:center" data-in="science.4" data-fx="up"><span class="tag tc">Pro · Max · Ultra first</span><span class="tag dk">Standalone app closes Dec 16</span></div>
+    </div>
+    <div class="L" data-in="science.4" data-fx="fade">
+      <div class="list">
+        <div class="card li" data-in="science.4" data-fx="right"><div class="iconBox"><i data-i="user-round"></i></div><div>يبدأ مع <span class="ltr">Pro · Max · Ultra</span><small>وبعدها <span class="ltr">Team</span> و <span class="ltr">Enterprise</span></small></div></div>
+        <div class="card li warnBox" data-in="science.4+3.2" data-fx="right"><div class="iconBox" style="background:var(--clay);color:#fff"><i data-i="calendar-x"></i></div><div>التطبيق المستقل يقفل<small>16 ديسمبر</small></div></div>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 05 WATCH ================= -->
-<section class="scene" data-seg="watch" data-n="05">
+<!-- ============ 5 WATCH ============ -->
+<section class="scene" data-seg="watch" data-topic="Apple Watch">
   <div class="hdr">
-    <div class="num" data-in="watch.0">05 / 09</div>
-    <div class="title" data-in="watch.0+0.15">Claude on<br><em>Apple Watch</em></div>
-    <div class="meta" data-in="watch.0+0.4"><span class="tag">Dec 1</span><span class="tag tc">All plans</span><span class="tag">watchOS 26+</span></div>
+    <div class="stepTag" data-in="watch.0" data-fx="pop"><b>5</b>التحديث الخامس</div>
+    <div class="h2" data-in="watch.0+0.5"><span class="ltr">Claude</span> على <span class="ltr clay">Apple Watch</span></div>
+    <div class="row" data-in="watch.0+1"><span class="pill">1 ديسمبر</span><span class="pill solid">لكل الخطط</span></div>
   </div>
-  <div class="area" style="top:660px">
-    <div class="abs" style="left:0;top:20px;width:430px;display:flex;flex-direction:column;gap:18px" data-in="watch.1" data-fx="right">
-      <div class="tile" style="flex-direction:row;align-items:center;padding:20px" data-in="watch.1" data-fx="right"><div class="ico" style="width:64px;height:64px;font-size:30px">1</div><p style="font-size:26px">Update Claude on iPhone</p></div>
-      <div class="tile" style="flex-direction:row;align-items:center;padding:20px" data-in="watch.1+2.4" data-fx="right"><div class="ico" style="width:64px;height:64px;font-size:30px">2</div><p style="font-size:26px">Open Claude on the watch</p></div>
-      <div class="tile" style="flex-direction:row;align-items:center;padding:20px" data-in="watch.2" data-fx="right"><div class="ico" style="width:64px;height:64px;font-size:30px">3</div><p style="font-size:26px">Not there? Install from the Watch app</p></div>
+  <div class="area" style="top:600px">
+    <div class="list" style="position:absolute;right:-20px;top:20px;width:520px;gap:16px">
+      <div class="card li" style="padding:20px 22px;font-size:29px;gap:18px" data-in="watch.1" data-fx="left"><div class="iconBox" style="width:70px;height:70px;font-size:36px;font-weight:800">1</div>حدّث التطبيق في الآيفون</div>
+      <div class="card li" style="padding:20px 22px;font-size:29px;gap:18px" data-in="watch.1+2.6" data-fx="left"><div class="iconBox" style="width:70px;height:70px;font-size:36px;font-weight:800">2</div>افتح <span class="ltr">Claude</span> في الساعة</div>
+      <div class="card li" style="padding:20px 22px;font-size:29px;gap:18px" data-in="watch.2" data-fx="left"><div class="iconBox" style="width:70px;height:70px;font-size:36px;font-weight:800">3</div>ما ظهر؟ ثبّته من تطبيق <span class="ltr">Watch</span></div>
+      <div class="pill dark" style="align-self:flex-start;font-size:30px" data-in="watch.4+2.6" data-fx="pop"><span class="ltr">watchOS 26</span> أو أحدث</div>
     </div>
-    <!-- generic watch (schematic) -->
-    <div class="abs" style="right:10px;top:0;width:430px;height:600px">
-      <div style="position:absolute;left:115px;top:0;width:200px;height:90px;background:#3A3633;border-radius:30px 30px 0 0"></div>
-      <div style="position:absolute;left:115px;bottom:0;width:200px;height:90px;background:#3A3633;border-radius:0 0 30px 30px"></div>
-      <div style="position:absolute;left:40px;top:70px;width:350px;height:460px;border-radius:90px;background:#191919;box-shadow:var(--sh);padding:26px">
-        <div style="width:100%;height:100%;border-radius:70px;background:#000;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:20px;color:#fff">
+    <div style="position:absolute;left:0;top:0;width:430px;height:640px;direction:ltr">
+      <div style="position:absolute;left:115px;top:0;width:200px;height:90px;background:#5A463A;border-radius:30px 30px 0 0"></div>
+      <div style="position:absolute;left:115px;top:550px;width:200px;height:90px;background:#5A463A;border-radius:0 0 30px 30px"></div>
+      <div style="position:absolute;left:40px;top:70px;width:350px;height:500px;border-radius:90px;background:#3B2A20;box-shadow:var(--shadow);padding:24px">
+        <div style="width:100%;height:100%;border-radius:70px;background:#120c08;position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff">
           <div style="position:absolute;font-size:110px;color:#D97757" data-in="watch.0+0.8" data-out="watch.2+0.8" data-fx="pop"><i data-i="sparkle"></i></div>
-          <div id="wNew" class="btn tc" style="font-size:28px;padding:18px 26px" data-in="watch.2+1" data-out="watch.3+1.6" data-fx="pop"><i data-i="mic"></i>New session</div>
-          <div class="abs" style="inset:0;display:flex;align-items:center;justify-content:center;gap:10px" data-in="watch.3+1.8" data-out="watch.4" data-fx="fade" id="wWave">
-            <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
-          </div>
-          <div class="abs" style="inset:30px;display:flex;flex-direction:column;gap:12px;justify-content:center" data-in="watch.4" data-fx="up">
-            <div style="font-size:22px;color:#aaa;text-align:center">Show details</div>
+          <div id="wNew" class="btn tc" style="font-size:30px;padding:18px 26px 14px" data-in="watch.2+1" data-out="watch.3+1.6" data-fx="pop"><i data-i="mic"></i>New session</div>
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:10px" data-in="watch.3+1.8" data-out="watch.4" data-fx="fade" id="wWave"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+          <div style="position:absolute;inset:30px;display:flex;flex-direction:column;gap:12px;justify-content:center" data-in="watch.4" data-fx="up">
+            <div style="font-size:22px;color:#bbb;text-align:center">Show details</div>
             <div class="btn tc" style="justify-content:center;font-size:24px;padding:12px" id="wAllow">Allow once</div>
-            <div class="btn" style="justify-content:center;font-size:24px;padding:12px;background:#333">Always allow</div>
-            <div class="btn" style="justify-content:center;font-size:24px;padding:12px;background:#333">Decline</div>
+            <div class="btn" style="justify-content:center;font-size:24px;padding:12px;background:#3a2d24">Always allow</div>
+            <div class="btn" style="justify-content:center;font-size:24px;padding:12px;background:#3a2d24">Decline</div>
           </div>
         </div>
       </div>
-      <div class="schem" style="bottom:-60px">Illustration — generic watch, not Apple artwork</div>
     </div>
+    <div class="note" style="bottom:120px">رسم توضيحي لساعة عامة — قد يختلف شكل الواجهة</div>
   </div>
 </section>
 
-<!-- ================= 06 MCP ================= -->
-<section class="scene" data-seg="mcp" data-n="06">
+<!-- ============ 6 MCP ============ -->
+<section class="scene" data-seg="mcp" data-topic="MCP Connectors">
   <div class="hdr">
-    <div class="num" data-in="mcp.0">06 / 09</div>
-    <div class="title" data-in="mcp.0+0.15">Smarter<br><em>Connectors</em></div>
-    <div class="meta" data-in="mcp.0+0.4"><span class="tag">Nov 24</span><span class="tag">MCP</span><span class="tag tc">Pro · Max · Ultra</span></div>
+    <div class="stepTag" data-in="mcp.0" data-fx="pop"><b>6</b>التحديث السادس</div>
+    <div class="h2" data-in="mcp.0+0.5"><span class="ltr clay">Connectors</span> أذكى</div>
+    <div class="row" data-in="mcp.0+1"><span class="pill">24 نوفمبر</span><span class="pill solid ltr">MCP</span></div>
   </div>
-  <div class="area" style="top:640px;display:flex;flex-direction:column;gap:22px">
-    <div class="tile" style="flex-direction:row;gap:26px;align-items:center" data-in="mcp.1" data-fx="right">
-      <div class="ico"><i data-i="sparkles"></i></div><div style="flex:1"><h4>Skills over MCP</h4><p>Connectors bring their own skills — loaded only when needed</p></div><span class="tag tc">Beta</span></div>
-    <div class="tile" style="flex-direction:row;gap:26px;align-items:center" data-in="mcp.2" data-fx="right">
-      <div class="ico"><i data-i="timer"></i></div><div style="flex:1"><h4>Background tasks</h4><p>Long jobs run in the background; Claude picks up the result</p><div class="bar" style="margin-top:10px"><div data-grow="mcp.2+0.6" data-gd="5"></div></div></div><span class="tag">GA</span></div>
-    <div class="tile" style="flex-direction:row;gap:26px;align-items:center" data-in="mcp.3" data-fx="right">
-      <div class="ico"><i data-i="message-circle-question"></i></div><div style="flex:1"><h4>Elicitation</h4><p>A connector can pause and ask you — via a form or a link</p></div><span class="tag">GA</span></div>
-    <div class="card" style="align-self:center;width:620px;padding:26px 30px;margin-top:6px" data-in="mcp.3+2.6" data-fx="pop">
-      <div style="font-family:SG;font-size:30px;font-weight:700;margin-bottom:16px">Confirm before continuing?</div>
+  <div class="area">
+    <div class="list" style="gap:18px">
+      <div class="card li" data-in="mcp.1" data-fx="right"><div class="iconBox"><i data-i="sparkles"></i></div><div>يجيب معه <span class="ltr">Skills</span> جاهزة<small>ويحمّلها <span class="ltr">Claude</span> بس لما يحتاجها</small></div></div>
+      <div class="card li" data-in="mcp.2" data-fx="right"><div class="iconBox"><i data-i="timer"></i></div><div style="flex:1">مهام طويلة في الخلفية<small>و<span class="ltr">Claude</span> يكمل شغله ويرجع للنتيجة</small><div class="bar2" style="margin-top:12px"><div data-grow="mcp.2+0.8" data-gd="5"></div></div></div></div>
+      <div class="card li" data-in="mcp.3" data-fx="right"><div class="iconBox"><i data-i="message-circle-question"></i></div><div>يوقف ويسألك قبل خطوة مهمة<small>مثل تأكيد تكلفة أو حذف بيانات</small></div></div>
+    </div>
+    <div class="card" style="position:absolute;left:150px;right:150px;bottom:-20px;padding:24px 30px;direction:ltr;text-align:left" data-in="mcp.3+2.8" data-fx="pop">
+      <div style="font-size:30px;font-weight:800;margin-bottom:16px">Confirm before continuing?</div>
       <div style="display:flex;gap:14px;justify-content:flex-end"><div class="btn ghost">Decline</div><div class="btn tc" id="mcAcc">Accept</div></div>
     </div>
   </div>
 </section>
 
-<!-- ================= 07 CODE ================= -->
-<section class="scene" data-seg="code" data-n="07">
+<!-- ============ 7 CODE ============ -->
+<section class="scene" data-seg="code" data-topic="Claude Code">
   <div class="hdr">
-    <div class="num" data-in="code.0">07 / 09</div>
-    <div class="title" data-in="code.0+0.15">Claude <em>Code</em></div>
-    <div class="meta" data-in="code.0+0.4"><span class="tag">v2.1.332 → 2.1.337</span><span class="tag tc">Dec 4 latest</span></div>
+    <div class="stepTag" data-in="code.0" data-fx="pop"><b>7</b>التحديث السابع</div>
+    <div class="h2 ltr clay" data-in="code.0+0.5">Claude Code</div>
+    <div class="row" data-in="code.0+1"><span class="pill">4 ديسمبر</span><span class="pill solid">للمبرمجين</span></div>
   </div>
   <div class="area">
-    <div class="code mono abs" style="left:0;right:0;top:0" data-in="code.1" data-fx="up">
-      <div class="c"># Install a plugin from a git address</div>
+    <div class="sub" style="position:absolute;top:0;left:0;right:0" data-in="code.1" data-fx="up">ثبّت أي <span class="ltr">Plugin</span> من رابط <span class="ltr">Git</span></div>
+    <div class="code" style="position:absolute;left:0;right:0;top:90px" data-in="code.1+0.4" data-fx="up">
       <div><span class="p">&gt;</span> <span data-type="code.2" data-td="2.2">/plugin install owner/repo</span><span class="caret" data-blink="1"></span></div>
     </div>
-    <div class="abs" style="left:0;right:0;top:250px;display:flex;gap:12px;justify-content:center" data-in="code.2+2.6" data-fx="up"><span class="tag">git@…</span><span class="tag">https://…</span><span class="tag">owner/repo</span></div>
-    <div class="tile abs" style="left:0;right:0;top:360px;flex-direction:row;align-items:center;gap:24px" data-in="code.3" data-fx="right"><div class="ico"><i data-i="layers"></i></div><div style="flex:1"><h4>Run in background</h4><p>For a running skill — Desktop, cloud & Remote Control</p></div><div class="btn tc" id="cdBg">Run in background</div></div>
-    <div class="tile abs" style="left:0;right:0;top:560px;gap:14px" data-in="code.4" data-fx="right">
-      <div style="display:flex;align-items:center;gap:20px"><div class="ico"><i data-i="shield-check"></i></div><h4>Claude Security plugin</h4><span class="tag tc" style="margin-left:auto">Beta</span></div>
-      <div class="mono" style="font-size:24px;background:#F3EEE6;border-radius:14px;padding:14px 18px">/plugin install claude-security@claude-plugins-official</div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap"><span class="chip">Triage findings</span><span class="chip">Attack surface</span><span class="chip">PR review</span></div>
-    </div>
+    <div class="row ltr" style="position:absolute;left:0;right:0;top:250px;gap:12px" data-in="code.2+2.6" data-fx="up"><span class="pill white">git@…</span><span class="pill white">https://…</span><span class="pill white">owner/repo</span></div>
+    <div class="card li" style="position:absolute;left:0;right:0;top:370px" data-in="code.3" data-fx="right"><div class="iconBox"><i data-i="layers"></i></div><div style="flex:1">شغّل أي <span class="ltr">Skill</span> في الخلفية</div><div class="btn tc ltr" id="cdBg" style="font-size:26px">Run in background</div></div>
+    <div class="card li" style="position:absolute;left:0;right:0;top:560px;align-items:flex-start" data-in="code.4" data-fx="right"><div class="iconBox"><i data-i="shield-check"></i></div><div>Plugin الأمان <span class="ltr">Claude Security</span><small>يفرز نتائج الفحص ويراجع الـ <span class="ltr">Pull requests</span> · <span class="ltr">Beta</span></small></div></div>
   </div>
 </section>
 
-<!-- ================= 08 MOBILE ================= -->
-<section class="scene" data-seg="mobile" data-n="08">
+<!-- ============ 8 MOBILE ============ -->
+<section class="scene" data-seg="mobile" data-topic="Mobile">
   <div class="hdr">
-    <div class="num" data-in="mobile.0">08 / 09</div>
-    <div class="title" data-in="mobile.0+0.15">On <em>Mobile</em></div>
-    <div class="meta" data-in="mobile.0+0.4"><span class="tag">Nov 24</span><span class="tag">iPhone · Android</span></div>
+    <div class="stepTag" data-in="mobile.0" data-fx="pop"><b>8</b>التحديث الثامن</div>
+    <div class="h2" data-in="mobile.0+0.5">على <span class="clay">الجوال</span></div>
   </div>
-  <div class="area" style="top:600px">
-    <div class="abs" style="left:0;right:0;top:0;display:flex;gap:18px;justify-content:center">
-      <div class="tile" style="width:290px;align-items:center" data-in="mobile.0+1.2" data-fx="up"><div class="ico"><i data-i="list-checks"></i></div><h4>Quiz</h4></div>
-      <div class="tile" style="width:290px;align-items:center" data-in="mobile.0+1.6" data-fx="up"><div class="ico"><i data-i="languages"></i></div><h4>Translation</h4></div>
-      <div class="tile" style="width:290px;align-items:center" data-in="mobile.0+2.0" data-fx="up"><div class="ico"><i data-i="link"></i></div><h4>Link</h4></div>
+  <div class="area" style="top:560px">
+    <div class="row" style="position:absolute;top:0;left:0;right:0;flex-wrap:nowrap">
+      <div class="card tile" data-in="mobile.0+1.6" data-fx="up"><div class="iconBox"><i data-i="list-checks"></i></div>اختبار</div>
+      <div class="card tile" data-in="mobile.0+2.4" data-fx="up"><div class="iconBox"><i data-i="languages"></i></div>ترجمة</div>
+      <div class="card tile" data-in="mobile.0+3.0" data-fx="up"><div class="iconBox"><i data-i="link"></i></div>روابط</div>
     </div>
-    <div class="abs center" style="top:300px;text-align:center" data-in="mobile.0+2.6" data-fx="fade"><span class="tag dk" style="font-size:30px">Cards</span></div>
-    <div class="abs" style="left:0;right:0;top:470px;display:flex;flex-direction:column;align-items:center;gap:20px" data-in="mobile.1" data-fx="up">
-      <div style="font-family:SG;font-size:44px;font-weight:700">Monthly recap</div>
-      <div style="display:flex;gap:14px;align-items:center;font-size:32px;font-weight:700">
-        <span class="chip" data-in="mobile.1+1.4" data-fx="pop">Settings</span><i data-i="chevron-right" data-in="mobile.1+1.7" data-fx="fade"></i>
-        <span class="chip" data-in="mobile.1+1.9" data-fx="pop">Wellbeing</span><i data-i="chevron-right" data-in="mobile.1+2.4" data-fx="fade"></i>
-        <span class="chip on" data-in="mobile.1+2.6" data-fx="pop">Reflect</span>
+    <div style="position:absolute;top:420px;left:0;right:0;display:flex;flex-direction:column;align-items:center;gap:26px" data-in="mobile.1" data-fx="up">
+      <div class="sub" style="color:var(--ink);font-weight:800">ملخصك الشهري</div>
+      <div class="row ltr" style="flex-wrap:nowrap;gap:14px;font-size:40px;color:var(--clay)">
+        <span class="pill white" data-in="mobile.1+2.0" data-fx="pop">Settings</span><i data-i="chevron-right" data-in="mobile.1+2.3" data-fx="fade"></i>
+        <span class="pill white" data-in="mobile.1+2.6" data-fx="pop">Wellbeing</span><i data-i="chevron-right" data-in="mobile.1+3.1" data-fx="fade"></i>
+        <span class="pill solid" data-in="mobile.1+3.4" data-fx="pop">Reflect</span>
       </div>
-      <div style="font-size:24px;color:var(--ch2);font-weight:600" data-in="mobile.1+3" data-fx="fade">Free · Pro · Max · Ultra — memory on</div>
     </div>
   </div>
 </section>
 
-<!-- ================= 09 ENTERPRISE ================= -->
-<section class="scene" data-seg="enterprise" data-n="09">
+<!-- ============ 9 ENTERPRISE ============ -->
+<section class="scene" data-seg="enterprise" data-topic="Teams & Developers">
   <div class="hdr">
-    <div class="num" data-in="enterprise.0">09 / 09</div>
-    <div class="title" data-in="enterprise.0+0.15">Teams &amp; <em>Developers</em></div>
+    <div class="stepTag" data-in="enterprise.0" data-fx="pop"><b>9</b>التحديث التاسع</div>
+    <div class="h2" data-in="enterprise.0+0.5">للشركات <span class="clay">والمطورين</span></div>
   </div>
-  <div class="area" style="top:470px;display:grid;grid-template-columns:1fr 1fr;gap:18px;height:auto">
-    <div class="tile" data-in="enterprise.1" data-fx="pop"><div class="ico"><i data-i="plug-zap"></i></div><h4>Auto-connect</h4><p>Dec 1 · GA · Team & Enterprise</p></div>
-    <div class="tile" data-in="enterprise.2" data-fx="pop"><div class="ico"><i data-i="smartphone"></i></div><h4>Mobile app restriction</h4><p>Dec 2 · GA · Team & Enterprise</p></div>
-    <div class="tile" data-in="enterprise.3" data-fx="pop"><div class="ico"><i data-i="tag"></i></div><h4>Sensitivity labels</h4><p>Dec 2 · GA · Microsoft 365</p></div>
-    <div class="tile" data-in="enterprise.4" data-fx="pop"><div class="ico"><i data-i="file-search"></i></div><h4>File checks</h4><p>Dec 4 · Beta · Enterprise</p></div>
-    <div class="tile" data-in="enterprise.5" data-fx="pop"><div class="ico"><i data-i="bot"></i></div><h4>Managed Agents</h4><p>Dec 1 · Beta · Amazon Bedrock</p></div>
-    <div class="tile" data-in="enterprise.6" data-fx="pop"><div class="ico"><i data-i="file-code"></i></div><h4>Terraform provider</h4><p>Dec 3 · Beta</p></div>
-    <div class="code mono" style="grid-column:1/3;font-size:28px;padding:22px 30px" data-in="enterprise.6+1.6" data-fx="up"><span class="c">source = </span>"anthropics/anthropic"</div>
-  </div>
-</section>
-
-<!-- ================= DATES ================= -->
-<section class="scene" data-seg="dates">
-  <div class="hdr"><div class="title" data-in="dates.0">Save the <em>dates</em></div></div>
-  <div class="area" style="top:520px;display:flex;flex-direction:column;gap:24px">
-    <div class="tile" style="flex-direction:row;align-items:center;gap:30px" data-in="dates.1" data-fx="right"><div class="kbig" style="font-size:96px;color:var(--tc);width:250px">Dec 8</div><div><h4>Sonnet 4.6 leaves the selector</h4><p>Switch chats to Sonnet 5.5 · Free, Pro, Max, Ultra</p></div></div>
-    <div class="tile" style="flex-direction:row;align-items:center;gap:30px" data-in="dates.2" data-fx="right"><div class="kbig" style="font-size:96px;color:var(--tc);width:250px">Dec 14</div><div><h4>Old Claude Design site closes</h4><p>claude.ai/design</p></div></div>
-    <div class="tile" style="flex-direction:row;align-items:center;gap:30px" data-in="dates.3" data-fx="right"><div class="kbig" style="font-size:96px;color:var(--tc);width:250px">Dec 16</div><div><h4>Claude Science app closes</h4><p>Enterprise: Jan 8, 2027</p></div></div>
+  <div class="area" style="top:540px;display:grid;grid-template-columns:1fr 1fr;gap:18px;height:auto">
+    <div class="card tile" style="width:auto" data-in="enterprise.1" data-fx="pop"><div class="iconBox"><i data-i="plug-zap"></i></div><span class="ltr">Auto-connect</span><small>اتصال بدون تسجيل دخول</small></div>
+    <div class="card tile" style="width:auto" data-in="enterprise.2" data-fx="pop"><div class="iconBox"><i data-i="smartphone"></i></div>تقييد الجوال<small>يقيّد أو يمنع تطبيقات الجوال</small></div>
+    <div class="card tile" style="width:auto" data-in="enterprise.3" data-fx="pop"><div class="iconBox"><i data-i="tag"></i></div>تصنيفات الحساسية<small class="ltr">Microsoft 365</small></div>
+    <div class="card tile" style="width:auto" data-in="enterprise.4" data-fx="pop"><div class="iconBox"><i data-i="file-search"></i></div>فحص الملفات المرفوعة<small class="ltr">Enterprise · Beta</small></div>
+    <div class="card tile" style="width:auto" data-in="enterprise.5" data-fx="pop"><div class="iconBox"><i data-i="bot"></i></div><span class="ltr">Managed Agents</span><small>على <span class="ltr">Amazon Bedrock</span> · <span class="ltr">Beta</span></small></div>
+    <div class="card tile" style="width:auto" data-in="enterprise.6" data-fx="pop"><div class="iconBox"><i data-i="file-code"></i></div><span class="ltr">Terraform provider</span><small>إدارة الموارد ككود · <span class="ltr">Beta</span></small></div>
   </div>
 </section>
 
-<!-- ================= OUTRO ================= -->
-<section class="scene" data-seg="outro" style="justify-content:center;padding-bottom:420px">
-  <div style="font-size:50px;font-weight:700;color:var(--ch2);margin-bottom:30px" data-in="outro.0" data-fx="up">Which one will you try first?</div>
-  <div class="mark" style="width:150px;height:150px;border-radius:44px;font-size:86px" data-in="outro.1" data-fx="pop"><i data-i="sparkle"></i></div>
-  <div class="kbig" style="font-size:118px;margin-top:30px" data-in="outro.1+0.3" data-fx="scale">Claude <span style="color:var(--tc)">Update</span></div>
-  <div style="font-family:SG;font-weight:500;font-size:44px;margin-top:20px;letter-spacing:.5px" data-in="outro.2" data-fx="up">Discover. Learn. Stay Updated.</div>
-  <div class="tag tc" style="font-size:32px;margin-top:40px" data-in="outro.1+1.2" data-fx="pop">Follow for more</div>
+<!-- ============ DATES ============ -->
+<section class="scene" data-seg="dates" data-topic="Save the dates">
+  <div class="hdr"><div class="h2" data-in="dates.0" data-fx="pop">احفظ هذي <span class="clay">التواريخ</span></div></div>
+  <div class="area" style="top:480px;display:flex;align-items:center">
+    <div class="list">
+      <div class="card li" data-in="dates.1" data-fx="right"><div class="kbig" style="font-size:60px;width:300px;text-align:center;white-space:nowrap;flex:none">8 ديسمبر</div><div><span class="ltr">Sonnet 4.6</span> يطلع من القائمة<small>حوّل محادثاتك إلى <span class="ltr">Sonnet 5.5</span></small></div></div>
+      <div class="card li" data-in="dates.2" data-fx="right"><div class="kbig" style="font-size:60px;width:300px;text-align:center;white-space:nowrap;flex:none">14 ديسمبر</div><div>يقفل موقع <span class="ltr">Claude Design</span> القديم</div></div>
+      <div class="card li" data-in="dates.3" data-fx="right"><div class="kbig" style="font-size:60px;width:300px;text-align:center;white-space:nowrap;flex:none">16 ديسمبر</div><div>يقفل تطبيق <span class="ltr">Claude Science</span> المستقل</div></div>
+    </div>
+  </div>
 </section>
 
-<div id="src"></div>
-<div id="indep">Independent channel · Not affiliated with Anthropic</div>
-<div id="subs"><div></div></div>
-<svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2l15 10.5-6.6 1.2 3.9 7.3-2.6 1.4-3.9-7.3L5 19.6z" fill="#191919" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
+<!-- ============ OUTRO ============ -->
+<section class="scene" data-seg="outro" data-topic="">
+  <div class="L" style="top:200px;bottom:460px;left:60px;right:60px">
+    <div class="sub" style="color:var(--ink);font-weight:800;font-size:52px" data-in="outro.0" data-fx="up">أي تحديث بتجربه أول؟</div>
+    <img src="../brand/logo-original.png" style="width:420px;height:420px;margin:-40px" data-in="outro.1-0.3" data-fx="pop" alt="">
+    <div class="sub" data-in="outro.1" style="margin-top:30px">تابع قناة</div>
+    <div class="pill solid ltr" style="font-size:62px;padding:22px 60px 18px" data-in="outro.1+0.5" data-fx="pop"><i data-i="bell-ring"></i>Claude Update</div>
+    <div class="ltr" style="font-size:40px;font-weight:700;color:var(--brown);letter-spacing:.5px" data-in="outro.2" data-fx="up">Discover. Learn. Stay Updated.</div>
+  </div>
+</section>
+
+<div id="kw"><div class="pill" id="kwPill"></div></div>
+<svg class="cursor" id="cur" viewBox="0 0 24 24"><path d="M4 2l15 10.5-6.6 1.2 3.9 7.3-2.6 1.4-3.9-7.3L5 19.6z" fill="#3B2A20" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/></svg>
 <div class="ripple" id="rip"></div>
 </div>
 
 <script src="timeline.js"></script>
 <script src="icons.js"></script>
 <script>
-const Q=new URLSearchParams(location.search), SUBS=Q.get('subs')!=='0';
+const Q=new URLSearchParams(location.search);
 document.querySelectorAll('i[data-i]').forEach(el=>{const s=ICONS[el.dataset.i];if(!s)console.error('missing icon',el.dataset.i);el.innerHTML=s||''});
-const SEG={};SEGMENTS.forEach((s,i)=>{SEG[s.id]=s;s.i=i});
-function T(spec){ // "seg.ci+off" or "seg.ci-off"
-  const m=spec.match(/^(\w+)\.(\d+)([+-][\d.]+)?$/); if(!m)throw spec;
-  const s=SEG[m[1]]; return s.cueT[+m[2]][0]+(m[3]?parseFloat(m[3]):0);
-}
-const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)), eo=t=>1-Math.pow(1-t,3), lerp=(a,b,p)=>a+(b-a)*p;
+const SEG={};SEGMENTS.forEach(s=>SEG[s.id]=s);
+function T(spec){const m=spec.match(/^(\w+)\.(\d+)([+-][\d.]+)?$/);if(!m)throw spec;return SEG[m[1]].cueT[+m[2]][0]+(m[3]?parseFloat(m[3]):0)}
+const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),eo=t=>1-Math.pow(1-t,3),lerp=(a,b,p)=>a+(b-a)*p;
 const back=t=>{const c=1.70158,c3=c+1;return 1+c3*Math.pow(t-1,3)+c*Math.pow(t-1,2)};
 const pr=(t,a,d)=>clamp((t-a)/d);
-const SRC={projects:'claude.com/changelog · Nov 30, 2026',plugins:'claude.com/changelog · support.claude.com',design:'claude.com/changelog · Dec 1, 2026',science:'claude.com/changelog · Dec 2, 2026',watch:'claude.com/changelog · Dec 1, 2026',mcp:'claude.com/changelog · Nov 24, 2026',code:'github.com/anthropics/claude-code/releases',mobile:'claude.com/changelog · Nov 24, 2026',enterprise:'claude.com/changelog · platform.claude.com',dates:'claude.com/changelog'};
 
-const scenes=[...document.querySelectorAll('.scene')].map(el=>{const s=SEG[el.dataset.seg];return{el,s,
+const scenes=[...document.querySelectorAll('.scene')].map(el=>({el,s:SEG[el.dataset.seg],topic:el.dataset.topic,
   items:[...el.querySelectorAll('[data-in]')].map(e=>({e,a:T(e.dataset.in),o:e.dataset.out?T(e.dataset.out):null,fx:e.dataset.fx||'up'})),
   types:[...el.querySelectorAll('[data-type]')].map(e=>({e,a:T(e.dataset.type),d:+(e.dataset.td||1.5),txt:e.textContent})),
   grows:[...el.querySelectorAll('[data-grow]')].map(e=>({e,a:T(e.dataset.grow),d:+(e.dataset.gd||3)})),
-  bars:[...el.querySelectorAll('[data-gt]')].map(e=>({e,a:T(e.dataset.gt),h:+e.dataset.h})),
-  draws:[...el.querySelectorAll('[data-draw]')].map(e=>{const L=e.getTotalLength();e.style.strokeDasharray=L;return{e,a:T(e.dataset.draw),L}}),
-  spins:[...el.querySelectorAll('[data-spin]')].map(e=>({e,a:T(e.dataset.spin)}))}});
+  bars:[...el.querySelectorAll('[data-gt]')].map(e=>({e,a:T(e.dataset.gt),h:+e.dataset.h,base:+e.dataset.base})),
+  spins:[...el.querySelectorAll('[data-spin]')].map(e=>({e,a:T(e.dataset.spin)}))}));
 const waves=[...document.querySelectorAll('#wWave span')];waves.forEach(w=>Object.assign(w.style,{width:'14px',borderRadius:'8px',background:'#D97757',display:'block'}));
 
-function fx(fxn,p){const q=eo(p);switch(fxn){
-  case 'fade':return [p,''];case 'scale':return [q,`scale(${lerp(.88,1,q)})`];
-  case 'pop':return [clamp(p*1.7),`scale(${lerp(.5,1,back(p))})`];
-  case 'right':return [q,`translateX(${lerp(-80,0,q)}px)`];case 'left':return [q,`translateX(${lerp(80,0,q)}px)`];
-  case 'down':return [q,`translateY(${lerp(-50,0,q)}px)`];
-  case 'tilt':return [q,`perspective(1600px) rotateX(${lerp(18,0,q)}deg) translateY(${lerp(80,0,q)}px) scale(${lerp(.92,1,q)})`];
-  default:return [q,`translateY(${lerp(50,0,q)}px)`];}}
+function fx(n,p){const q=eo(p);switch(n){
+ case 'fade':return[p,''];case 'scale':return[q,`scale(${lerp(.86,1,q)})`];
+ case 'pop':return[clamp(p*1.6),`scale(${lerp(.4,1,back(p))})`];
+ case 'right':return[q,`translateX(${lerp(90,0,q)}px)`];case 'left':return[q,`translateX(${lerp(-90,0,q)}px)`];
+ case 'down':return[q,`translateY(${lerp(-50,0,q)}px)`];default:return[q,`translateY(${lerp(60,0,q)}px)`];}}
 
-// cursor tracks: [time, selector|[x,y], click?]
+// keyword pill track [from, to, text]
+const KW=[['hook.2+1.5','hook.2+6','24 نوفمبر — 5 ديسمبر'],
+ ['projects.2+1.5','projects.3-0.2','Threads بالتوازي'],['projects.4+0.5','projects.5-0.2','New project → Create project'],['projects.6+0.3','projects.7-0.2','Waiting on you'],
+ ['plugins.3-1.2','plugins.4-0.2','Customize → Plugins'],['plugins.4+2.4','plugins.5-0.2','+ أو /'],
+ ['design.2+1','design.3-0.2','Artifacts → Design'],['design.3+1.4','design.4-0.2','Move to Claude'],
+ ['science.1+1','science.2-0.2','Turn on Claude Science'],['science.3+0.5','science.4-0.2','كود + رسوم + جداول'],
+ ['watch.3','watch.4-0.2','New session'],['watch.4+0.4','watch.4+5','وافق من ساعتك'],
+ ['mcp.3+2.8','mcp.3+7','يسألك قبل ما ينفّذ'],
+ ['code.2+0.3','code.3-0.2','/plugin install'],['code.3+0.3','code.4-0.2','Run in background'],
+ ['mobile.1+3.4','mobile.1+7','Settings › Wellbeing › Reflect'],
+ ['enterprise.6+1','enterprise.6+5.5','كلها Beta للمطورين'],
+ ['outro.2','outro.2+4','Claude Update']].map(([a,b,t])=>[T(a),T(b),t]);
+const kwPill=document.getElementById('kwPill');
+
 const CUR=[
-  ['projects.3+0.2',[900,1300]],['projects.3+1.0','#pjNav',1],['projects.4-0.4','#pjNew'],['projects.4','#pjNew',1],['projects.4+3.4','#pjCreate'],['projects.4+4.2','#pjCreate',1],['projects.4+4.9',[1000,1500]],
-  ['plugins.2+0.1',[900,1300]],['plugins.2+0.9','#plNav',1],['plugins.3+0.6','#plSk'],['plugins.3+1.1','#plSk',1],['plugins.3+1.8','#plCn'],['plugins.3+2.2','#plCn',1],['plugins.4+0.2','#plPlus'],['plugins.4+0.7','#plPlus',1],['plugins.4+2.4',[1000,1500]],
-  ['design.2-0.6',[900,1300]],['design.2-0.1','#dsNav',1],['design.2+1.4','#dsTile'],['design.2+1.9','#dsTile',1],['design.3+0.6','#dsMove'],['design.3+1.4','#dsMove',1],['design.3+2.2',[1000,1500]],
+  ['projects.3+0.2',[900,1350]],['projects.3+1.0','#pjNav',1],['projects.4-0.4','#pjNew'],['projects.4','#pjNew',1],['projects.4+3.4','#pjCreate'],['projects.4+4.2','#pjCreate',1],['projects.4+4.9',[1000,1500]],
+  ['plugins.2+0.1',[900,1350]],['plugins.2+0.9','#plNav',1],['plugins.3+0.6','#plSk'],['plugins.3+1.1','#plSk',1],['plugins.3+1.8','#plCn'],['plugins.3+2.2','#plCn',1],['plugins.4+0.2','#plPlus'],['plugins.4+0.7','#plPlus',1],['plugins.4+2.0',[1000,1500]],
+  ['design.2-0.2',[900,1350]],['design.2+0.4','#dsNav',1],['design.2+1.4','#dsTile'],['design.2+1.9','#dsTile',1],['design.3+0.6','#dsMove'],['design.3+1.4','#dsMove',1],['design.3+2.2',[1000,1500]],
   ['science.1+0.6',[900,1400]],['science.1+2.6','#scOn'],['science.1+3.3','#scOn',1],['science.1+4.2',[1000,1500]],
-  ['watch.3',[700,1500]],['watch.3+0.8','#wNew'],['watch.3+1.3','#wNew',1],['watch.4+1.6','#wAllow'],['watch.4+2.2','#wAllow',1],['watch.4+3.0',[1000,1600]],
-  ['mcp.3+3.2',[900,1500]],['mcp.3+4.0','#mcAcc'],['mcp.3+4.5','#mcAcc',1],['mcp.3+5.2',[1000,1600]],
-  ['code.3+0.6',[700,1500]],['code.3+1.6','#cdBg'],['code.3+2.1','#cdBg',1],['code.3+2.9',[1000,1600]]
+  ['watch.3',[700,1500]],['watch.3+0.8','#wNew'],['watch.3+1.3','#wNew',1],['watch.4+1.6','#wAllow'],['watch.4+2.2','#wAllow',1],['watch.4+3.0',[900,1600]],
+  ['mcp.3+3.4',[900,1500]],['mcp.3+4.2','#mcAcc'],['mcp.3+4.7','#mcAcc',1],['mcp.3+5.4',[1000,1600]],
+  ['code.3+0.6',[700,1500]],['code.3+1.6','#cdBg'],['code.3+2.1','#cdBg',1],['code.3+2.9',[900,1600]]
 ].map(([t,tg,c])=>({t:T(t),tg,c:!!c}));
 const clicks=CUR.filter(k=>k.c).map(k=>k.t);
-const cur=document.getElementById('cur'),rip=document.getElementById('rip'),stage=document.getElementById('stage');
+const cur=document.getElementById('cur'),rip=document.getElementById('rip');
 function pos(tg){if(Array.isArray(tg))return tg;const e=document.querySelector(tg);if(!e)return[540,960];const r=e.getBoundingClientRect();return[r.left+r.width*.55,r.top+r.height*.55]}
-function cursorAt(t){ // find segment of keyframes within 6s window
-  let i=CUR.findIndex(k=>k.t>t); if(i===-1)i=CUR.length;
-  const A=CUR[i-1],B=CUR[i]; if(!A)return null;
-  if(!B||B.t-A.t>6){ if(t-A.t<0.6&&!Array.isArray(A.tg)){const[x,y]=pos(A.tg);return{x,y,o:1-pr(t,A.t+0.3,0.3)}} return null;}
+function cursorAt(t){let i=CUR.findIndex(k=>k.t>t);if(i===-1)i=CUR.length;const A=CUR[i-1],B=CUR[i];if(!A)return null;
+  if(!B||B.t-A.t>6){if(t-A.t<0.6&&!Array.isArray(A.tg)){const[x,y]=pos(A.tg);return{x,y,o:1-pr(t,A.t+0.3,0.3)}}return null}
   const[a1,a2]=pos(A.tg),[b1,b2]=pos(B.tg),p=eo(pr(t,A.t,B.t-A.t));
-  const fadeIn=Array.isArray(A.tg)?pr(t,A.t,0.3):1, fadeOut=Array.isArray(B.tg)?1-pr(t,B.t-0.3,0.3):1;
-  return{x:lerp(a1,b1,p),y:lerp(a2,b2,p),o:Math.min(fadeIn,fadeOut)};
-}
-let lastSeg=null;
+  return{x:lerp(a1,b1,p),y:lerp(a2,b2,p),o:Math.min(Array.isArray(A.tg)?pr(t,A.t,0.3):1,Array.isArray(B.tg)?1-pr(t,B.t-0.3,0.3):1)}}
+
 function setTime(t){
-  document.getElementById('prog').style.width=(clamp(t/DURATION)*1080)+'px';
-  let curSeg=SEGMENTS.find(s=>t>=s.start&&t<s.end)||SEGMENTS[SEGMENTS.length-1];
-  const n=document.querySelector(`.scene[data-seg="${curSeg.id}"]`).dataset.n;
-  const ctr=document.getElementById('counter'); ctr.innerHTML=n?`<b>${n}</b> / 09`:'Nov 24 — Dec 5'; ctr.style.opacity=curSeg.id==='outro'?0:1;
-  document.getElementById('src').textContent=SRC[curSeg.id]?'Source: '+SRC[curSeg.id]:'';
+  document.getElementById('progress').style.width=(clamp(t/DURATION)*1080)+'px';
+  const curSeg=SEGMENTS.find(s=>t>=s.start&&t<s.end)||SEGMENTS[SEGMENTS.length-1];
   for(const sc of scenes){
-    const {s}=sc, vis=t>=s.start-0.01&&t<s.end+0.4;
-    sc.el.style.display=vis?'flex':'none'; if(!vis)continue;
-    const pin=eo(pr(t,s.start,.45)),pout=pr(t,s.end-0.05,.4);
+    const s=sc.s,vis=t>=s.start-0.01&&t<s.end+0.45;
+    sc.el.style.display=vis?'block':'none';if(!vis)continue;
+    if(s===curSeg)document.getElementById('topicTxt').textContent=sc.topic||'';
+    const pin=eo(pr(t,s.start,.45)),pout=pr(t,s.end-0.05,.45);
     sc.el.style.opacity=Math.min(pin,1-pout);
-    sc.el.style.transform=`translateX(${lerp(60,0,pin)+lerp(0,-80,eo(pout))}px)`;
-    for(const it of sc.items){let p=pr(t,it.a,.55);if(it.o!=null)p=Math.min(p,1-pr(t,it.o,.35));const[o,tr]=fx(it.fx,p);it.e.style.opacity=o;it.e.style.transform=tr;it.e.style.visibility=o<=0.001?'hidden':'visible'}
-    for(const ty of sc.types){const k=Math.floor(ty.txt.length*pr(t,ty.a,ty.d));ty.e.textContent=ty.txt.slice(0,k)}
-    for(const g of sc.grows){g.e.style.width=(eo(pr(t,g.a,g.d))*100)+'%'}
-    for(const b of sc.bars){const h=b.h*eo(pr(t,b.a,.9));b.e.setAttribute('height',h);b.e.setAttribute('y',330-h)}
-    for(const d of sc.draws){d.e.style.strokeDashoffset=d.L*(1-eo(pr(t,d.a,1)))}
-    for(const sp of sc.spins){sp.e.style.transform=`rotate(${Math.max(0,t-sp.a)*200}deg)`}
+    sc.el.style.transform=`translateY(${lerp(30,0,pin)+lerp(0,-40,eo(pout))}px)`;
+    for(const it of sc.items){let p=pr(t,it.a,.6);if(it.o!=null)p=Math.min(p,1-pr(t,it.o,.4));const[o,tr]=fx(it.fx,p);it.e.style.opacity=o;it.e.style.transform=tr;it.e.style.visibility=o<=0.001?'hidden':'visible'}
+    for(const ty of sc.types)ty.e.textContent=ty.txt.slice(0,Math.floor(ty.txt.length*pr(t,ty.a,ty.d)));
+    for(const g of sc.grows)g.e.style.width=(eo(pr(t,g.a,g.d))*100)+'%';
+    for(const b of sc.bars){const h=b.h*eo(pr(t,b.a,.9));b.e.setAttribute('height',h);b.e.setAttribute('y',b.base-h)}
+    for(const sp of sc.spins)sp.e.style.transform=`rotate(${Math.max(0,t-sp.a)*200}deg)`;
   }
-  // special states
+  const endP=pr(t,SEG.outro.start+0.2,.5);document.getElementById('logo').style.opacity=1-endP;document.getElementById('topic').style.opacity=curSeg.id==='outro'?1-endP:1;
   document.getElementById('plNavTxt').textContent=t>T('plugins.3')-1.4?'Plugins':'Customize';
   document.getElementById('plNav').classList.toggle('on',t>T('plugins.2+0.9'));
-  [['#plSk','plugins.3+1.1','plugins.3+2.2'],['#plCn','plugins.3+2.2',null],['#plAll','plugins.3-5',T('plugins.3+1.1')]].forEach(([sel,a,b])=>{const e=document.querySelector(sel);const on=t>=T(a)&&(b==null||t<(typeof b==='number'?b:T(b)));e.classList.toggle('on',on)});
+  const on=(sel,a,b)=>document.querySelector(sel).classList.toggle('on',t>=a&&(b==null||t<b));
+  on('#plAll',0,T('plugins.3+1.1'));on('#plSk',T('plugins.3+1.1'),T('plugins.3+2.2'));on('#plCn',T('plugins.3+2.2'));
   document.getElementById('pjNav').classList.toggle('on',t>T('projects.3+1.0'));
-  document.getElementById('dsNav').classList.toggle('on',t>T('design.2-0.1'));
+  document.getElementById('dsNav').classList.toggle('on',t>T('design.2+0.4'));
   document.getElementById('dsTile').style.borderColor=t>T('design.2+1.9')?'#D97757':'';
-  waves.forEach((w,i)=>{w.style.height=(30+60*Math.abs(Math.sin(t*5+i*0.9)))+'px'});
+  waves.forEach((w,i)=>w.style.height=(30+60*Math.abs(Math.sin(t*5+i*0.9)))+'px');
   document.querySelectorAll('[data-blink]').forEach(c=>c.style.opacity=Math.floor(t*2)%2?0:1);
-  // cursor
-  const c=cursorAt(t); if(c){cur.style.opacity=c.o;cur.style.transform=`translate(${c.x-8}px,${c.y-6}px)`}else cur.style.opacity=0;
-  const lc=clicks.filter(x=>x<=t).pop(); const rp=lc!=null?pr(t,lc,.5):1;
+  const c=cursorAt(t);if(c){cur.style.opacity=c.o;cur.style.transform=`translate(${c.x-8}px,${c.y-6}px)`}else cur.style.opacity=0;
+  const lc=clicks.filter(x=>x<=t).pop(),rp=lc!=null?pr(t,lc,.5):1;
   if(c&&rp<1){rip.style.opacity=1-rp;rip.style.left=c.x+'px';rip.style.top=c.y+'px';rip.style.transform=`scale(${lerp(.3,1.3,rp)})`}else rip.style.opacity=0;
   document.querySelectorAll('.pressed').forEach(e=>e.classList.remove('pressed'));
   CUR.forEach(k=>{if(k.c&&t>=k.t&&t<k.t+0.18&&!Array.isArray(k.tg)){const e=document.querySelector(k.tg);e&&e.classList.add('pressed')}});
-  // subtitles
-  const sd=document.querySelector('#subs div'); let cue=null;
-  if(SUBS) for(const c of SUBCUES){if(t>=c.a&&t<c.b+0.2)cue=c.text}
-  if(cue){sd.textContent=cue;sd.parentElement.style.opacity=1}else sd.parentElement.style.opacity=0;
+  let k=null;for(const w of KW){if(t>=w[0]&&t<w[1]+0.35){k=w;break}}
+  if(k){kwPill.textContent=k[2];const p=Math.min(pr(t,k[0],.4),1-pr(t,k[1],.35));const[o,tr]=fx('pop',p);kwPill.parentElement.style.opacity=o;kwPill.style.transform=tr;kwPill.style.direction=/[؀-ۿ]/.test(k[2])?'rtl':'ltr'}
+  else kwPill.parentElement.style.opacity=0;
 }
-window.setTime=setTime; window.CLICKS=clicks; window.SEGSTARTS=SEGMENTS.map(s=>s.start); window.DURATION=DURATION;
+window.setTime=setTime;window.CLICKS=clicks;window.SEGSTARTS=SEGMENTS.map(s=>s.start);window.DURATION=DURATION;
 setTime(Q.has('t')?+Q.get('t'):0);
 </script>
 </body>

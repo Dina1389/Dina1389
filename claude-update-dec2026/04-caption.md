@@ -17,13 +17,14 @@
 
 احفظ الفيديو 📌 وقول لي في التعليقات: أي تحديث بتجربه أول؟ 👀
 
+✍️ بقلم دينا
 Claude Update — Discover. Learn. Stay Updated.
-(قناة مستقلة، غير تابعة لـ Anthropic)
 
-#Claude #ClaudeAI #الذكاء_الاصطناعي #AI #تحديثات #تقنية #ClaudeCode #انتاجية #ClaudeUpdate
+#Claude #ClaudeAI #الذكاء_الاصطناعي #AI #تحديثات #تقنية #ClaudeCode #انتاجية #ClaudeUpdate #بقلم_دينا
 
 ## قصير
 😱 أسبوعين بس… وClaude نزّل كل هذا!
 Projects · Plugins · Design · Science · Apple Watch · Claude Code 🔥
 الشرح العملي كامل في الفيديو 👆
+✍️ بقلم دينا
 #Claude #AI #الذكاء_الاصطناعي #ClaudeUpdate
